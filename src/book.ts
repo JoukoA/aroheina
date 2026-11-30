@@ -37,6 +37,45 @@ export const BOOK = {
     'The book is organised in four modules and nine chapters. Each chapter closes with key takeaways, and several add checklists. A glossary and reference list are included.',
   ],
 
+  // Introduction & executive preface (from the manual)
+  preface: {
+    title: 'Introduction and executive preface',
+    paragraphs: [
+      'Traditionally management of natural gas systems rested on one assumption: atmospheric releases are an inevitable, low-cost part of operating. Fugitive emissions from leaking valves, routine venting and continuous flaring of associated gas were treated as local safety or housekeeping issues rather than structural losses. Inventories relied on generic estimation factors, not direct physical measurement.',
+      'Better monitoring technology and developing climate legislation reinforced by capital-market scrutiny have pushed methane to the centre of energy strategy. Methane management is now critical for operational efficiency, asset integrity, credit pricing and market access.',
+    ],
+  },
+
+  whyNow: {
+    title: 'Why methane matters now: science, policy and capital',
+    items: [
+      {
+        title: 'Climate effects',
+        text: 'Methane (CH₄) lives in the atmosphere for roughly 12 years, against centuries for carbon dioxide (CO₂), but it traps far more heat while it is there. Over 20 years the Global Warming Potential of fossil methane is about 80 times that of CO₂ [1]. Cutting methane is therefore one of the fastest available ways to slow near-term warming, although it complements and does not replace CO₂ reductions.',
+      },
+      {
+        title: 'Regulation and market access',
+        text: 'EU 2024/1787 regulation and the US EPA rules for new and existing oil and gas sources (NSPS OOOOb and EG OOOOc) moved methane from voluntary pledges to legal obligation [2, 3]. The EU’s rules also reach imports. Both timelines are now in flux: the EU institutions are negotiating a postponement of the importer obligations (one year in the Commission’s and Council’s versions, three in Parliament’s), while the EPA is rewriting its 2024 rules. Chapters 2 and 7 give the current position.',
+      },
+      {
+        title: 'Cost of capital',
+        text: 'Banks and investors that report under the PCAF standard calculate “financed emissions” and increasingly ask borrowers for measurement-backed data rather than generic factors [4]. Operators that can show OGMP 2.0 Level 4 and Level 5 reporting are better placed in lender dialogue; those that cannot may face higher spreads or narrower access to capital.',
+      },
+      {
+        title: 'Buyer demand',
+        text: 'Buyers and traders increasingly ask for measured, certified methane performance, for example MiQ grades, and the EU’s import rules give that demand a legal anchor. Section 7.4 explains how certification works and where it falls short.',
+      },
+    ],
+    // Regulatory timelines change quickly, so the page says which version of the book they come from.
+    note: 'Numbers in square brackets refer to the reference list in the book. Regulatory timelines in this section describe the position when version 1.0 was published (29 October 2026).',
+  },
+
+  // OPTIONAL: add the references behind [1]–[4] and they are listed on the page (and cited in the structured data).
+  // Example: { text: 'IPCC (2021). Climate Change 2021: The Physical Science Basis, Chapter 7.', url: 'https://...' }
+  references: [] as { text: string; url?: string }[],
+
+  purpose: 'This manual includes regulatory summaries, technology selection frameworks, worked calculations and field workflows. Where a threshold or timeline is the author’s recommended practice rather than a legal requirement, the text says so.',
+
   audience: [
     'Facility engineers',
     'Environmental and MRV managers',
@@ -48,27 +87,31 @@ export const BOOK = {
   modules: [
     {
       title: 'The new reality of methane',
+      chapterRange: 'Chapters 1–2',
       summary:
-        'The scale of product loss, atmospheric physics and flaring versus venting, followed by the main regulatory frameworks: the EU Methane Regulation (EU 2024/1787), US EPA rules, OGMP 2.0, coal and inactive-well rules, and other national regimes.',
+        'The scale of product loss, atmospheric physics, information on flaring versus venting, and the major regimes: the EU Regulation, US EPA rules, OGMP 2.0 and other national or voluntary approaches.',
       // ADD YOUR CHAPTERS, e.g. { number: 1, title: 'Chapter title', summary: 'One or two sentences.' }
       chapters: [] as { number: number; title: string; summary: string }[],
     },
     {
-      title: 'Measurement and the “Gold Standard”',
+      title: 'Measurement, technology and the “Gold Standard”',
+      chapterRange: 'Chapters 3–5',
       summary:
         'The technology stack from handheld optical gas imaging to satellites, a four-step method for reconciling bottom-up inventories with top-down measurements, and the OGMP 2.0 reporting architecture.',
       chapters: [] as { number: number; title: string; summary: string }[],
     },
     {
-      title: 'Operations and supply chains',
+      title: 'Operational execution and predictive engineering',
+      chapterRange: 'Chapters 6–7',
       summary:
-        'Compliance-grade leak detection and repair, fat-tail triage, maintenance-system integration, and the EU’s import requirements for third-country supply chains, including MiQ certification.',
+        'Compliance-grade LDAR programmes, fat-tail triage, CMMS integration, and third-country supply chain rules for importers and exporters, including certification (MiQ) as a route to market access.',
       chapters: [] as { number: number; title: string; summary: string }[],
     },
     {
       title: 'Risk, capital and commercial strategy',
+      chapterRange: 'Chapters 8–9',
       summary:
-        'Financed emissions, abatement economics and asset valuation, low-emission procurement specifications and reliability engineering.',
+        'Financed emissions, abatement economics and valuation, low-emission procurement specifications (including ISO 15848-1) and the Approved Vendor List feedback loop.',
       chapters: [] as { number: number; title: string; summary: string }[],
     },
   ],
@@ -89,6 +132,7 @@ export const BOOK = {
   keywords: [
     'methane emissions', 'oil and gas', 'EU Methane Regulation', 'OGMP 2.0', 'MRV',
     'leak detection and repair', 'flaring and venting', 'MiQ certification', 'financed emissions', 'abatement economics',
+    'PCAF', 'EPA OOOOb', 'ISO 15848-1', 'global warming potential',
   ],
 };
 
