@@ -9,14 +9,14 @@ import { AUTHOR, SITE } from '../config';
 const pageUrl = `${SITE.url}/book/`;
 const bookId = `${pageUrl}#book`;
 const description = `${BOOK.tagline} Free open-access book, ${BOOK.publishedLabel}, DOI ${BOOK.doi}.`;
-const totalChapters = BOOK.modules.reduce((n, m) => n + m.chapters.length, 0);
 const image = BOOK.cover ? BOOK.cover : undefined;
 
+const sameAs = [...new Set([...AUTHOR.sameAs, BOOK.orcid].filter(Boolean))];
 const author = {
   '@type': 'Person',
   name: AUTHOR.name,
   url: AUTHOR.url,
-  ...(AUTHOR.sameAs.length && { sameAs: AUTHOR.sameAs }),
+  ...(sameAs.length && { sameAs }),
 };
 
 const jsonLd = {
@@ -44,11 +44,13 @@ const jsonLd = {
       author,
       publisher: { '@type': 'Organization', name: BOOK.publisher, url: 'https://zenodo.org/' },
       datePublished: BOOK.published,
+      dateModified: BOOK.published,
       version: BOOK.version,
       inLanguage: 'en',
       isAccessibleForFree: true,
       keywords: BOOK.keywords,
       audience: { '@type': 'Audience', audienceType: BOOK.audience.join(', ') },
+      ...(BOOK.references.length && { citation: BOOK.references.map((r) => ({ '@type': 'CreativeWork', name: r.text, ...(r.url && { url: r.url }) })) }),
       ...(BOOK.license && { license: BOOK.licenseUrl || BOOK.license }),
       ...(BOOK.pages && { numberOfPages: Number(BOOK.pages) || undefined }),
       ...(image && { image: new URL(image, SITE.url).href }),
@@ -58,6 +60,7 @@ const jsonLd = {
         encodingFormat: 'application/pdf',
         url: BOOK.zenodoUrl,
         isAccessibleForFree: true,
+        encoding: { '@type': 'MediaObject', contentUrl: BOOK.pdfUrl, encodingFormat: 'application/pdf', contentSize: BOOK.pdfSize },
       },
     },
     {
@@ -83,14 +86,16 @@ const bibtex = `@book{aroheina${BOOK.published.slice(0, 4)}methane,
 
 const details: [string, string][] = [
   ['Title', `${BOOK.title}: ${BOOK.subtitle}`],
-  ['Author', AUTHOR.name],
-  ['Originally published', `${BOOK.publishedLabel} (version ${BOOK.version})`],
+  ['Author', `${AUTHOR.name}, ${BOOK.affiliation.toLowerCase()}`],
+  ['Author ORCID', BOOK.orcid.replace('https://orcid.org/', '')],
+  ['Published', `${BOOK.publishedLabel} (version ${BOOK.version})`],
   ['Publisher', `${BOOK.publisher} (open repository)`],
-  ['Access', 'Open access: free PDF download'],
+  ['Access', `Open access: free PDF download (${BOOK.pdfSize})`],
   ['Language', BOOK.language],
   ['Structure', `4 modules, 9 chapters, glossary and references`],
   ...(BOOK.pages ? ([['Pages', BOOK.pages]] as [string, string][]) : []),
-  ...(BOOK.license ? ([['Licence', BOOK.license]] as [string, string][]) : []),
+  ...(BOOK.license ? ([['Licence', `${BOOK.license} (${BOOK.licenseExplained})`]] as [string, string][]) : []),
+  ['Versions', 'Version 1.2 is the latest; earlier versions are listed on the Zenodo record'],
   ['DOI', BOOK.doi],
 ];
 ---
@@ -115,6 +120,21 @@ const details: [string, string][] = [
     <h2>Summary</h2>
     {BOOK.summary.map((para) => <p>{para}</p>)}
 
+    <h2>{BOOK.preface.title}</h2>
+    {BOOK.preface.paragraphs.map((para) => <p>{para}</p>)}
+
+    <h2>{BOOK.whyNow.title}</h2>
+    {BOOK.whyNow.items.map((it) => (
+      <>
+        <h3>{it.title}</h3>
+        <p>{it.text}</p>
+      </>
+    ))}
+    <p class="note">{BOOK.whyNow.note}</p>
+    {BOOK.references.length > 0 && (
+      <ol class="refs">{BOOK.references.map((r) => <li>{r.url ? <a href={r.url} rel="noopener">{r.text}</a> : r.text}</li>)}</ol>
+    )}
+
     <h2>Who it is for</h2>
     <ul>{BOOK.audience.map((a) => <li>{a}</li>)}</ul>
 
@@ -126,11 +146,12 @@ const details: [string, string][] = [
       </Table>
     </DataTable>
 
-    <h2>Inside the book</h2>
-    <p>The book has four modules{totalChapters > 0 ? ` and ${totalChapters} chapters` : ' and nine chapters'}. Each chapter ends with key takeaways, and several add checklists.</p>
+    <h2>Purpose and structure</h2>
+    <p>{BOOK.purpose}</p>
+    <p>The book has four modules and nine chapters. Each chapter ends with key takeaways, and several add checklists.</p>
     {BOOK.modules.map((m, i) => (
       <section class="module">
-        <h3>Module {i + 1}: {m.title}</h3>
+        <h3>Module {i + 1}: {m.title} ({m.chapterRange.toLowerCase()})</h3>
         <p>{m.summary}</p>
         {m.chapters.length > 0 && (
           <ol class="chapters" start={m.chapters[0].number}>
@@ -175,6 +196,7 @@ const details: [string, string][] = [
         <a class="btn" href={BOOK.zenodoUrl} rel="noopener">Download the full PDF free on Zenodo</a>
         <span class="doi">DOI: <a href={doiUrl} rel="noopener">{BOOK.doi}</a></span>
       </p>
+      <p><a href={BOOK.pdfUrl} rel="noopener">Direct PDF download ({BOOK.pdfSize})</a> &middot; Licence: <a href={BOOK.licenseUrl} rel="noopener">{BOOK.license}</a></p>
     </aside>
 
     <aside class="author-box" aria-labelledby="about-author">
