@@ -14,7 +14,6 @@ export const BOOK = {
   zenodoUrl: 'https://zenodo.org/records/23731558',
   published: '2026-10-29',
   publishedLabel: '29 October 2026',
-  version: '1.0',
   language: 'English',
   publisher: 'Zenodo',
 
@@ -67,7 +66,7 @@ export const BOOK = {
       },
     ],
     // Regulatory timelines change quickly, so the page says which version of the book they come from.
-    note: 'Numbers in square brackets refer to the reference list in the book. Regulatory timelines in this section describe the position when version 1.0 was published (29 October 2026).',
+    note: 'Numbers in square brackets refer to the reference list in the book. Regulatory timelines in this section describe the position when version 1.0 was published (29 October 2026), see the book in Zenodo for updates',
   },
 
   // OPTIONAL: add the references behind [1]–[4] and they are listed on the page (and cited in the structured data).
