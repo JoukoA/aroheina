@@ -37,6 +37,22 @@ const jsonLd = [
     </section>
   </div>
 
+ <section class="wrap block featured-book" aria-labelledby="book-heading">
+    <h2 id="book-heading">Free open-access guide</h2>
+    <div class="featured-book__grid">
+      <a class="featured-book__cover" href="/book/" tabindex="-1" aria-hidden="true"><BookCover /></a>
+      <div>
+        <p class="featured-book__title"><a href="/book/">{BOOK.title}</a></p>
+        <p class="featured-book__sub">{BOOK.subtitle}</p>
+        <p>{BOOK.tagline}</p>
+        <p class="book-head__cta">
+          <a class="btn" href="/book/">Explore the guide</a>
+          <a href={BOOK.zenodoUrl} rel="noopener">Free PDF on Zenodo</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap block" aria-labelledby="topics-heading">
     <h2 id="topics-heading">Topics</h2>
     <ul class="cloud">
