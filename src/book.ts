@@ -31,7 +31,7 @@ export const BOOK = {
   pages: '',              // e.g. '180'
 
   // Cover image: upload to /public/images/ and put the path here ('' = typographic cover)
-  cover: '',
+  cover: '/images/book-cover.jpg',
   coverAlt: 'Cover of Methane emissions management in the energy sector by Jouko Aroheinä',
 
   // One-sentence version for the front page and previews
