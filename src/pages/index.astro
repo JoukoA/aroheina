@@ -39,6 +39,19 @@ const jsonLd = [
     </section>
   </div>
 
+  <section class="wrap block" aria-labelledby="topics-heading">
+    <h2 id="topics-heading">Topics</h2>
+    <ul class="cloud">
+      {cloud.map((t) => (
+        <li class={t.count > 0 ? 'is-active' : 'is-empty'} style={`--size:${t.size}rem`}>
+          {t.count > 0
+            ? <a href={`/topics/${t.slug}/`} title={`${t.count} ${t.count === 1 ? 'post' : 'posts'}`}>{t.label}</a>
+            : <span title="No posts yet">{t.label}</span>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
  <section class="wrap block featured-book" aria-labelledby="book-heading">
     <h2 id="book-heading">Free open-access guide</h2>
     <div class="featured-book__grid">
@@ -53,19 +66,6 @@ const jsonLd = [
         </p>
       </div>
     </div>
-  </section>
-
-  <section class="wrap block" aria-labelledby="topics-heading">
-    <h2 id="topics-heading">Topics</h2>
-    <ul class="cloud">
-      {cloud.map((t) => (
-        <li class={t.count > 0 ? 'is-active' : 'is-empty'} style={`--size:${t.size}rem`}>
-          {t.count > 0
-            ? <a href={`/topics/${t.slug}/`} title={`${t.count} ${t.count === 1 ? 'post' : 'posts'}`}>{t.label}</a>
-            : <span title="No posts yet">{t.label}</span>}
-        </li>
-      ))}
-    </ul>
   </section>
 
   <section class="wrap block" aria-labelledby="latest">
