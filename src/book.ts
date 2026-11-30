@@ -10,21 +10,28 @@ export const BOOK = {
   // Exact title as it appears on Zenodo (used for machine-readable matching)
   zenodoTitle: 'Methane Emissions Management In The Energy Sector - Measurement, regulation, operations and capital strategy for oil and gas',
 
-  doi: '10.5281/zenodo.23731558',                 // CONFIRM: version DOI of v1.0
-  zenodoUrl: 'https://zenodo.org/records/23731558',
-  published: '2026-10-29',
-  publishedLabel: '29 October 2026',
-  version: '1.0',
+  // Latest version, from the Zenodo record (verified). When you publish a new version on Zenodo,
+  // update these lines: doi, zenodoUrl, published, publishedLabel, version, pdfUrl, pdfSize.
+  doi: '10.5281/zenodo.24458507',
+  zenodoUrl: 'https://zenodo.org/records/24458507',
+  published: '2026-11-23',
+  publishedLabel: '23 November 2026',
+  version: '1.2',
+  pdfUrl: 'https://zenodo.org/records/24458507/files/Methane%20Emissions%20Management%20In%20The%20Energy%20Sector%20v1_2.pdf?download=1',
+  pdfSize: '4.9 MB',
   language: 'English',
   publisher: 'Zenodo',
 
-  // OPTIONAL: fill in when you know them (empty = not shown)
-  license: '',            // e.g. 'CC BY 4.0'
-  licenseUrl: '',         // e.g. 'https://creativecommons.org/licenses/by/4.0/'
+  license: 'CC BY-NC-ND 4.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+  licenseExplained: 'attribution, non-commercial, no derivatives',
+  orcid: 'https://orcid.org/0009-0007-1649-6679',
+  affiliation: 'Independent professional',
+  // OPTIONAL: fill in when you know it (empty = not shown)
   pages: '',              // e.g. '180'
 
   // Cover image: upload to /public/images/ and put the path here ('' = typographic cover)
-  cover: '/images/book-cover.jpg',
+  cover: '',
   coverAlt: 'Cover of Methane emissions management in the energy sector by Jouko Aroheinä',
 
   // One-sentence version for the front page and previews
@@ -66,8 +73,8 @@ export const BOOK = {
         text: 'Buyers and traders increasingly ask for measured, certified methane performance, for example MiQ grades, and the EU’s import rules give that demand a legal anchor. Section 7.4 explains how certification works and where it falls short.',
       },
     ],
-    // Regulatory timelines change quickly, so the page says which version of the book they come from.
-    note: 'Numbers in square brackets refer to the reference list in the book. Regulatory timelines in this section describe the position when version 1.0 was published (29 October 2026), see the book in Zenodo for updates',
+    // Regulatory timelines change quickly, so the page points readers to the book for the current position.
+    note: 'Numbers in square brackets refer to the reference list in the book. Regulatory timelines change quickly: the current version of the book (version 1.2, 23 November 2026) gives the position at that date.',
   },
 
   // OPTIONAL: add the references behind [1]–[4] and they are listed on the page (and cited in the structured data).
@@ -132,7 +139,7 @@ export const BOOK = {
   keywords: [
     'methane emissions', 'oil and gas', 'EU Methane Regulation', 'OGMP 2.0', 'MRV',
     'leak detection and repair', 'flaring and venting', 'MiQ certification', 'financed emissions', 'abatement economics',
-    'PCAF', 'EPA OOOOb', 'ISO 15848-1', 'global warming potential',
+    'LDAR', 'methane intensity', 'PCAF', 'EPA OOOOb', 'ISO 15848-1', 'global warming potential',
   ],
 };
 
