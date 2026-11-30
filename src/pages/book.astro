@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookCover from '../components/BookCover.astro';
+import DataTable from '../components/DataTable.astro';
+import Table from '../components/Table.astro';
+import { BOOK, doiUrl } from '../book';
+import { AUTHOR, SITE } from '../config';
+
+const pageUrl = `${SITE.url}/book/`;
+const bookId = `${pageUrl}#book`;
+const description = `${BOOK.tagline} Free open-access book, ${BOOK.publishedLabel}, DOI ${BOOK.doi}.`;
+const totalChapters = BOOK.modules.reduce((n, m) => n + m.chapters.length, 0);
+const image = BOOK.cover ? BOOK.cover : undefined;
+
+const author = {
+  '@type': 'Person',
+  name: AUTHOR.name,
+  url: AUTHOR.url,
+  ...(AUTHOR.sameAs.length && { sameAs: AUTHOR.sameAs }),
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': pageUrl,
+      url: pageUrl,
+      name: `${BOOK.title}: ${BOOK.subtitle}`,
+      description,
+      inLanguage: SITE.language,
+      mainEntity: { '@id': bookId },
+      isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' },
+    },
+    {
+      '@type': 'Book',
+      '@id': bookId,
+      name: BOOK.title,
+      alternateName: BOOK.zenodoTitle,
+      description: BOOK.summary.join(' '),
+      url: pageUrl,
+      sameAs: [doiUrl, BOOK.zenodoUrl],
+      identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: BOOK.doi, url: doiUrl },
+      author,
+      publisher: { '@type': 'Organization', name: BOOK.publisher, url: 'https://zenodo.org/' },
+      datePublished: BOOK.published,
+      version: BOOK.version,
+      inLanguage: 'en',
+      isAccessibleForFree: true,
+      keywords: BOOK.keywords,
+      audience: { '@type': 'Audience', audienceType: BOOK.audience.join(', ') },
+      ...(BOOK.license && { license: BOOK.licenseUrl || BOOK.license }),
+      ...(BOOK.pages && { numberOfPages: Number(BOOK.pages) || undefined }),
+      ...(image && { image: new URL(image, SITE.url).href }),
+      workExample: {
+        '@type': 'Book',
+        bookFormat: 'https://schema.org/EBook',
+        encodingFormat: 'application/pdf',
+        url: BOOK.zenodoUrl,
+        isAccessibleForFree: true,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+        { '@type': 'ListItem', position: 2, name: BOOK.navLabel, item: pageUrl },
+      ],
+    },
+  ],
+};
+
+const apa = `Aroheinä, J. (${BOOK.published.slice(0, 4)}). ${BOOK.title} (Version ${BOOK.version}). ${BOOK.publisher}. ${doiUrl}`;
+const bibtex = `@book{aroheina${BOOK.published.slice(0, 4)}methane,
+  author    = {Arohein{\\"a}, Jouko},
+  title     = {${BOOK.title}: ${BOOK.subtitle}},
+  year      = {${BOOK.published.slice(0, 4)}},
+  version   = {${BOOK.version}},
+  publisher = {${BOOK.publisher}},
+  doi       = {${BOOK.doi}},
+  url       = {${doiUrl}}
+}`;
+
+const details: [string, string][] = [
+  ['Title', `${BOOK.title}: ${BOOK.subtitle}`],
+  ['Author', AUTHOR.name],
+  ['Published', `${BOOK.publishedLabel} (version ${BOOK.version})`],
+  ['Publisher', `${BOOK.publisher} (open repository)`],
+  ['Access', 'Open access: free PDF download'],
+  ['Language', BOOK.language],
+  ['Structure', `4 modules, 9 chapters, glossary and references`],
+  ...(BOOK.pages ? ([['Pages', BOOK.pages]] as [string, string][]) : []),
+  ...(BOOK.license ? ([['Licence', BOOK.license]] as [string, string][]) : []),
+  ['DOI', BOOK.doi],
+];
+---
+<BaseLayout title={`${BOOK.title} (free book)`} description={description} image={image} imageAlt={image ? BOOK.coverAlt : undefined} jsonLd={jsonLd}>
+  <div class="hero-field">
+    <header class="page-header wrap book-head">
+      <div class="book-head__text">
+        <p class="book-head__kicker">Open-access book, version {BOOK.version}</p>
+        <h1>{BOOK.title}</h1>
+        <p class="dek">{BOOK.subtitle}</p>
+        <p class="book-head__meta">By <strong>{AUTHOR.name}</strong> &middot; Published <time datetime={BOOK.published}>{BOOK.publishedLabel}</time></p>
+        <p class="book-head__cta">
+          <a class="btn" href={BOOK.zenodoUrl} rel="noopener">Download the full PDF free on Zenodo</a>
+          <span class="doi">DOI: <a href={doiUrl} rel="noopener">{BOOK.doi}</a></span>
+        </p>
+      </div>
+      <BookCover class="book-head__cover" />
+    </header>
+  </div>
+
+  <div class="narrow prose">
+    <h2>Summary</h2>
+    {BOOK.summary.map((para) => <p>{para}</p>)}
+
+    <h2>Who it is for</h2>
+    <ul>{BOOK.audience.map((a) => <li>{a}</li>)}</ul>
+
+    <h2>Book details</h2>
+    <DataTable caption="Book details" source="Zenodo record" sourceUrl={BOOK.zenodoUrl}>
+      <Table>
+        <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+        <tbody>{details.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+      </Table>
+    </DataTable>
+
+    <h2>Inside the book</h2>
+    <p>The book has four modules{totalChapters > 0 ? ` and ${totalChapters} chapters` : ' and nine chapters'}. Each chapter ends with key takeaways, and several add checklists.</p>
+    {BOOK.modules.map((m, i) => (
+      <section class="module">
+        <h3>Module {i + 1}: {m.title}</h3>
+        <p>{m.summary}</p>
+        {m.chapters.length > 0 && (
+          <ol class="chapters" start={m.chapters[0].number}>
+            {m.chapters.map((c) => <li><strong>{c.title}.</strong> {c.summary}</li>)}
+          </ol>
+        )}
+      </section>
+    ))}
+
+    <h2>Worked examples</h2>
+    <p>The book includes worked examples with illustrative numbers on:</p>
+    <ul>{BOOK.workedExamples.map((w) => <li>{w}</li>)}</ul>
+
+    {BOOK.tables.map((t) => (
+      <DataTable caption={t.caption} note={t.note}>
+        <Table>
+          <thead><tr>{t.headers.map((h) => <th>{h}</th>)}</tr></thead>
+          <tbody>{t.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+        </Table>
+      </DataTable>
+    ))}
+
+    <h2>Cite this book</h2>
+    <p>Please cite the version you used, and use the DOI.</p>
+    <h3>APA</h3>
+    <div class="cite-block">
+      <p id="cite-apa">Aroheinä, J. ({BOOK.published.slice(0, 4)}). <em>{BOOK.title}</em> (Version {BOOK.version}). {BOOK.publisher}. <a href={doiUrl} rel="noopener">{doiUrl}</a></p>
+      <button type="button" class="copy" data-copy="#cite-apa">Copy APA</button>
+    </div>
+    <h3>BibTeX</h3>
+    <div class="cite-block">
+      <pre><code id="cite-bibtex">{bibtex}</code></pre>
+      <button type="button" class="copy" data-copy="#cite-bibtex">Copy BibTeX</button>
+    </div>
+    <h3>DOI</h3>
+    <p><a href={doiUrl} rel="noopener">{doiUrl}</a></p>
+
+    <aside class="book-end" aria-labelledby="get-book">
+      <h2 id="get-book">Get the book</h2>
+      <p>The full PDF is free to download from the Zenodo open repository.</p>
+      <p class="book-head__cta">
+        <a class="btn" href={BOOK.zenodoUrl} rel="noopener">Download the full PDF free on Zenodo</a>
+        <span class="doi">DOI: <a href={doiUrl} rel="noopener">{BOOK.doi}</a></span>
+      </p>
+    </aside>
+
+    <aside class="author-box" aria-labelledby="about-author">
+      <h2 id="about-author">About the author</h2>
+      <p><strong>{AUTHOR.name}.</strong> {AUTHOR.bio} <a href="/about/">More about me</a>.</p>
+    </aside>
+  </div>
+</BaseLayout>
+
+<script>
+  // "Copy" buttons for the citation blocks
+  document.querySelectorAll<HTMLButtonElement>('button.copy').forEach((btn) => {
+    const label = btn.textContent;
+    btn.addEventListener('click', async () => {
+      const el = document.querySelector(btn.dataset.copy ?? '');
+      const text = el?.textContent?.trim() ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied';
+      } catch {
+        // Fallback: select the text so the visitor can copy it manually
+        if (el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s?.removeAllRanges(); s?.addRange(r); }
+        btn.textContent = 'Press Ctrl+C';
+      }
+      setTimeout(() => (btn.textContent = label), 2000);
+    });
+  });
+</script>
