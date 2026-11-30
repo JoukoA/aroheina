@@ -1,0 +1,17 @@
+---
+import { BOOK } from '../book';
+import { AUTHOR } from '../config';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<div class={`book-cover ${cls}`}>
+  {BOOK.cover
+    ? <img src={BOOK.cover} alt={BOOK.coverAlt} width="600" height="900" decoding="async" />
+    : (
+      <div class="book-cover__fallback" role="img" aria-label={`Cover: ${BOOK.title}, by ${AUTHOR.name}`}>
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="currentColor"><circle cx="16" cy="16" r="4"/><circle cx="16" cy="6.5" r="2.2"/><circle cx="24.2" cy="20.8" r="2.2"/><circle cx="7.8" cy="20.8" r="2.2"/></svg>
+        <span class="book-cover__title" aria-hidden="true">{BOOK.title}</span>
+        <span class="book-cover__author" aria-hidden="true">{AUTHOR.name}</span>
+      </div>
+    )}
+</div>

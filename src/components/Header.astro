@@ -1,9 +1,11 @@
 ---
 import { SITE } from '../config';
+import { BOOK } from '../book';
 const path = Astro.url.pathname;
 const links = [
   { href: '/posts/', label: 'Posts' },
   { href: '/topics/', label: 'Topics' },
+  { href: '/book/', label: BOOK.navLabel },
   { href: '/about/', label: 'About' },
 ];
 ---
