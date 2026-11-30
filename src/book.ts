@@ -14,6 +14,7 @@ export const BOOK = {
   zenodoUrl: 'https://zenodo.org/records/23731558',
   published: '2026-10-29',
   publishedLabel: '29 October 2026',
+  version: '1.0',
   language: 'English',
   publisher: 'Zenodo',
 
