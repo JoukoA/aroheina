@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BookCover from '../components/BookCover.astro';
 import { AUTHOR, SITE } from '../config';
+import { BOOK } from '../book';
+
 const paragraphs = (AUTHOR.bioLong || AUTHOR.bio).split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -25,27 +28,28 @@ const jsonLd = {
       </figure>
     )}
     {paragraphs.map((para) => <p>{para}</p>)}
-     {AUTHOR.sameAs.length > 0 && (
+
+    <section class="block featured-book" aria-labelledby="book-heading">
+      <h2 id="book-heading">Free open-access guide</h2>
+      <div class="featured-book__grid">
+        <a class="featured-book__cover" href="/book/" tabindex="-1" aria-hidden="true"><BookCover /></a>
+        <div>
+          <p class="featured-book__title"><a href="/book/">{BOOK.title}</a></p>
+          <p class="featured-book__sub">{BOOK.subtitle}</p>
+          <p>{BOOK.tagline}</p>
+          <p class="book-head__cta">
+            <a class="btn" href="/book/">Explore the guide</a>
+            <a href={BOOK.zenodoUrl} rel="noopener">Free PDF on Zenodo</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {AUTHOR.sameAs.length > 0 && (
       <>
         <h2>Elsewhere</h2>
         <ul>{AUTHOR.sameAs.map((u) => <li><a href={u} rel="me noopener">{u}</a></li>)}</ul>
       </>
-  )}
- <section class="wrap block featured-book" aria-labelledby="book-heading">
-    <h2 id="book-heading">Free open-access guide</h2>
-    <div class="featured-book__grid">
-      <a class="featured-book__cover" href="/book/" tabindex="-1" aria-hidden="true"><BookCover /></a>
-      <div>
-        <p class="featured-book__title"><a href="/book/">{BOOK.title}</a></p>
-        <p class="featured-book__sub">{BOOK.subtitle}</p>
-        <p>{BOOK.tagline}</p>
-        <p class="book-head__cta">
-          <a class="btn" href="/book/">Explore the guide</a>
-          <a href={BOOK.zenodoUrl} rel="noopener">Free PDF on Zenodo</a>
-        </p>
-      </div>
-    </div>
-  </section>
-  
+    )}
   </div>
 </BaseLayout>
