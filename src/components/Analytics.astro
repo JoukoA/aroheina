@@ -6,7 +6,7 @@ const id = (import.meta.env.PUBLIC_ANALYTICS_ID ?? '').trim();
 const domain = new URL(import.meta.env.SITE ?? 'https://aroheina.online').hostname;
 ---
 {provider === 'goatcounter' && id && (
-  <script is:inline data-goatcounter={`https://${id}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>
+  <script is:inline data-goatcounter={`https://aroheina.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>
 )}
 {provider === 'cloudflare' && id && (
   <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: id })}></script>
