@@ -1,0 +1,53 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { TOOLS } from '../tools';
+import { AUTHOR, SITE } from '../config';
+import { fmtDate } from '../utils/posts';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const tool = TOOLS.find((t) => t.slug === slug)!;
+const url = `${SITE.url}/tools/${slug}/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      '@id': `${url}#tool`,
+      name: tool.title,
+      description: tool.description,
+      url,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Any (web browser)',
+      browserRequirements: 'Requires JavaScript',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      inLanguage: SITE.language,
+      dateModified: tool.updated,
+      author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url },
+      isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Tools', item: SITE.url + '/tools/' },
+        { '@type': 'ListItem', position: 3, name: tool.title, item: url },
+      ],
+    },
+  ],
+};
+---
+<BaseLayout title={tool.title} description={tool.description} jsonLd={jsonLd}>
+  <div class="hero-field">
+    <header class="page-header wrap">
+      <p class="crumb"><a href="/tools/">All tools</a></p>
+      <h1>{tool.title}</h1>
+      <p class="dek">{tool.short}</p>
+      <p class="tool-meta">Free &middot; runs in your browser, nothing you enter is sent anywhere &middot; last reviewed <time datetime={tool.updated}>{fmtDate(new Date(tool.updated))}</time></p>
+    </header>
+  </div>
+  <div class="wrap tool-wrap"><slot /></div>
+  <div class="narrow prose tool-about"><slot name="about" /></div>
+</BaseLayout>
