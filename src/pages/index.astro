@@ -1,75 +1,30 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
-import { SITE, AUTHOR, TOPICS } from '../config';
-import { getPosts } from '../utils/posts';
-import BookCover from '../components/BookCover.astro';
-import { BOOK } from '../book';
-
-const all = await getPosts();
-const posts = all.slice(0, 8);
-
-// Topic cloud: every topic is shown; size grows with the number of posts (1 post = 2.4rem, +0.8rem per extra post, capped at 4.8rem).
-// Topics without posts are shown quietly, without a link (they have no page yet).
-const cloud = TOPICS.map((t) => {
-  const count = all.filter((p) => p.data.topics.includes(t.slug)).length;
-  const size = count > 0 ? Math.min(2.4 + (count - 1) * 0.8, 4.8) : 1.5;
-  return { ...t, count, size };
-});
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Blog',
-    '@id': `${SITE.url}/#blog`,
-    name: SITE.name,
-    description: SITE.description,
-    url: SITE.url + '/',
-    inLanguage: SITE.language,
-    author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url },
-  },
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' },
-];
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TOOLS } from '../../tools';
+import { fmtDate } from '../../utils/posts';
+const tools = [...TOOLS].sort((a, b) => b.updated.localeCompare(a.updated));
 ---
-<BaseLayout title={SITE.name} description={SITE.description} jsonLd={jsonLd}>
+<BaseLayout title="Tools" description="Free calculators for methane and carbon-market decisions: methane intensity, CO₂e conversion, ETS decarbonisation economics. They run in your browser.">
   <div class="hero-field">
-    <section class="hero wrap">
-      <h1>{SITE.tagline}</h1>
-      <p class="dek">{SITE.description}</p>
-    </section>
+    <header class="page-header wrap">
+      <h1>Tools</h1>
+      <p class="dek">Free calculators for methane and carbon-market decisions. Each one explains its method and sources, and runs in your browser: nothing you enter is sent anywhere.</p>
+    </header>
   </div>
-
-  <section class="wrap block" aria-labelledby="topics-heading">
-    <h2 id="topics-heading">Topics</h2>
-    <ul class="cloud">
-      {cloud.map((t) => (
-        <li class={t.count > 0 ? 'is-active' : 'is-empty'} style={`--size:${t.size}rem`}>
-          {t.count > 0
-            ? <a href={`/topics/${t.slug}/`} title={`${t.count} ${t.count === 1 ? 'post' : 'posts'}`}>{t.label}</a>
-            : <span title="No posts yet">{t.label}</span>}
+  <div class="wrap">
+    <ul class="post-list">
+      {tools.map((t) => (
+        <li>
+          <article>
+            <div class="meta">
+              <span>{t.category}</span>
+              <span>Reviewed <time datetime={t.updated}>{fmtDate(new Date(t.updated))}</time></span>
+            </div>
+            <h2><a href={`/tools/${t.slug}/`}>{t.title}</a></h2>
+            <p>{t.short}</p>
+          </article>
         </li>
       ))}
     </ul>
-  </section>
-
- <section class="wrap block featured-book" aria-labelledby="book-heading">
-    <h2 id="book-heading">Free open-access guide</h2>
-    <div class="featured-book__grid">
-      <a class="featured-book__cover" href="/book/" tabindex="-1" aria-hidden="true"><BookCover /></a>
-      <div>
-        <p class="featured-book__title"><a href="/book/">{BOOK.title}</a></p>
-        <p class="featured-book__sub">{BOOK.subtitle}</p>
-        <p>{BOOK.tagline}</p>
-        <p class="book-head__cta">
-          <a class="btn" href="/book/">Explore the guide</a>
-          <a href={BOOK.zenodoUrl} rel="noopener">Free PDF on Zenodo</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap block" aria-labelledby="latest">
-    <div class="section-head"><h2 id="latest">Latest posts</h2><a href="/posts/">All posts</a></div>
-    <ul class="post-list">{posts.map((p) => <PostCard post={p} level={3} />)}</ul>
-  </section>
+  </div>
 </BaseLayout>

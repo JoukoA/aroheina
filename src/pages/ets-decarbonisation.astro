@@ -1,0 +1,213 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { ETS_DEFAULTS, etsView } from '../../lib/ets';
+
+const CUR = '€';
+const view = etsView(ETS_DEFAULTS, CUR);
+
+type Param = { id: keyof typeof ETS_DEFAULTS; label: string; min: number; max: number; step: number; unit: 't' | 'cur' | 'cur/t' | '%' | '%/yr' | 'years'; hint?: string };
+const groups: { title: string; tone: string; params: Param[]; note?: string }[] = [
+  { title: 'Operational parameters', tone: 'neutral', params: [
+    { id: 'baselineEmissions', label: 'Annual baseline emissions', min: 5000, max: 200000, step: 1000, unit: 't' },
+    { id: 'freeAllocation', label: 'Free allocation at year 0', min: 0, max: 200000, step: 1000, unit: 't' },
+    { id: 'phaseOutRate', label: 'Free allocation phase-out rate', min: 0, max: 20, step: 0.5, unit: '%/yr' },
+  ] },
+  { title: 'Market variables', tone: 'bad', params: [
+    { id: 'carbonPrice', label: 'Initial carbon price', min: 20, max: 200, step: 1, unit: 'cur/t' },
+    { id: 'priceGrowth', label: 'Annual carbon price growth', min: 0, max: 15, step: 0.5, unit: '%/yr' },
+    { id: 'horizon', label: 'Time horizon', min: 3, max: 20, step: 1, unit: 'years' },
+  ] },
+  { title: 'Decarbonisation project', tone: 'good', params: [
+    { id: 'capex', label: 'Investment (capex)', min: 100000, max: 15000000, step: 50000, unit: 'cur' },
+    { id: 'reductionPct', label: 'Emissions reduction', min: 5, max: 100, step: 1, unit: '%' },
+  ], note: 'Decarbonised emissions = baseline × (1 − reduction), applied identically every year.' },
+];
+const short = (n: number) => (n >= 1e6 ? `${n / 1e6}M` : n >= 1e3 ? `${n / 1e3}k` : `${n}`);
+const scale = (v: number, u: Param['unit']) =>
+  u === 't' ? `${v.toLocaleString('en-GB')} t` : u === 'cur' ? short(v) : u === 'cur/t' ? `${v}` : u === 'years' ? `${v} yrs` : `${v}%`;
+const isCur = (u: Param['unit']) => u === 'cur' || u === 'cur/t';
+---
+<ToolLayout slug="ets-decarbonisation">
+  <div id="ets-tool">
+    <div class="tool-bar">
+      <label>Currency symbol
+        <select id="ets-currency" aria-label="Currency symbol">
+          <option value="€" selected>€ (EUR)</option><option value="$">$ (USD)</option><option value="£">£ (GBP)</option>
+        </select>
+      </label>
+      <button type="button" class="copy" id="ets-reset">Reset to example values</button>
+    </div>
+
+    <div class="tool-panels">
+      {groups.map((g) => (
+        <section class={`panel panel--${g.tone}`} aria-label={g.title}>
+          <h2>{g.title}</h2>
+          {g.params.map((p) => (
+            <div class="param">
+              <label for={`n-${p.id}`}>{p.label}</label>
+              <div class="param__row">
+                <input type="range" data-param={p.id} min={p.min} max={p.max} step={p.step} value={ETS_DEFAULTS[p.id]} aria-label={`${p.label} (slider)`} />
+                <span class="param__num">
+                  <input type="number" id={`n-${p.id}`} data-param={p.id} min={p.min} max={p.max} step={p.step} value={ETS_DEFAULTS[p.id]} inputmode="decimal" />
+                  <span class="unit">{isCur(p.unit) && <span class="cur">{CUR}</span>}{p.unit === 't' ? 't' : p.unit === 'cur/t' ? '/t' : p.unit === 'cur' ? '' : p.unit === 'years' ? 'yrs' : p.unit}</span>
+                </span>
+              </div>
+              <div class="param__scale"><span>{isCur(p.unit) ? <><span class="cur">{CUR}</span>{scale(p.min, p.unit)}</> : scale(p.min, p.unit)}</span><span>{isCur(p.unit) ? <><span class="cur">{CUR}</span>{scale(p.max, p.unit)}</> : scale(p.max, p.unit)}</span></div>
+            </div>
+          ))}
+          {g.note && <p class="note">{g.note}</p>}
+        </section>
+      ))}
+    </div>
+
+    <section class="result" aria-labelledby="ets-result-h" aria-live="polite">
+      <h2 id="ets-result-h" class="visually-hidden">Result</h2>
+      <p class="result__label" data-out="heroLabel">{view.heroLabel}</p>
+      <p class="result__value" data-out="heroValue" data-tone={view.heroTone}>{view.heroValue}</p>
+      <p class="result__note" data-out="heroNote">{view.heroNote}</p>
+      <dl class="result__side">
+        <div><dt>Business-as-usual exposure</dt><dd data-out="sideBau" data-tone="bad">{view.sideBau}</dd></div>
+        <div><dt>Decarbonisation cost</dt><dd data-out="sideDecarb" data-tone="warn">{view.sideDecarb}</dd></div>
+        <div><dt>Payback</dt><dd data-out="sidePayback">{view.sidePayback}</dd></div>
+      </dl>
+    </section>
+
+    <section class="chart-box" aria-labelledby="ets-chart-h">
+      <h2 id="ets-chart-h">Cumulative cost: business as usual vs. decarbonised</h2>
+      <p class="note">The decarbonised line includes the investment at year 0 plus the remaining carbon cost each year.</p>
+      <p class="legend"><span><i style="background:var(--bad)"></i>Business as usual</span><span><i style="background:var(--good)"></i>Decarbonised (incl. investment)</span><span><i style="background:var(--warn)"></i>Payback</span></p>
+      <div id="ets-chart" set:html={view.chartSvg} />
+      <div class="chart-tip" id="ets-tip" role="presentation"></div>
+    </section>
+
+    <div class="kpis" aria-label="Key figures">
+      <div class="kpi"><p class="kpi__label">Total BAU exposure</p><p class="kpi__value" data-out="kBau" data-tone="bad">{view.kBau}</p><p class="kpi__sub" data-out="kBauSub">{view.kBauSub}</p></div>
+      <div class="kpi"><p class="kpi__label">Total decarbonisation cost</p><p class="kpi__value" data-out="kDecarb" data-tone="warn">{view.kDecarb}</p><p class="kpi__sub">Investment + residual carbon cost</p></div>
+      <div class="kpi"><p class="kpi__label" data-out="kNetLabel">{view.kNetLabel}</p><p class="kpi__value" data-out="kNet" data-tone={view.kNetTone}>{view.kNet}</p><p class="kpi__sub" data-out="kNetSub">{view.kNetSub}</p></div>
+      <div class="kpi"><p class="kpi__label">Marginal abatement cost</p><p class="kpi__value" data-out="kMac" data-tone={view.kMacTone}>{view.kMac}</p><p class="kpi__sub" data-out="kMacSub">{view.kMacSub}</p></div>
+      <div class="kpi"><p class="kpi__label">Payback period</p><p class="kpi__value" data-out="kPayback">{view.kPayback}</p><p class="kpi__sub">Time for carbon savings to cover the investment</p></div>
+    </div>
+
+    <details class="data-details">
+      <summary>Year-by-year table</summary>
+      <div class="table-scroll" role="region" aria-label="Year-by-year results, scrolls horizontally on small screens" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Year</th><th scope="col">Carbon price (<span class="cur">{CUR}</span>/t)</th><th scope="col">Free allocation (t)</th><th scope="col">BAU cost, year (<span class="cur">{CUR}</span>)</th><th scope="col">Decarbonised cost, year (<span class="cur">{CUR}</span>)</th><th scope="col">BAU, cumulative (<span class="cur">{CUR}</span>)</th><th scope="col">Decarbonised, cumulative (<span class="cur">{CUR}</span>)</th></tr></thead>
+          <tbody id="ets-rows" set:html={view.tableRows} />
+        </table>
+      </div>
+    </details>
+  </div>
+
+  <Fragment slot="about">
+    <h2>What this calculator does</h2>
+    <p>Under an emissions trading system (ETS), a facility pays for the emissions it cannot cover with free allocation. As free allocation is phased out and carbon prices rise, that bill grows. This calculator compares two futures over a chosen horizon: <strong>business as usual</strong>, where emissions stay at the baseline, and a <strong>decarbonisation project</strong> that costs money now and cuts emissions by a fixed share. It then shows whether, and when, the carbon savings pay for the investment.</p>
+
+    <h2>How to use it</h2>
+    <ol>
+      <li>Set your annual baseline emissions and the free allocation you receive today (both in tonnes CO₂e).</li>
+      <li>Choose the phase-out rate for free allocation, the carbon price today and how fast you expect it to grow.</li>
+      <li>Enter the investment cost and the share of emissions the project removes.</li>
+      <li>Read the net result, payback and abatement cost. Test the sensitivity by moving the carbon price growth and the phase-out rate: they usually matter most.</li>
+    </ol>
+
+    <h2>Method and assumptions</h2>
+    <ul>
+      <li>The carbon price compounds each year at the chosen growth rate: price in year <em>t</em> = initial price × (1 + growth)<sup><em>t</em></sup>.</li>
+      <li>Free allocation shrinks by a constant percentage each year (geometric decay). A real scheme may use a stepped legal schedule, so this is an approximation.</li>
+      <li>Annual carbon cost = (emissions − free allocation, never below zero) × price. Business-as-usual emissions stay at the baseline; the project case uses baseline × (1 − reduction).</li>
+      <li>Figures are nominal (not discounted) and in the currency you choose. The symbol changes the display only; no conversion is made.</li>
+      <li>The project has no running costs, subsidies or tax effects, and the reduction is the same every year.</li>
+    </ul>
+
+    <h2>Reading the results</h2>
+    <ul>
+      <li><strong>Net savings</strong> is the business-as-usual carbon bill minus the decarbonised case (investment plus remaining carbon cost) over the horizon.</li>
+      <li><strong>Payback</strong> is when cumulative carbon-cost savings first cover the investment, interpolated within the year.</li>
+      <li><strong>Marginal abatement cost</strong> is the investment minus the carbon-cost savings, divided by the tonnes avoided. A negative value means the project pays for itself.</li>
+    </ul>
+
+    <h2>Limitations</h2>
+    <p>This is an illustration for screening investments, not a forecast or financial advice. It ignores discounting, financing costs, operating-cost changes, price volatility and policy changes. For a decision, test several price paths and use your own finance team’s discount rate.</p>
+
+    <p>Related: the <a href="/tools/methane-intensity/">methane intensity calculator</a>, and the free guide <a href="/book/">Methane emissions management in the energy sector</a>.</p>
+  </Fragment>
+</ToolLayout>
+
+<script>
+  import { ETS_DEFAULTS, etsView, chartModel, type EtsParams } from '../../lib/ets';
+
+  const root = document.getElementById('ets-tool') as HTMLElement;
+  const keys = Object.keys(ETS_DEFAULTS) as (keyof EtsParams)[];
+  const cur = document.getElementById('ets-currency') as HTMLSelectElement;
+  const rng = (k: string) => root.querySelector<HTMLInputElement>(`input[type=range][data-param="${k}"]`)!;
+  const num = (k: string) => root.querySelector<HTMLInputElement>(`input[type=number][data-param="${k}"]`)!;
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+  function read(): EtsParams {
+    const p = {} as EtsParams;
+    for (const k of keys) {
+      const el = num(k);
+      const v = Number(el.value);
+      p[k] = clamp(Number.isFinite(v) && el.value !== '' ? v : Number(el.min), Number(el.min), Number(el.max));
+    }
+    return p;
+  }
+
+  let last: ReturnType<typeof etsView> = etsView(ETS_DEFAULTS, cur.value);
+  const chart = document.getElementById('ets-chart')!;
+  const tip = document.getElementById('ets-tip') as HTMLElement;
+
+  function render() {
+    const c = cur.value;
+    last = etsView(read(), c);
+    root.querySelectorAll('.cur').forEach((e) => (e.textContent = c));
+    root.querySelectorAll<HTMLElement>('[data-out]').forEach((el) => {
+      const key = el.dataset.out as keyof typeof last;
+      if (typeof last[key] === 'string') el.textContent = last[key] as string;
+    });
+    const tones: Record<string, string> = { heroValue: last.heroTone, kNet: last.kNetTone, kMac: last.kMacTone };
+    for (const [k, t] of Object.entries(tones)) root.querySelector<HTMLElement>(`[data-out="${k}"]`)?.setAttribute('data-tone', t);
+    chart.innerHTML = last.chartSvg;
+    document.getElementById('ets-rows')!.innerHTML = last.tableRows;
+    tip.style.display = 'none';
+  }
+
+  for (const k of keys) {
+    rng(k).addEventListener('input', () => { num(k).value = rng(k).value; render(); });
+    num(k).addEventListener('input', () => { const v = Number(num(k).value); if (num(k).value !== '' && Number.isFinite(v)) rng(k).value = String(clamp(v, Number(num(k).min), Number(num(k).max))); render(); });
+    num(k).addEventListener('change', () => { const p = read(); num(k).value = String(p[k]); rng(k).value = String(p[k]); render(); });
+  }
+  cur.addEventListener('change', render);
+  document.getElementById('ets-reset')!.addEventListener('click', () => {
+    for (const k of keys) { num(k).value = String(ETS_DEFAULTS[k]); rng(k).value = String(ETS_DEFAULTS[k]); }
+    render();
+  });
+
+  // Hover / touch: show the values for the nearest year
+  const box = chart.parentElement as HTMLElement;
+  function showAt(clientX: number) {
+    const svg = chart.querySelector('svg');
+    if (!svg) return;
+    const m = chartModel(last.sim);
+    const r = svg.getBoundingClientRect();
+    const sx = ((clientX - r.left) / r.width) * m.W;
+    const yr = clamp(Math.round(((sx - m.ml) / m.pw) * m.horizon), 0, m.horizon);
+    const pt = last.sim.years[yr];
+    const c = cur.value;
+    const line = svg.querySelector<SVGLineElement>('.hover-line')!;
+    const dB = svg.querySelector<SVGCircleElement>('.hover-dot--bad')!;
+    const dG = svg.querySelector<SVGCircleElement>('.hover-dot--good')!;
+    line.setAttribute('x1', String(m.x(yr))); line.setAttribute('x2', String(m.x(yr))); line.style.display = '';
+    dB.setAttribute('cx', String(m.x(yr))); dB.setAttribute('cy', String(m.y(pt.cumulativeBAU))); dB.style.display = '';
+    dG.setAttribute('cx', String(m.x(yr))); dG.setAttribute('cy', String(m.y(pt.cumulativeDecarb))); dG.style.display = '';
+    const f = (n: number) => `${c}${Math.round(n).toLocaleString('en-GB')}`;
+    tip.innerHTML = `<strong>Year ${yr}</strong><br>Business as usual: ${f(pt.cumulativeBAU)}<br>Decarbonised: ${f(pt.cumulativeDecarb)}`;
+    tip.style.display = 'block';
+    const left = (m.x(yr) / m.W) * r.width + (r.left - box.getBoundingClientRect().left);
+    tip.style.left = `${Math.min(left + 12, box.clientWidth - tip.offsetWidth - 4)}px`;
+    tip.style.top = `${svg.getBoundingClientRect().top - box.getBoundingClientRect().top + 24}px`;
+  }
+  chart.addEventListener('pointermove', (e) => showAt((e as PointerEvent).clientX));
+  chart.addEventListener('pointerleave', () => { tip.style.display = 'none'; chart.querySelectorAll<SVGElement>('.hover-line,.hover-dot').forEach((n) => (n.style.display = 'none')); });
+</script>

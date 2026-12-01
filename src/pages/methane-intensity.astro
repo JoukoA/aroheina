@@ -1,0 +1,169 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { MI_DEFAULTS, THROUGHPUT_UNITS, EMITTED_UNITS, REF_TEMPS, GWP_SETS, miView } from '../../lib/methane';
+
+const d = MI_DEFAULTS;
+const v = miView(d);
+if (!v.valid) throw new Error('Default values for the methane intensity calculator must be valid');
+---
+<ToolLayout slug="methane-intensity">
+  <div id="mi-tool">
+    <div class="tool-panels">
+      <section class="panel panel--neutral" aria-label="Gas throughput">
+        <h2>Gas throughput</h2>
+        <div class="field">
+          <label for="mi-throughput">Gas produced or marketed</label>
+          <div class="field__pair">
+            <input type="number" id="mi-throughput" min="0" step="any" value={d.throughput} inputmode="decimal" />
+            <select id="mi-throughput-unit" aria-label="Unit for gas throughput">
+              {THROUGHPUT_UNITS.map((u) => <option value={u.id} selected={u.id === d.throughputUnit}>{u.label}</option>)}
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="mi-share">Methane share of the gas (% by volume)</label>
+          <input type="number" id="mi-share" min="0" max="100" step="any" value={d.ch4Share} inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="mi-temp">Reference temperature for volumes</label>
+          <select id="mi-temp">
+            {REF_TEMPS.map((t) => <option value={t.id} selected={t.id === d.refTemp}>{t.label}</option>)}
+          </select>
+        </div>
+      </section>
+
+      <section class="panel panel--bad" aria-label="Methane emissions">
+        <h2>Methane emissions</h2>
+        <div class="field">
+          <label for="mi-emitted">Methane emitted (venting, flaring slip, leaks)</label>
+          <div class="field__pair">
+            <input type="number" id="mi-emitted" min="0" step="any" value={d.emitted} inputmode="decimal" />
+            <select id="mi-emitted-unit" aria-label="Unit for methane emitted">
+              {EMITTED_UNITS.map((u) => <option value={u.id} selected={u.id === d.emittedUnit}>{u.label}</option>)}
+            </select>
+          </div>
+        </div>
+        <p class="note">Use the same period and boundary for emissions and gas. Example values are illustrative.</p>
+      </section>
+
+      <section class="panel panel--good" aria-label="Climate metric">
+        <h2>CO₂e conversion</h2>
+        <div class="field">
+          <label for="mi-gwp">Global warming potential source</label>
+          <select id="mi-gwp">
+            {GWP_SETS.map((g) => <option value={g.id} selected={g.id === d.gwpSet}>{g.label}</option>)}
+          </select>
+        </div>
+        <p class="note">AR6: GWP100 29.8, GWP20 82.5. AR5: GWP100 28, GWP20 84. Mm³ = million cubic metres; bcm = billion cubic metres; MMscf = million standard cubic feet; Bscf = billion standard cubic feet.</p>
+        <button type="button" class="copy" id="mi-reset">Reset to example values</button>
+      </section>
+    </div>
+
+    <section class="result" aria-labelledby="mi-result-h" aria-live="polite">
+      <h2 id="mi-result-h" class="visually-hidden">Result</h2>
+      <p class="result__label">Methane intensity</p>
+      <p class="result__value" data-out="intensityText" data-tone={v.tone}>{v.intensityText}</p>
+      <p class="result__note" data-out="status">{v.status} <span class="muted">This is an illustration, not a compliance test.</span></p>
+      <p class="invalid" id="mi-invalid" hidden>Enter a gas volume above zero, a methane share between 0 and 100, and a non-negative emission to see a result.</p>
+    </section>
+
+    <div class="bars" aria-label="Comparison with industry ambitions">
+      <div class="bar bar--you"><div class="bar__label"><span>Your value</span><strong data-out="barYouText">{v.barYouText}</strong></div><div class="bar__track"><div class="bar__fill" data-bar="barYou" style={`--w:${v.barYou}`}></div></div></div>
+      <div class="bar"><div class="bar__label"><span>OGCI 2025 ambition: well below 0.20%</span><strong>0.20%</strong></div><div class="bar__track"><div class="bar__fill" data-bar="bar2025" style={`--w:${v.bar2025}`}></div></div></div>
+      <div class="bar"><div class="bar__label"><span>OGCI collective 2030 ambition</span><strong>0.10%</strong></div><div class="bar__track"><div class="bar__fill" data-bar="bar2030" style={`--w:${v.bar2030}`}></div></div></div>
+    </div>
+
+    <div class="kpis" aria-label="Detailed results">
+      <div class="kpi"><p class="kpi__label">Methane in the gas</p><p class="kpi__value" data-out="ch4InGas">{v.ch4InGas}</p><p class="kpi__sub">Denominator of the intensity</p></div>
+      <div class="kpi"><p class="kpi__label">Methane emitted</p><p class="kpi__value" data-out="emitted">{v.emitted}</p><p class="kpi__sub">Numerator of the intensity</p></div>
+      <div class="kpi"><p class="kpi__label">Lost gas, as volume</p><p class="kpi__value" data-out="lostGas">{v.lostGas}</p><p class="kpi__sub">Pure methane at the reference temperature</p></div>
+      <div class="kpi"><p class="kpi__label">As share of total gas volume</p><p class="kpi__value" data-out="shareOfTotal">{v.shareOfTotal}</p><p class="kpi__sub">Use this if your programme divides by total gas, not methane</p></div>
+      <div class="kpi"><p class="kpi__label">CO₂e, 100-year (GWP100)</p><p class="kpi__value" data-out="co2e100">{v.co2e100}</p><p class="kpi__sub">Per year of emissions</p></div>
+      <div class="kpi"><p class="kpi__label">CO₂e, 20-year (GWP20)</p><p class="kpi__value" data-out="co2e20">{v.co2e20}</p><p class="kpi__sub">Per year of emissions</p></div>
+    </div>
+  </div>
+
+  <Fragment slot="about">
+    <h2>What methane intensity measures</h2>
+    <p>Methane intensity is the amount of methane an operation emits relative to the gas it handles. It lets you compare a small producer with a large one, or one year with the next, without being misled by changes in volume. A common definition, used by the Oil and Gas Climate Initiative (OGCI), is methane emissions from operated upstream assets divided by the volume of marketed gas.<sup><a href="#src-1">[1]</a></sup></p>
+    <p>Programmes differ in the denominator (methane in the gas, total gas, or energy delivered), in the boundary (upstream only, or the whole chain) and in the unit basis. Always check which definition applies before you report or compare a number. This calculator uses <strong>methane emitted ÷ methane contained in the gas throughput, on a mass basis</strong>, and also shows the share of total gas volume for programmes that divide by total gas.</p>
+
+    <h2>How the calculation works</h2>
+    <ol>
+      <li><strong>Gas volume</strong> in your chosen unit is converted to cubic metres per year (1 ft³ = 0.0283168 m³; MMscf/d × 365 for a year).</li>
+      <li><strong>Methane in the gas</strong> = volume × methane share × methane density at the reference temperature.</li>
+      <li><strong>Methane density</strong> is calculated with the ideal gas law at 101.325 kPa: about 0.716 kg/m³ at 0 °C, 0.678 kg/m³ at 15 °C and 0.667 kg/m³ at 20 °C. Real-gas behaviour differs slightly, by well under 1% at these conditions.</li>
+      <li><strong>Intensity (%)</strong> = methane emitted ÷ methane in the gas × 100.</li>
+      <li><strong>CO₂e</strong> = methane emitted × the global warming potential for the chosen time horizon.</li>
+    </ol>
+
+    <h2>Reference values</h2>
+    <p>OGCI set a collective ambition for its member companies’ operated upstream assets of well below 0.20% methane intensity by 2025, and has a collective ambition of 0.10% by 2030.<sup><a href="#src-1">[1]</a>,<a href="#src-2">[2]</a></sup> These are voluntary group targets, not legal limits or thresholds for an individual site, so treat the comparison as context only. Regulatory regimes such as the EU Methane Regulation and OGMP 2.0 have their own requirements: see the <a href="/book/">free guide</a> for how they fit together.</p>
+
+    <h2>Global warming potentials</h2>
+    <p>Methane warms far more strongly than CO₂ over short periods, so the horizon matters. The IPCC’s Sixth Assessment Report gives fossil methane a 100-year warming potential of 29.8 and a 20-year potential of 82.5; the Fifth Assessment Report gives 28 and 84 (without climate-carbon feedbacks).<sup><a href="#src-3">[3]</a></sup> Use the value your reporting framework prescribes.</p>
+
+    <h2>Limitations</h2>
+    <p>The tool does not estimate emissions; you supply them, ideally from measurement-based methods rather than generic factors. It assumes a uniform methane share and a single reference temperature, and it ignores uncertainty in both emissions and volumes. The result is an indication for planning and communication, not a compliance determination.</p>
+
+    <section class="sources" aria-labelledby="mi-sources">
+      <h2 id="mi-sources">Sources</h2>
+      <ol>
+        <li id="src-1"><a href="https://www.ogci.com/progress-report/staying-the-course/towards-net-zero-operations/" rel="noopener">OGCI, “Towards net zero operations”: methane intensity ambition and definition (emissions as a share of marketed gas)</a>. Oil and Gas Climate Initiative.</li>
+        <li id="src-2"><a href="https://www.iea.org/reports/pledges-to-progress-2026/summary-of-results-2" rel="noopener">Pledges to Progress 2026: summary of results</a>. International Energy Agency (OGCI methodology and 0.10% ambition for 2030).</li>
+        <li id="src-3"><a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/" rel="noopener">IPCC AR6 Working Group I, Chapter 7: The Earth’s energy budget, climate feedbacks and climate sensitivity</a> (methane GWP values), and IPCC AR5 Working Group I, Chapter 8.</li>
+      </ol>
+    </section>
+    <p>Related: the <a href="/tools/ets-decarbonisation/">ETS decarbonisation calculator</a>.</p>
+  </Fragment>
+</ToolLayout>
+
+<script>
+  import { MI_DEFAULTS, miView, type MiParams } from '../../lib/methane';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const f = {
+    throughput: $<HTMLInputElement>('mi-throughput'),
+    throughputUnit: $<HTMLSelectElement>('mi-throughput-unit'),
+    ch4Share: $<HTMLInputElement>('mi-share'),
+    emitted: $<HTMLInputElement>('mi-emitted'),
+    emittedUnit: $<HTMLSelectElement>('mi-emitted-unit'),
+    refTemp: $<HTMLSelectElement>('mi-temp'),
+    gwpSet: $<HTMLSelectElement>('mi-gwp'),
+  };
+  const root = $('mi-tool');
+  const invalid = $('mi-invalid');
+
+  const read = (): MiParams => ({
+    throughput: Number(f.throughput.value),
+    throughputUnit: f.throughputUnit.value,
+    ch4Share: Number(f.ch4Share.value),
+    emitted: Number(f.emitted.value),
+    emittedUnit: f.emittedUnit.value,
+    refTemp: Number(f.refTemp.value),
+    gwpSet: f.gwpSet.value,
+  });
+
+  function render() {
+    const v = miView(read());
+    const result = root.querySelector('.result') as HTMLElement;
+    result.classList.toggle('is-invalid', !v.valid);
+    invalid.hidden = v.valid;
+    if (!v.valid) return;
+    root.querySelectorAll<HTMLElement>('[data-out]').forEach((el) => {
+      const key = el.dataset.out as keyof typeof v;
+      if (key === 'status') el.innerHTML = `${v.status} <span class="muted">This is an illustration, not a compliance test.</span>`;
+      else if (typeof v[key] === 'string') el.textContent = v[key] as string;
+    });
+    root.querySelector('[data-out="intensityText"]')?.setAttribute('data-tone', v.tone);
+    root.querySelectorAll<HTMLElement>('[data-bar]').forEach((el) => el.style.setProperty('--w', v[el.dataset.bar as 'barYou' | 'bar2025' | 'bar2030']));
+  }
+
+  Object.values(f).forEach((el) => { el.addEventListener('input', render); el.addEventListener('change', render); });
+  $('mi-reset').addEventListener('click', () => {
+    f.throughput.value = String(MI_DEFAULTS.throughput); f.throughputUnit.value = MI_DEFAULTS.throughputUnit;
+    f.ch4Share.value = String(MI_DEFAULTS.ch4Share); f.emitted.value = String(MI_DEFAULTS.emitted);
+    f.emittedUnit.value = MI_DEFAULTS.emittedUnit; f.refTemp.value = String(MI_DEFAULTS.refTemp); f.gwpSet.value = MI_DEFAULTS.gwpSet;
+    render();
+  });
+</script>
