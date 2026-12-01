@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TOOLS } from '../../tools';
+import { fmtDate } from '../../utils/posts';
+const tools = [...TOOLS].sort((a, b) => b.updated.localeCompare(a.updated));
+---
+<BaseLayout title="Tools" description="Free calculators for methane and carbon-market decisions: methane intensity, CO₂e conversion, ETS decarbonisation economics. They run in your browser.">
+  <div class="hero-field">
+    <header class="page-header wrap">
+      <h1>Tools</h1>
+      <p class="dek">Free calculators for methane and carbon-market decisions. Each one explains its method and sources, and runs in your browser: nothing you enter is sent anywhere.</p>
+    </header>
+  </div>
+  <div class="wrap">
+    <ul class="post-list">
+      {tools.map((t) => (
+        <li>
+          <article>
+            <div class="meta">
+              <span>{t.category}</span>
+              <span>Reviewed <time datetime={t.updated}>{fmtDate(new Date(t.updated))}</time></span>
+            </div>
+            <h2><a href={`/tools/${t.slug}/`}>{t.title}</a></h2>
+            <p>{t.short}</p>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
