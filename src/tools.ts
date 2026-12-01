@@ -1,0 +1,23 @@
+// Registry of tools. To add a tool: add an entry here and create src/pages/tools/<slug>.astro.
+export const TOOLS = [
+  {
+    slug: 'methane-intensity',
+    title: 'Methane intensity calculator',
+    short: 'Work out methane intensity as a share of the methane in your gas throughput, convert emissions to CO₂e, and compare with industry ambitions.',
+    description:
+      'Free methane intensity calculator: enter gas throughput and methane emissions to get intensity (%), lost gas volume and CO₂e (GWP100 and GWP20), compared with the OGCI 0.20% and 0.10% ambitions.',
+    category: 'Measurement and reporting',
+    updated: '2026-12-01',
+  },
+  {
+    slug: 'ets-decarbonisation',
+    title: 'ETS investment and decarbonisation calculator',
+    short: 'Model your carbon-cost exposure under an emissions trading system and test the payback of a decarbonisation investment.',
+    description:
+      'Free calculator for emissions trading systems: compare the carbon bill of business as usual with a decarbonisation project, with payback, net savings and marginal abatement cost over up to 20 years.',
+    category: 'Carbon markets and capital',
+    updated: '2026-12-01',
+  },
+] as const;
+
+export type Tool = (typeof TOOLS)[number];
