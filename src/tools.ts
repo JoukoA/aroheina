@@ -18,6 +18,15 @@ export const TOOLS = [
     category: 'Carbon markets and capital',
     updated: '2026-12-01',
   },
+   {
+    slug: 'ogmp-self-assessment',
+    title: 'OGMP 2.0 self-assessment',
+    short: 'Model your carbon-cost exposure under an emissions trading system and test the payback of a decarbonisation investment.',
+    description:
+      'Answer eight questions to estimate which OGMP 2.0 reporting level your methane inventory sits at, see where the gaps are and download a PDF summary.',
+    category: 'Measurement and reporting',
+    updated: '2026-12-02',
+  },
 ] as const;
 
 export type Tool = (typeof TOOLS)[number];
