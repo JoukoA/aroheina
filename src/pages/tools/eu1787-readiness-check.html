@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU Methane Regulation Applicability and Readiness Check | Aroheina.Online</title>
+<meta name="description" content="Free check of whether Regulation (EU) 2024/1787 applies to you, how ready you are, which deadlines matter and what to do next. Reflects the November 2026 postponement deal. Runs in your browser.">
+<link rel="canonical" href="https://aroheina.online/tools/eu-methane-regulation-readiness/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="author" content="Jouko Aroheinä">
+<meta property="og:site_name" content="Aroheina.Online">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EU Methane Regulation: Applicability and Readiness Check">
+<meta property="og:description" content="Find out which obligations of Regulation (EU) 2024/1787 apply to you, check your readiness and download a PDF summary.">
+<meta property="og:url" content="https://aroheina.online/tools/eu-methane-regulation-readiness/">
+<meta property="og:image" content="https://aroheina.online/og-default.png">
+<style>
+@font-face{font-family:"Laconic Lemming";src:url(/fonts/LaconicLemming-Light.woff2) format("woff2"),url(/fonts/LaconicLemming-Light.ttf) format("truetype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Laconic Lemming";src:url(/fonts/LaconicLemming-Regular.woff2) format("woff2"),url(/fonts/LaconicLemming-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Laconic Lemming";src:url(/fonts/LaconicLemming-Italic.woff2) format("woff2"),url(/fonts/LaconicLemming-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Laconic Lemming";src:url(/fonts/LaconicLemming-Bold.woff2) format("woff2"),url(/fonts/LaconicLemming-Bold.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}
+:root{color-scheme:light;--font:"Laconic Lemming",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--paper:#edf2f2;--ink:#212929;--muted:#475656;--rule:#c3cfcf;--wash:#e0e8e8;--accent:#1c5a66;--accent-deep:#11373f;--foot-bg:#212929;--foot-ink:#edf2f2;--bad:#a8392f;--warn:#8a5a00;--pattern-opacity:.24;--wide:68rem;--s1:.5rem;--s2:1rem;--s3:1.5rem;--s4:2.5rem;--s5:4.5rem;--s6:clamp(4rem,10vw,8rem)}
+:root[data-theme=dark]{--paper:#151c1c;--ink:#e6eeee;--muted:#a3b4b4;--rule:#2d3a3a;--wash:#1c2626;--accent:#8fcad5;--accent-deep:#b9e2e9;--foot-bg:#0f1515;--foot-ink:#e6eeee;--pattern-opacity:.3;--bad:#e58a80;--warn:#e0b25a;color-scheme:dark}
+*,*:before,*:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:400;font-size:clamp(1.15rem,1.07rem + .4vw,1.3rem);line-height:1.6;font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:.06em}
+a:hover{color:var(--accent-deep);text-decoration-thickness:.13em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:30}
+.skip:focus{left:0}
+.wrap{width:min(100% - 2.5rem,var(--wide));margin-inline:auto}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.12;letter-spacing:-.02em}
+h1{font-weight:300;font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:-.035em;line-height:1.02;margin-bottom:var(--s3);text-wrap:balance}
+h3{font-size:1.3rem;margin:var(--s3) 0 var(--s1)}
+.dek{font-weight:300;font-size:clamp(1.3rem,1.1rem + .9vw,1.75rem);line-height:1.4;color:var(--muted);margin:0 0 var(--s3);max-width:38rem;text-wrap:pretty;letter-spacing:-.01em}
+main{padding-block:var(--s4) 0}
+.site-header{padding-block:1.5rem;border-bottom:1px solid var(--rule)}
+.site-header .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;justify-content:space-between}
+.brand{font-size:1.3rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.brand:hover{color:var(--accent)}
+.site-nav{display:flex;flex-wrap:wrap;gap:.3rem 1.75rem;font-size:1.05rem}
+.site-nav a{color:var(--ink);text-decoration:none;padding-block:.2rem;border-bottom:2px solid transparent}
+.site-nav a:hover{color:var(--accent)}
+.site-nav a[aria-current=page]{border-bottom-color:var(--ink)}
+.theme-toggle{font:inherit;font-size:1.05rem;color:var(--ink);background:none;border:0;border-bottom:2px solid transparent;padding:.2rem 0;cursor:pointer}
+.theme-toggle:hover{color:var(--accent)}
+.site-footer{margin-top:var(--s6);padding-block:var(--s4) var(--s5);background:var(--foot-bg);color:var(--foot-ink);font-size:1rem;line-height:1.6}
+.site-footer p{margin:0 0 .6rem;max-width:40rem}
+.site-footer p:first-child{font-size:1.5rem;font-weight:300;line-height:1.25;letter-spacing:-.015em;margin-bottom:var(--s2)}
+.site-footer a{color:var(--foot-ink);text-decoration-color:color-mix(in srgb,var(--foot-ink) 45%,transparent)}
+.hero-field{position:relative;overflow:hidden;margin-top:calc(var(--s4) * -1)}
+.hero-field:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ink);opacity:var(--pattern-opacity);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg transform='translate%2813.60 13.60%29 scale%281.15%29'%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='16' cy='6.5' r='2.2'/%3E%3Ccircle cx='24.2' cy='20.8' r='2.2'/%3E%3Ccircle cx='7.8' cy='20.8' r='2.2'/%3E%3C/g%3E%3Cg transform='translate%2877.60 77.60%29 scale%281.15%29 rotate%28180 16 16%29'%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='16' cy='6.5' r='2.2'/%3E%3Ccircle cx='24.2' cy='20.8' r='2.2'/%3E%3Ccircle cx='7.8' cy='20.8' r='2.2'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(to bottom left,#000 5%,transparent 78%);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg transform='translate%2813.60 13.60%29 scale%281.15%29'%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='16' cy='6.5' r='2.2'/%3E%3Ccircle cx='24.2' cy='20.8' r='2.2'/%3E%3Ccircle cx='7.8' cy='20.8' r='2.2'/%3E%3C/g%3E%3Cg transform='translate%2877.60 77.60%29 scale%281.15%29 rotate%28180 16 16%29'%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='16' cy='6.5' r='2.2'/%3E%3Ccircle cx='24.2' cy='20.8' r='2.2'/%3E%3Ccircle cx='7.8' cy='20.8' r='2.2'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(to bottom left,#000 5%,transparent 78%);-webkit-mask-size:128px 128px,100% 100%;mask-size:128px 128px,100% 100%;-webkit-mask-repeat:repeat,no-repeat;mask-repeat:repeat,no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero{position:relative;padding-block:var(--s4) var(--s4)}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:.98;letter-spacing:-.045em;max-width:16ch;margin-bottom:var(--s3)}
+.block{border-top:1px solid var(--ink);padding-top:var(--s2);margin-top:var(--s5)}
+.block>h2{font-size:1.1rem;letter-spacing:0;margin:0 0 var(--s3)}
+.btn{display:inline-block;font:inherit;background:var(--ink);color:var(--paper);font-weight:700;font-size:1.05rem;line-height:1.2;padding:.85rem 1.4rem;border-radius:3px;text-decoration:none;border:2px solid var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#0f1515}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover:not(:disabled){background:var(--accent);color:#0f1515}
+.muted{color:var(--muted)}
+.small{font-size:1rem}
+.intro{max-width:44rem}
+.intro p{margin:0 0 var(--s2)}
+.setup{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));max-width:44rem;margin-bottom:var(--s3)}
+.setup label{display:flex;flex-direction:column;gap:.35rem;font-weight:700;font-size:1rem}
+.setup input,.setup select{font:inherit;font-size:1rem;font-weight:400;color:var(--ink);background:var(--paper);border:1px solid var(--muted);border-radius:3px;padding:.55rem .7rem;width:100%}
+fieldset.q{border:0;border-top:1px solid var(--rule);margin:0;padding:var(--s3) 0 var(--s2);min-width:0}
+fieldset.q legend{padding:0;float:left;width:100%;margin-bottom:var(--s2)}
+fieldset.q legend+*{clear:both}
+.q-kicker{display:block;font-size:1rem;color:var(--muted);font-weight:400;letter-spacing:0;margin-bottom:.2rem}
+.q-title{display:block;font-size:clamp(1.4rem,1.1rem + 1vw,1.9rem);font-weight:400;letter-spacing:-.03em;line-height:1.12}
+.q-hint{display:block;font-size:1rem;color:var(--muted);font-weight:400;letter-spacing:0;margin-top:.4rem;max-width:44rem}
+.opts{display:grid;gap:.6rem;max-width:50rem}
+.opt{position:relative;display:flex;gap:.9rem;align-items:flex-start;padding:.8rem 1rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper);cursor:pointer;font-size:1.05rem;line-height:1.45}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin:.35rem 0 0;accent-color:var(--accent);flex:none;width:1.05rem;height:1.05rem}
+.opt:has(input:checked){border-color:var(--accent);background:var(--wash);box-shadow:inset 3px 0 0 var(--accent)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.opt .tag{display:block;font-size:.9rem;color:var(--muted);letter-spacing:.01em}
+.groupnote{margin:var(--s4) 0 0;font-size:1.1rem;font-weight:700;border-top:1px solid var(--ink);padding-top:var(--s2)}
+.submitbar{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--ink);padding:var(--s2) 0;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;margin-top:var(--s3);z-index:5}
+.progress{font-size:1rem;color:var(--muted)}
+.bar{height:.4rem;background:var(--wash);border-radius:2px;overflow:hidden;width:min(16rem,60vw);margin-top:.3rem}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+#results[hidden]{display:none}
+.verdict{display:grid;gap:var(--s3);grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:52rem){.verdict{grid-template-columns:14rem minmax(0,1fr);column-gap:var(--s4)}}
+.bigl{font-weight:300;font-size:clamp(4rem,10vw,7rem);line-height:.9;letter-spacing:-.05em;color:var(--accent)}
+.bigl small{display:block;font-size:1rem;font-weight:400;letter-spacing:0;color:var(--muted);margin-bottom:.4rem}
+.verdict h3{margin:0 0 .4rem;font-size:1.6rem;font-weight:400;letter-spacing:-.03em}
+.verdict p{margin:0 0 var(--s2);max-width:40rem}
+.pill{display:inline-block;font-size:1rem;padding:.1rem .75rem .15rem;border:1px solid var(--rule);border-radius:999px}
+.pill.good{border-color:var(--accent);color:var(--accent)}
+.pill.warn{border-color:var(--warn);color:var(--warn)}
+.pill.bad{border-color:var(--bad);color:var(--bad)}
+.rows{list-style:none;margin:0 0 var(--s3);padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;padding:.8rem 0;border-bottom:1px solid var(--rule)}
+@media(min-width:44rem){.rows li{grid-template-columns:15rem minmax(0,1fr) 7rem;align-items:center;gap:var(--s2)}}
+.rows .nm{font-weight:700;font-size:1.05rem}
+.rows .nm span{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.meter b{height:.9rem;background:var(--wash);border:1px solid var(--rule);border-radius:2px}
+.meter b.on{background:var(--accent);border-color:var(--accent)}
+.rows .lv{font-size:1rem;color:var(--muted);text-align:left}
+@media(min-width:44rem){.rows .lv{text-align:right}}
+.gaps{list-style:none;margin:0;padding:0;counter-reset:g}
+.gaps li{counter-increment:g;padding:var(--s2) 0 var(--s2) 3rem;border-bottom:1px solid var(--rule);position:relative}
+.gaps li:before{content:counter(g);position:absolute;left:0;top:.7rem;font-size:2rem;font-weight:300;color:var(--accent);line-height:1;width:2.2rem}
+.gaps h4{font-size:1.15rem;font-weight:700;margin:0 0 .25rem;letter-spacing:-.01em}
+.gaps p{margin:.25rem 0 0;max-width:42rem;font-size:1.05rem}
+.gaps .effort{font-size:.95rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:var(--s3)}
+.defs{display:grid;gap:0;margin:0;max-width:50rem}
+.defs div{padding:.7rem 0;border-bottom:1px solid var(--rule)}
+.defs dt{font-weight:700}
+.defs dd{margin:.1rem 0 0;color:var(--muted);font-size:1.05rem}
+.notice{border-left:3px solid var(--accent);background:var(--wash);padding:var(--s2) var(--s3);font-size:1.05rem;max-width:46rem;margin:var(--s3) 0 0}
+.notice p{margin:0}
+.notice p+p{margin-top:.6rem}
+.srcs{font-size:1rem;color:var(--muted);max-width:46rem}
+.srcs li{margin-bottom:.3rem}
+.noscript{padding:var(--s2);border:1px solid var(--bad)}
+@media print{.site-header,.site-footer,.hero-field:before,.submitbar,#quiz,.actions,.theme-toggle{display:none!important}body{background:#fff;color:#000}}
+
+.checks{display:grid;gap:.6rem;max-width:50rem}
+.opt input[type=checkbox]{accent-color:var(--accent)}
+.statusbox{border:1px solid var(--accent);border-left-width:4px;background:var(--wash);padding:var(--s2) var(--s3);max-width:52rem;margin:0 0 var(--s3);font-size:1.05rem}
+.statusbox h3{margin:0 0 .4rem;font-size:1.15rem}
+.statusbox p{margin:.3rem 0}
+.statusbox .asof{color:var(--muted);font-size:.95rem}
+.dates{width:100%;border-collapse:collapse;font-size:1rem;margin:0 0 var(--s3)}
+.dates th{text-align:left;font-weight:700;border-bottom:1px solid var(--ink);padding:.5rem .6rem .5rem 0;font-size:.95rem}
+.dates td{padding:.7rem .6rem .7rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.dates td small{display:block;color:var(--muted)}
+.scope{list-style:none;margin:0 0 var(--s3);padding:0;max-width:50rem}
+.scope li{padding:.7rem 0;border-bottom:1px solid var(--rule)}
+.scope b{display:block}
+.scope span{color:var(--muted);font-size:1.05rem}
+.meter.m3{grid-template-columns:repeat(3,1fr)}
+.tablewrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/">Aroheina.Online</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/posts/">Posts</a><a href="/topics/">Topics</a><a href="/book/">Methane guide</a><a href="/tools/" aria-current="page">Tools</a><a href="/about/">About</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>Dark</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<div class="hero-field"><section class="hero wrap">
+  <h1>EU Methane Regulation check</h1>
+  <p class="dek">Find out which obligations of Regulation (EU) 2024/1787 apply to you, how ready you are, and which dates matter. Reflects the postponement deal of November 2026.</p>
+</section></div>
+
+<section class="wrap" aria-labelledby="how">
+  <div class="statusbox" id="status" role="note"></div>
+  <div class="intro">
+    <h2 id="how" style="font-size:1.1rem;letter-spacing:0;margin:0 0 var(--s2)">How it works</h2>
+    <p>Choose the roles that describe you, then answer a few readiness questions for each obligation that applies. You get a list of your obligations and dates, a readiness score by area and a prioritised gap list. Nothing you enter leaves your browser.</p>
+  </div>
+  <noscript><p class="noscript">This tool needs JavaScript to run.</p></noscript>
+</section>
+
+<section class="wrap block" id="quiz" aria-labelledby="quiz-h">
+  <h2 id="quiz-h">Questionnaire</h2>
+  <div class="setup">
+    <label>Company or asset name (optional, shown on the PDF)
+      <input id="who" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Example Energy Oy">
+    </label>
+  </div>
+  <form id="form" novalidate></form>
+  <div class="submitbar">
+    <div class="progress" aria-live="polite"><span id="progtxt">0 of 0 answered</span><div class="bar"><i id="progbar"></i></div></div>
+    <button class="btn" id="go" type="button" disabled>Show my results</button>
+  </div>
+</section>
+
+<section class="wrap block" id="results" hidden aria-labelledby="res-h" tabindex="-1">
+  <h2 id="res-h">Your result</h2>
+  <div class="verdict">
+    <div class="bigl" id="bigl"></div>
+    <div>
+      <h3 id="vname"></h3>
+      <p id="vdesc"></p>
+      <p><span class="pill" id="urgent"></span></p>
+    </div>
+  </div>
+
+  <h3>What applies to you</h3>
+  <ul class="scope" id="scope"></ul>
+
+  <h3>Key dates</h3>
+  <p class="muted small" style="margin-top:0" id="datesnote"></p>
+  <div class="tablewrap"><table class="dates" id="dates"><thead><tr><th>Obligation</th><th>Date</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+
+  <h3>Readiness by area</h3>
+  <ul class="rows" id="rows"></ul>
+
+  <h3>Gap list</h3>
+  <p class="muted small" style="margin-top:0" id="gapintro"></p>
+  <ol class="gaps" id="gaps"></ol>
+
+  <div class="actions">
+    <button class="btn" id="pdf" type="button">Download PDF summary</button>
+    <button class="btn ghost" id="redo" type="button">Start again</button>
+  </div>
+  <div class="notice">
+    <p>This is an indicative self-check, not legal advice or a compliance opinion. Obligations depend on asset type, size, Member State implementation and the final text of the amending regulation. Confirm your position with the national competent authority or legal counsel.</p>
+  </div>
+</section>
+
+<section class="wrap block" aria-labelledby="more-h">
+  <h2 id="more-h">Go further</h2>
+  <p class="intro">Read the <a href="/posts/eu-methane-regulation-updates/">overview and latest updates</a>, what the regulation means <a href="/posts/eu-methane-regulation-for-imports/">for natural gas imports</a>, the <a href="/posts/methane-dictionary/">Methane Dictionary</a> and the free <a href="/book/">methane management guide</a>. To check how mature your emissions reporting is, try the <a href="/tools/ogmp-self-assessment/">OGMP 2.0 self-assessment</a>.</p>
+  <h3>Sources</h3>
+  <ul class="srcs">
+    <li>Regulation (EU) 2024/1787 on <a href="https://eur-lex.europa.eu/eli/reg/2024/1787" rel="noopener">EUR-Lex</a> and the <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=LEGISSUM:4773284" rel="noopener">EUR-Lex summary</a>.</li>
+    <li>European Parliament, <a href="https://data.europarl.europa.eu/distribution/doc/TA-10-2026-0409_en.pdf" rel="noopener">text adopted on 26 November 2026</a> and <a href="https://www.europarl.europa.eu/news/en/press-room/20261123IPR49035" rel="noopener">press release</a>.</li>
+    <li>Council of the EU, <a href="https://www.consilium.europa.eu/en/press/press-releases/2026/11/19/methane-regulation-eu-agrees-targeted-amendment-to-safeguard-security-of-supply/" rel="noopener">press release of 19 November 2026</a>.</li>
+    <li>European Commission, <a href="https://energy.ec.europa.eu/topics/carbon-management-and-fossil-fuels/methane-emissions_en" rel="noopener">methane emissions policy page</a>.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <p>Emissions, Energy &amp; Industrial Performance.</p>
+  <p>© 2026 Jouko Aroheinä. Aroheina.Online explores the challenges and opportunities of emissions management, sustainability and operational performance in the energy sector.</p>
+  <p><a href="/privacy/">Privacy</a> · <a href="/rss.xml">RSS feed</a> · <a href="/sitemap.xml">Sitemap</a></p>
+</div></footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= Regulatory status (update here) ================= */
+var STATUS = {
+  asOf: '2 December 2026',
+  inForce: false,
+  title: 'Regulatory status: postponement agreed, not yet in force',
+  lines: [
+    'On 19 November 2026 Parliament and Council negotiators agreed a two-year postponement of selected rules. Parliament adopted the text on 26 November 2026 (341 for, 224 against, 31 abstentions).',
+    'The Council still has to adopt it formally and it must be published in the Official Journal. It then enters into force the day after publication, and publication is expected before the end of 2026. Until then the original dates formally apply, including 1 January 2027 for importer obligations.',
+    'Not changed: the LDAR, venting and flaring and inactive well rules for EU operators, and the Regulation\'s scope. The text also moves the site-level reporting dates for EU operators (Article 12(3)). Dates marked "as amended" below depend on the final text being published.'
+  ]
+};
+
+/* ================= Roles and flags ================= */
+var ROLES = [
+ {id:'op',  name:'EU oil, gas or gas infrastructure operator', hint:'Exploration and production, gathering and processing, transmission, distribution, storage or LNG facilities in the EU.'},
+ {id:'coal',name:'EU coal mine operator', hint:'Active, closed or abandoned coal mines in the EU.'},
+ {id:'imp', name:'Importer of crude oil, natural gas, LNG or coal into the EU', hint:'Includes traders and utilities who place fuel from outside the EU on the EU market in their own name.'},
+ {id:'exp', name:'Non-EU producer or exporter supplying the EU market', hint:'You sell, or want to sell, crude oil, gas, LNG or coal into the EU.'},
+ {id:'fin', name:'Trader, lender, investor, adviser or other', hint:'No direct obligations, but your counterparties or portfolio may be affected.'}
+];
+
+/* ================= Obligation items =================
+ each: id, role, name, ref, hint, due (ISO or fn(state)), dateLabel, orig, amended, ongoing,
+       opts[4] (score 0..3), next[3] (advice for score 0,1,2)
+*/
+var ITEMS = [
+ /* --- Operators --- */
+ {id:'op_ldar1',role:'op',name:'LDAR programme and first type 2 survey',ref:'Article 14(1)-(2)',
+  hint:'The leak detection and repair programme was due by 5 May 2025 and the first type 2 survey by 5 August 2025 for existing sites.',
+  due:'2025-08-05',dateLabel:'5 May 2025 (programme); 5 August 2025 (first type 2 survey)',
+  opts:['No LDAR programme has been prepared and no survey has been done.','A programme is drafted but not submitted, or only a few surveys have been done.','The programme is submitted and the first type 2 survey is done for part of our components.','The programme is submitted and the first type 2 survey covered all components under our responsibility.'],
+  next:['These dates have passed. Prepare and submit the LDAR programme to the competent authority, then complete a type 2 survey of all components as soon as possible and document the reasons for the delay.','Submit the programme and finish the first type 2 survey. These dates have passed, so agree a catch-up plan with your competent authority.','Complete the first type 2 survey for the remaining components and keep evidence of coverage.']},
+ {id:'op_ldar2',role:'op',name:'Ongoing LDAR surveys, repairs and annual LDAR report',ref:'Article 14',
+  hint:'Survey frequencies depend on location type (for example, at production locations type 1 surveys at least every 36 months and type 2 every 60 months). Leaks must be repaired promptly, with justification if repair takes longer than five days. Repair schedules and survey results are submitted every year.',
+  due:null,ongoing:true,dateLabel:'Annual',
+  opts:['We have no survey schedule or repair tracking.','Surveys are scheduled but repairs and re-checks are tracked informally.','Surveys and repairs follow a documented schedule. The annual report is not yet routine.','Surveys, repair times, re-surveys and the annual LDAR report run as a routine, documented process.'],
+  next:['Set a survey calendar by location type, define repair deadlines and a repair log, and plan the annual submission.','Move repair tracking into one register with dates, delay reasons and re-checks, and produce the first annual report.','Make the annual report a fixed part of the reporting calendar and test the evidence trail.']},
+ {id:'op_vf',role:'op',name:'Venting and flaring restrictions and event reporting',ref:'Articles 15 and 16',
+  hint:'Routine flaring is prohibited and venting is allowed only in limited cases. Operators had to comply by 5 February 2026 for existing sites, and report venting and flaring events every year.',
+  due:'2026-02-05',dateLabel:'5 February 2026',
+  opts:['We have not assessed our venting and flaring against the rules.','We have started an assessment but have not changed practices or logging.','Most routine venting and flaring is eliminated. Event logging and justifications are incomplete.','Routine flaring and avoidable venting are eliminated, exceptions are justified and events are logged and reported.'],
+  next:['This date has passed. Inventory every vent and flare, identify routine and avoidable cases and set elimination dates. Start event logging now.','Prioritise removal of routine flaring and avoidable venting and put a log in place for every event.','Close the gaps in event logging and written justifications, and align them with the annual report.']},
+ {id:'op_src',role:'op',name:'Source-level quantification and annual report',ref:'Article 12(2) (as amended)',
+  hint:'Reports with source-level methane quantification are due by 5 February 2026, 2027 and 2028 for operated assets, and by 5 February 2027, 2028 and 2029 for non-operated assets. Where direct measurement is not possible, use specific emission factors based on source-level quantification or sampling.',
+  due:function(s){return s.operated?'2026-02-05':'2027-02-05';},dateLabel:function(s){return s.operated?'5 February 2026, then 2027 and 2028':'5 February 2027, then 2028 and 2029';},amended:true,
+  opts:['We have no source-level methane inventory.','We estimate emissions by category or with generic factors only.','We quantify by source type, with specific factors or measurements for some sources.','We quantify by source with measurement-based or source-specific methods, and the report is submitted.'],
+  next:['Build a source-level inventory first (the OGMP 2.0 self-assessment can show your starting level), then replace generic factors with measurement-based ones for the largest sources.','Move from generic factors to specific emission factors, measurements or detailed engineering calculations for material sources.','Extend specific methods to the remaining material sources and document methods for verification.']},
+ {id:'op_site',role:'op',name:'Site-level measurement, reconciliation and verified report',ref:'Article 12(3) (as amended)',
+  hint:'Reports must combine source-level quantification with site-level measurement and a comparison with the source-level estimates. Due by 5 February 2029 for operated assets and 5 August 2030 for non-operated assets. Data from continuous site-level monitoring that meets the performance requirements is accepted.',
+  due:function(s){return s.operated?'2029-02-05':'2030-08-05';},dateLabel:function(s){return s.operated?'5 February 2029, then 31 May each year':'5 August 2030, then 31 May each year';},amended:true,
+  opts:['We have no site-level measurements and no plan for them.','We are considering technologies and providers but have not started.','Pilot or partial site-level measurements exist. Reconciliation with source-level data is not yet done.','Representative site-level measurements are in place and reconciled with source-level estimates, or continuous monitoring is deployed.'],
+  next:['Plan a site-level programme (aircraft, drone, vehicle, satellite or fixed sensors) and a reconciliation method. The OGMP 2.0 Level 5 approach is a good template.','Run pilots on representative sites, define coverage and start comparing results with your source-level totals.','Extend coverage, quantify uncertainty and document how differences between the two data sets are investigated.']},
+ {id:'op_ver',role:'op',name:'Independent verification of reports',ref:'Article 8 and Article 12(3)',
+  hint:'Reports must be assessed by an accredited verifier and include a verification statement. Member States are still accrediting verifiers, so early contact matters.',
+  due:null,ongoing:true,dateLabel:'With each verified report',
+  opts:['We have not identified a verifier or verification route.','We know the requirement but have not contacted a verifier.','We have contacted verifiers or run a trial review of one report.','A verifier is appointed and our data, methods and evidence are verification-ready.'],
+  next:['Find out who is accredited in your Member State, request a scope and plan a readiness review.','Contact verifiers, share the draft methodology and agree timing for the first reports.','Complete a trial verification of a recent report and close findings before the first formal submission.']},
+ {id:'op_wells',role:'op',cond:function(s){return s.wells;},name:'Inactive and plugged wells',ref:'Article 18',
+  hint:'Where you are the responsible party, emissions from inactive and temporarily plugged wells had to be quantified and reported by 5 May 2026 and every 31 May after that. Mitigation plans for remediation and plugging were due by 5 August 2026 and must be implemented within 12 months of the first report.',
+  due:'2026-05-05',dateLabel:'5 May 2026, then 31 May each year; mitigation plan 5 August 2026',
+  opts:['We have no inventory of these wells and no reports.','We know where most wells are but have not quantified emissions or prepared a plan.','Emissions are quantified and reported. The mitigation plan is not complete.','Reports are submitted and a mitigation plan is prepared and being implemented.'],
+  next:['These dates have passed. Build the well inventory, quantify emissions and contact the competent authority about a catch-up plan.','Quantify emissions, file the report and prepare the mitigation plan with the required elements.','Finish the mitigation plan and set up implementation tracking within the 12-month period.']},
+ {id:'op_nonop',role:'op',cond:function(s){return s.nonop;},name:'Non-operated assets: data and responsibilities',ref:'Article 12',
+  hint:'Reports for non-operated assets are due one year after operated assets for source-level reporting. You need data from the operator and clear contract rights to get it.',
+  due:'2027-02-05',dateLabel:'5 February 2027 (source-level)',
+  opts:['We do not know which obligations apply to our stakes and have no data from operators.','We have listed the stakes but have not contacted operators.','Operators have been contacted and some data sharing is agreed.','Data and verification rights are agreed with all operators and the data flows into our reporting.'],
+  next:['List all non-operated stakes, check who is responsible for each obligation and request data from operators.','Agree data formats, timing and verification access with each operator in writing.','Finalise the remaining agreements and test one full data cycle.']},
+ {id:'op_data',role:'op',name:'MRV data systems and governance',ref:'Good practice',
+  hint:'Operators need a repeatable data process to produce LDAR, flaring, venting and emissions reports that a verifier can audit.',
+  due:null,ongoing:true,dateLabel:'Ongoing',
+  opts:['Data sits in scattered files with no owner.','There is a central file or owner, but processes are manual.','Procedures are documented and activity data is linked to operational records.','A controlled system with audit trail links LDAR, flaring, production and measurement data.'],
+  next:['Name an owner and create one controlled inventory of sources and data inputs.','Document the procedures and connect activity data to operational records.','Add audit trail, version control and automated checks.']},
+
+ /* --- Coal --- */
+ {id:'coal_q',role:'coal',name:'Coal mine quantification and reporting',ref:'Regulation (EU) 2024/1787, coal mine provisions',
+  hint:'Active mines must quantify and report methane emissions from ventilation shafts, drainage and post-mining activities, and closed and abandoned mines have their own rules. Check the provisions and deadlines that apply to your mine type and Member State.',
+  due:null,ongoing:true,dateLabel:'See Regulation and national rules',
+  opts:['We have not assessed our obligations.','We have assessed obligations but have no measurement approach.','Measurement and quantification are in place for part of our sources.','All relevant sources are measured and quantified and reports are submitted.'],
+  next:['Identify your mine category (active, closed or abandoned), the applicable articles and deadlines, and the competent authority.','Choose measurement methods for ventilation, drainage and post-mining sources and start data collection.','Extend coverage to all sources and prepare for verification.']},
+ {id:'coal_vf',role:'coal',name:'Venting, flaring and mitigation at mines',ref:'Regulation (EU) 2024/1787, coal mine provisions',
+  hint:'Venting and flaring from mines face restrictions, and mitigation measures and plans are required in specified cases.',
+  due:null,ongoing:true,dateLabel:'See Regulation and national rules',
+  opts:['We have not reviewed venting and flaring rules for our mines.','We reviewed the rules but have no mitigation plan.','A mitigation plan exists and implementation has started.','Venting and flaring comply with the rules and mitigation is implemented and documented.'],
+  next:['Review the restrictions that apply to your mine type and map current venting and flaring.','Prepare the mitigation plan and set dates.','Complete implementation and document the evidence.']},
+
+ /* --- Importers --- */
+ {id:'imp_info',role:'imp',name:'Information to the competent authority on exporters and producers',ref:'Article 27',
+  hint:'Since 5 May 2025 importers must give the competent authority information on measures by exporters and third-country producers for measuring, reporting, verifying and mitigating methane emissions.',
+  due:'2025-05-05',dateLabel:'Since 5 May 2025',
+  opts:['We have not provided this information or do not know the requirement.','We have started collecting information from suppliers.','We submitted information for some suppliers or supply routes.','We submit complete, regularly updated information for all suppliers.'],
+  next:['This date has passed. Identify your competent authority, list suppliers and start collecting and submitting information immediately.','Complete the supplier requests and submit what you have, flagging gaps and your follow-up actions.','Cover the remaining suppliers and set an update cycle.']},
+ {id:'imp_contracts',role:'imp',name:'Contract inventory and MRV status',ref:'Article 28',
+  hint:'The equivalence test applies to contracts concluded or renewed on or after 4 August 2024. You first need to know which contracts are in scope and what MRV evidence each supplier can show.',
+  due:'2029-01-01',dateLabel:'Applies from 1 January 2029 (as amended; originally 1 January 2027)',orig:'1 January 2027',amended:true,
+  opts:['We have not listed contracts by date or MRV status.','We have a partial list of contracts.','All in-scope contracts are listed. MRV status is known for some.','All in-scope contracts are listed with MRV status, owner and renewal dates.'],
+  next:['List every supply contract for crude oil, gas, LNG or coal and mark those concluded or renewed since 4 August 2024.','Complete the list and collect MRV status per supplier.','Add owners and renewal calendars and link them to supplier follow-up.']},
+ {id:'imp_clauses',role:'imp',name:'Contract rights and supplier data transfer',ref:'Article 28',
+  hint:'To prove equivalence you need contractual rights to MRV data, verification and audit, and a way to receive data from producers. The Commission is due to adopt implementing acts by 31 December 2027 on equivalent verification and on data-transfer methods.',
+  due:'2029-01-01',dateLabel:'Applies from 1 January 2029; implementing acts due by 31 December 2027',amended:true,
+  opts:['Our contracts have no methane MRV clauses.','We know what to add but have not started renegotiating.','New or renewed contracts include MRV and data clauses. Older ones do not.','Contracts include MRV, data transfer, verification and audit rights, and we receive supplier data.'],
+  next:['Draft standard methane clauses (measurement, reporting, verification, audit, data format) and use them in every new or renewed contract now.','Start renegotiation with priority suppliers and track progress per contract.','Cover the remaining contracts and watch the implementing acts for required formats.']},
+ {id:'imp_evidence',role:'imp',name:'Supplier equivalence evidence',ref:'Article 28(1)',
+  hint:'Equivalence means producer-level monitoring, reporting and verification equivalent to the Regulation. Typical evidence includes OGMP 2.0 Level 5 reporting, independent verification and certification. The Commission is still defining criteria for equivalent third-party verification.',
+  due:'2030-05-31',dateLabel:'First demonstration by 31 May 2030, then each year (as amended; originally 31 May 2028)',orig:'31 May 2028',amended:true,
+  opts:['We have no evidence from suppliers.','We have requested evidence from some suppliers.','Several suppliers have provided OGMP 2.0, certification or verification evidence.','Evidence is collected and assessed for all in-scope suppliers, with a gap plan for the rest.'],
+  next:['Send standard evidence requests to every in-scope supplier and ask for OGMP 2.0 level, verification reports and certificates.','Chase outstanding suppliers and assess the evidence you already have against the Regulation.','Close gaps with suppliers who cannot yet show equivalence and plan a fallback supply strategy.']},
+ {id:'imp_intensity',role:'imp',name:'Methane intensity reporting',ref:'Article 29',
+  hint:'Importers and EU producers must report methane intensity of the fuel they place on the EU market from 5 August 2030, and for contracts concluded or renewed after 5 August 2030 demonstrate by 5 August 2031 that intensity is below the maximum values still to be set by the Commission.',
+  due:'2030-08-05',dateLabel:'5 August 2030 (reporting) and 5 August 2031 (maximum values), as amended',orig:'5 August 2028',amended:true,
+  opts:['We have no method or data for methane intensity.','We know the requirement but have no calculation method.','We can estimate intensity for some supply chains.','We calculate intensity per supply source with traceable data and expect to meet the methodology.'],
+  next:['Set up supply-chain data collection and watch for the Commission methodology.','Choose a calculation approach and test it on your main supply routes.','Extend coverage to all supply routes and prepare for verification.']},
+ {id:'imp_old',role:'imp',name:'Older contracts: reasonable efforts',ref:'Articles 28(2) and 29(1)',
+  hint:'For contracts concluded before 4 August 2024 importers must make all reasonable efforts to obtain equivalent MRV and intensity data, and report the results (and justify failures) by 31 May 2030.',
+  due:'2030-05-31',dateLabel:'31 May 2030 (as amended)',amended:true,
+  opts:['We have not made any effort on older contracts.','We plan to ask suppliers but have not started.','We have asked suppliers and recorded some responses.','We have a documented effort log with results and justifications for each contract.'],
+  next:['Send formal requests to suppliers under older contracts and start an effort log.','Follow up on requests and log every response and refusal.','Complete the log with dated evidence and justifications.']},
+ {id:'imp_gov',role:'imp',name:'Governance, penalties and sanctions awareness',ref:'Articles 27, 33 and 29a (as amended)',
+  hint:'Member States are finishing national penalty regimes. The amended text also states that the Regulation does not affect EU restrictive measures or the Russian gas phase-out regulation.',
+  due:null,ongoing:true,dateLabel:'Ongoing',
+  opts:['No one owns methane compliance.','An owner is named but there is no plan or budget.','There is an owner, a plan and some budget.','There is an owner, plan, budget and regular reporting to management.'],
+  next:['Name an accountable owner, identify the competent authority and check your Member State penalty rules.','Turn the plan into a budget that includes verification and certification costs.','Add regular management reporting and a link to risk management.']},
+
+ /* --- Exporters --- */
+ {id:'exp_mrv',role:'exp',name:'Source- and site-level measurement',ref:'Article 28 (equivalence)',
+  hint:'EU importers must show your production is under MRV equivalent to the Regulation, so they will ask for source-level quantification and site-level measurement.',
+  due:'2029-01-01',dateLabel:'Importer obligations from 1 January 2029 (as amended)',amended:true,
+  opts:['We do not measure methane emissions.','We estimate with generic factors only.','We have measurement-based source-level data for some assets.','We have source- and site-level measurement and reconciliation (for example OGMP 2.0 Level 5).'],
+  next:['Start with a source-level inventory and add measurement for the largest sources.','Replace generic factors with measurement-based factors and plan site-level measurement.','Add site-level measurement and reconciliation across assets.']},
+ {id:'exp_ver',role:'exp',name:'Independent verification and certification',ref:'Article 28 (equivalence)',
+  hint:'Independent verification is a key route to show equivalence. The Commission will define criteria for equivalent third-party verification by 31 December 2027.',
+  due:'2030-05-31',dateLabel:'Demonstrations by importers from 31 May 2030 (as amended)',amended:true,
+  opts:['No third-party verification or certification.','We are considering it.','A verification or certification process is in progress.','Our data is independently verified or certified and can be shared with buyers.'],
+  next:['Review verification and certification options with your main EU buyers.','Choose a route and book a readiness review.','Complete the process and prepare a buyer data package.']},
+ {id:'exp_int',role:'exp',name:'Methane intensity data for EU shipments',ref:'Article 29',
+  hint:'Importers must report methane intensity of production placed on the EU market from 5 August 2030, so they need supply-chain intensity data from you.',
+  due:'2030-08-05',dateLabel:'5 August 2030 (as amended)',amended:true,
+  opts:['We cannot calculate methane intensity.','We can estimate intensity at company level only.','We can estimate intensity by field or asset.','We calculate intensity by field or cargo with traceable data and can share it.'],
+  next:['Set up a calculation method with activity data by asset.','Move to asset-level and product-level calculation.','Provide a standard data format to buyers.']},
+ {id:'exp_xfer',role:'exp',name:'Data sharing with EU buyers',ref:'Article 28(3) (as amended)',
+  hint:'The Commission will define by 31 December 2027 the methods to transfer methane information between producers and importers. Early structured data sharing helps your buyers.',
+  due:null,ongoing:true,dateLabel:'Implementing act due by 31 December 2027',
+  opts:['We have no data-sharing process with buyers.','We share data case by case on request.','We have a standard package for some buyers.','We have a structured, secure process for all EU buyers.'],
+  next:['Define a standard methane data package that buyers can request.','Standardise formats and agree contract terms.','Align with the Commission implementing act once published.']},
+
+ /* --- Others --- */
+ {id:'fin_screen',role:'fin',name:'Counterparty exposure screening',ref:'Indirect exposure',
+  hint:'Importer rules begin to apply from 1 January 2029 under the agreed amendment, but contracts signed or renewed today are already judged against them.',
+  due:null,ongoing:true,dateLabel:'Contracts since 4 August 2024 are in scope',
+  opts:['We have not screened counterparties or portfolio assets.','We screened a few key counterparties.','We screened most exposures and know the main gaps.','We screened all exposures and track MRV status over time.'],
+  next:['List exposures to EU-bound oil, gas and coal supply and flag contracts signed or renewed since 4 August 2024.','Complete the screening and rank by exposure.','Add a regular update cycle.']},
+ {id:'fin_cov',role:'fin',name:'Covenants, clauses and disclosure expectations',ref:'Indirect exposure',
+  hint:'Lenders, investors and traders can require MRV evidence, measured intensity data and verification rights in documents.',
+  due:null,ongoing:true,dateLabel:'Ongoing',
+  opts:['Our documents do not mention methane MRV.','We are considering clauses.','Some new documents include MRV or data clauses.','Standard clauses are used and monitored.'],
+  next:['Draft standard methane clauses for new transactions.','Pilot them in new deals.','Roll out across the portfolio.']},
+ {id:'fin_data',role:'fin',name:'Measured data versus declared claims',ref:'Indirect exposure',
+  hint:'Measurement-based data (for example OGMP 2.0 Level 4 and 5 reporting, or certification) is more defensible than declared intent.',
+  due:null,ongoing:true,dateLabel:'Ongoing',
+  opts:['We rely on supplier declarations.','We ask for data but do not assess quality.','We assess data quality for key counterparties.','We assess data quality systematically and use it in decisions.'],
+  next:['Start asking for reporting level, verification and certification evidence.','Define a simple data-quality scale and apply it to key counterparties.','Use the scale in credit and procurement decisions.']}
+];
+
+var ITEMS_BY_ROLE = {};
+ITEMS.forEach(function(i){(ITEMS_BY_ROLE[i.role]=ITEMS_BY_ROLE[i.role]||[]).push(i);});
+var ROLE_NAME={}; ROLES.forEach(function(r){ROLE_NAME[r.id]=r.name;});
+
+var SCOPE_TEXT = {
+ op:'Directly in scope as an operator or undertaking. Core duties: LDAR, venting and flaring restrictions, source-level and site-level methane reporting with verification, and well-related duties where relevant.',
+ coal:'Directly in scope as a coal mine operator. Quantification, reporting and mitigation duties apply depending on mine type.',
+ imp:'Directly in scope as an importer. Duties: supplier information now, then MRV equivalence for contracts from 4 August 2024 and methane intensity reporting, on the amended timetable once it is published.',
+ exp:'Not directly regulated, but your EU buyers must show your production is under equivalent MRV, so you will receive data and verification requests.',
+ fin:'No direct obligations. Indirect exposure comes through counterparties, portfolio assets and transaction terms.'
+};
+
+/* ================= State and form ================= */
+var state = {roles:{},operated:false,nonop:false,wells:null,contracts:null,scores:{}};
+var form=document.getElementById('form');
+var go=document.getElementById('go'), progtxt=document.getElementById('progtxt'), progbar=document.getElementById('progbar');
+
+function visibleItems(){
+  var out=[];
+  ROLES.forEach(function(r){ if(state.roles[r.id]){ (ITEMS_BY_ROLE[r.id]||[]).forEach(function(i){ if(!i.cond||i.cond(state)) out.push(i); }); } });
+  return out;
+}
+function el(tag,cls,text){var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e;}
+function legend(fs,kicker,title,hint){
+  var lg=document.createElement('legend');
+  lg.appendChild(el('span','q-kicker',kicker)); lg.appendChild(el('span','q-title',title)); if(hint) lg.appendChild(el('span','q-hint',hint));
+  fs.appendChild(lg);
+}
+function optLabel(type,name,value,text,checked,tag){
+  var l=el('label','opt'); var r=document.createElement('input'); r.type=type; r.name=name; r.value=value; if(checked)r.checked=true;
+  var s=document.createElement('span'); if(tag) s.appendChild(el('span','tag',tag)); s.appendChild(document.createTextNode(text)); l.appendChild(r); l.appendChild(s); return l;
+}
+function buildForm(){
+  var scrollY=window.scrollY;
+  while(form.firstChild) form.removeChild(form.firstChild);
+  var n=0;
+  form.appendChild(el('p','groupnote','Part 1: About you'));
+  var fs=el('fieldset','q'); legend(fs,'Question 1','Which roles describe you?','Select all that apply.');
+  var w=el('div','opts');
+  ROLES.forEach(function(r){ var l=optLabel('checkbox','role',r.id,'',!!state.roles[r.id]); var s=l.querySelector('span'); s.appendChild(el('b',null,r.name)); s.appendChild(el('span','tag',r.hint)); w.appendChild(l); });
+  fs.appendChild(w); form.appendChild(fs);
+
+  if(state.roles.op){
+    var f2=el('fieldset','q'); legend(f2,'Follow-up','What kind of assets do you hold?','Select all that apply. Reporting dates differ for operated and non-operated assets.');
+    var w2=el('div','opts');
+    var a=optLabel('checkbox','operated','1','Assets under our operational control (operated assets)',state.operated);
+    var b=optLabel('checkbox','nonop','1','Stakes in assets operated by others (non-operated assets)',state.nonop);
+    w2.appendChild(a); w2.appendChild(b); f2.appendChild(w2); form.appendChild(f2);
+    var f3=el('fieldset','q'); legend(f3,'Follow-up','Are you the responsible party for inactive or plugged wells?','Inactive, temporarily plugged, or permanently plugged and abandoned wells.');
+    var w3=el('div','opts'); w3.appendChild(optLabel('radio','wells','yes','Yes',state.wells===true)); w3.appendChild(optLabel('radio','wells','no','No or not applicable',state.wells===false)); f3.appendChild(w3); form.appendChild(f3);
+  }
+  if(state.roles.imp){
+    var f4=el('fieldset','q'); legend(f4,'Follow-up','Do you have supply contracts concluded or renewed on or after 4 August 2024?','This decides whether the equivalence test applies to your supply.');
+    var w4=el('div','opts');
+    [['yes','Yes'],['no','No, only older contracts'],['unsure','Not sure']].forEach(function(o){ w4.appendChild(optLabel('radio','contracts',o[0],o[1],state.contracts===o[0])); });
+    f4.appendChild(w4); form.appendChild(f4);
+  }
+  var items=visibleItems();
+  if(items.length){
+    form.appendChild(el('p','groupnote','Part 2: Readiness'));
+    var lastRole=null;
+    items.forEach(function(it){
+      n++;
+      if(it.role!==lastRole){ lastRole=it.role; var rn=el('p','q-hint','For: '+ROLE_NAME[it.role]); rn.style.marginTop='1rem'; rn.style.fontWeight='700'; form.appendChild(rn); }
+      var f=el('fieldset','q'); legend(f,'Question '+(n+1)+' | '+it.ref,it.name,it.hint);
+      var w=el('div','opts');
+      it.opts.forEach(function(t,i){ w.appendChild(optLabel('radio',it.id,String(i),t,state.scores[it.id]===i)); });
+      f.appendChild(w); form.appendChild(f);
+    });
+  }
+  updateProgress();
+  window.scrollTo(0,scrollY);
+}
+function required(){
+  var req=[]; var any=Object.keys(state.roles).some(function(k){return state.roles[k];});
+  req.push(any);
+  if(state.roles.op){ req.push(state.operated||state.nonop); req.push(state.wells!==null); }
+  if(state.roles.imp){ req.push(state.contracts!==null); }
+  visibleItems().forEach(function(i){ req.push(state.scores[i.id]!=null); });
+  return req;
+}
+function updateProgress(){
+  var r=required(); var done=r.filter(Boolean).length;
+  progtxt.textContent=done+' of '+r.length+' answered';
+  progbar.style.width=(done/r.length*100)+'%';
+  go.disabled=done<r.length;
+}
+form.addEventListener('change',function(e){
+  var t=e.target, nm=t.name;
+  if(nm==='role'){ state.roles[t.value]=t.checked; buildForm(); return; }
+  if(nm==='operated'){ state.operated=t.checked; buildForm(); return; }
+  if(nm==='nonop'){ state.nonop=t.checked; buildForm(); return; }
+  if(nm==='wells'){ state.wells=(t.value==='yes'); buildForm(); return; }
+  if(nm==='contracts'){ state.contracts=t.value; updateProgress(); return; }
+  state.scores[nm]=+t.value; updateProgress();
+});
+
+/* ================= Scoring ================= */
+function resolve(v,s){return typeof v==='function'?v(s):v;}
+function fmtDate(iso){return new Date(iso+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}
+function monthsUntil(iso){var d=new Date(iso+'T00:00:00'),n=new Date();return (d.getFullYear()-n.getFullYear())*12+(d.getMonth()-n.getMonth());}
+function dateStatus(it){
+  var due=resolve(it.due,state);
+  if(!due) return {key:'ongoing',text:'Ongoing',rank:3};
+  var m=monthsUntil(due);
+  if(m<0) return {key:'past',text:'Date passed',rank:0};
+  if(m<=12) return {key:'soon',text:'Within 12 months',rank:1};
+  if(m<=36) return {key:'later',text:'Upcoming',rank:2};
+  return {key:'later',text:'Later',rank:2};
+}
+function score(){
+  var items=visibleItems();
+  var res=items.map(function(it){
+    var sc=state.scores[it.id], ds=dateStatus(it);
+    var pr = (sc<3)? (ds.rank*10 + sc) : 99;
+    return {it:it,score:sc,ds:ds,prio:pr,dateLabel:resolve(it.dateLabel,state)};
+  });
+  var max=res.length*3, sum=res.reduce(function(t,r){return t+r.score;},0);
+  var pct=max?Math.round(sum/max*100):0;
+  var band = pct<25?'Early stage':pct<55?'Developing':pct<85?'Largely ready':'Ready';
+  var desc={'Early stage':'Most obligations have not been started. Focus first on the items with dates that have already passed.',
+   'Developing':'Work has started but important gaps remain. Close the overdue items first, then plan the next ones.',
+   'Largely ready':'Most obligations are covered. Finish the remaining gaps and prepare evidence for verification.',
+   'Ready':'Your preparation looks strong. Keep evidence current and watch for changes to the final text and implementing acts.'}[band];
+  var gaps=res.filter(function(r){return r.score<3;}).sort(function(a,b){return a.prio-b.prio;});
+  var overdue=gaps.filter(function(r){return r.ds.key==='past';}).length;
+  return {res:res,pct:pct,band:band,desc:desc,gaps:gaps,overdue:overdue,name:document.getElementById('who').value.trim()};
+}
+var last=null;
+
+/* ================= Render ================= */
+function clear(e){while(e.firstChild)e.removeChild(e.firstChild);}
+function meterRow(r){
+  var li=el('li');
+  var nm=el('div','nm',r.it.name); nm.appendChild(el('span',null,r.it.ref));
+  var m=el('div','meter m3'); m.setAttribute('role','img'); m.setAttribute('aria-label','Readiness '+r.score+' of 3');
+  for(var i=1;i<=3;i++){var b=document.createElement('b'); if(i<=r.score) b.className='on'; m.appendChild(b);}
+  var lv=el('div','lv',['Not started','Planning','In progress','In place'][r.score]);
+  li.appendChild(nm); li.appendChild(m); li.appendChild(lv); return li;
+}
+function renderStatus(){
+  var s=document.getElementById('status'); clear(s);
+  s.appendChild(el('h3',null,STATUS.title));
+  STATUS.lines.forEach(function(t){s.appendChild(el('p',null,t));});
+  s.appendChild(el('p','asof','Checked against official sources on '+STATUS.asOf+'. Dates may change as the text is finalised.'));
+}
+function render(r){
+  last=r;
+  var big=document.getElementById('bigl'); clear(big); big.appendChild(el('small',null,'Estimated readiness')); big.appendChild(document.createTextNode(r.pct+'%'));
+  document.getElementById('vname').textContent=r.band;
+  document.getElementById('vdesc').textContent=r.desc;
+  var u=document.getElementById('urgent');
+  if(r.overdue){u.className='pill bad';u.textContent=r.overdue+' obligation'+(r.overdue>1?'s':'')+' with a date that has already passed and a gap';}
+  else if(r.gaps.length){u.className='pill warn';u.textContent=r.gaps.length+' gap'+(r.gaps.length>1?'s':'')+' to close, none overdue';}
+  else {u.className='pill good';u.textContent='No gaps against the listed obligations';}
+
+  var sc=document.getElementById('scope'); clear(sc);
+  ROLES.forEach(function(ro){ if(state.roles[ro.id]){ var li=el('li'); li.appendChild(el('b',null,ro.name)); var t=SCOPE_TEXT[ro.id];
+    if(ro.id==='op'){ t+= ' '+(state.operated&&state.nonop?'You hold operated and non-operated assets, so both date sets apply.':state.operated?'You hold operated assets.':'You hold non-operated assets only, so reporting dates start a year later than for operated assets.'); }
+    if(ro.id==='imp'){ t+= state.contracts==='yes'?' You have contracts since 4 August 2024, so the equivalence test applies to you.':state.contracts==='no'?' With only older contracts the equivalence test does not apply directly, but you must make reasonable efforts and report them.':' Check each contract date carefully: the equivalence test applies to contracts concluded or renewed on or after 4 August 2024.'; }
+    li.appendChild(el('span',null,t)); sc.appendChild(li); } });
+
+  var tb=document.querySelector('#dates tbody'); clear(tb);
+  var rows=r.res.slice().sort(function(a,b){var da=resolve(a.it.due,state)||'9999',db=resolve(b.it.due,state)||'9999';return da<db?-1:da>db?1:0;});
+  rows.forEach(function(x){
+    var tr=document.createElement('tr');
+    var c1=el('td',null,x.it.name); c1.appendChild(el('small',null,x.it.ref));
+    var c2=el('td',null,x.dateLabel);
+    var c3=el('td',null,x.ds.text);
+    tr.appendChild(c1);tr.appendChild(c2);tr.appendChild(c3);tb.appendChild(tr);
+  });
+  document.getElementById('datesnote').textContent='Dates marked "as amended" come from the text adopted by Parliament on 26 November 2026 and apply only once the amendment is published. Until then the original dates formally apply.';
+
+  var rw=document.getElementById('rows'); clear(rw); r.res.forEach(function(x){rw.appendChild(meterRow(x));});
+  var gl=document.getElementById('gaps'); clear(gl);
+  document.getElementById('gapintro').textContent=r.gaps.length?'Ordered by urgency: overdue items first, then the nearest dates, then the weakest readiness.':'No gaps found. Keep evidence current and review again when the amendment is published.';
+  r.gaps.forEach(function(x){
+    var li=el('li'); li.appendChild(el('h4',null,x.it.name));
+    li.appendChild(el('p',null,x.it.next[x.score]));
+    li.appendChild(el('p','effort',x.ds.text+' | '+x.dateLabel+' | '+x.it.ref));
+    gl.appendChild(li);
+  });
+  var res=document.getElementById('results'); res.hidden=false; res.scrollIntoView({behavior:'smooth',block:'start'}); res.focus({preventScroll:true});
+}
+go.addEventListener('click',function(){ if(!go.disabled) render(score()); });
+document.getElementById('redo').addEventListener('click',function(){
+  state={roles:{},operated:false,nonop:false,wells:null,contracts:null,scores:{}};
+  buildForm(); document.getElementById('results').hidden=true; document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+});
+
+/* theme toggle */
+(function(){var e=document.querySelector('.theme-toggle'),a=document.documentElement;
+ var n=function(){return a.dataset.theme==='dark'?'dark':'light'};
+ var r=function(){var d=n()==='dark';e.textContent=d?'Light':'Dark';e.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');e.hidden=false};
+ e.addEventListener('click',function(){var t=n()==='dark'?'light':'dark';a.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(x){}r()});r();})();
+
+/* ---------- Minimal PDF writer (Helvetica, A4) ---------- */
+var HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+function clean(s){
+  return String(s).replace(/[\u2013\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u2026/g,'...').replace(/\u2082/g,'2')
+   .replace(/[^\x20-\x7e\u00e4\u00c4\u00f6\u00d6\u00e5\u00c5\u00e9]/g,'?');
+}
+function cw(ch,bold){var c=ch.charCodeAt(0);var w=(c>=32&&c<=126)?HW[c-32]:556;return bold?w*1.06:w;}
+function sw(s,size,bold){var t=0;for(var i=0;i<s.length;i++)t+=cw(s[i],bold);return t*size/1000;}
+function wrap(s,size,bold,width){
+  s=clean(s); var words=s.split(/\s+/),lines=[],cur='';
+  words.forEach(function(w){var t=cur?cur+' '+w:w; if(sw(t,size,bold)<=width||!cur){cur=t;}else{lines.push(cur);cur=w;}});
+  if(cur)lines.push(cur); return lines;
+}
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');}
+var TEAL=[0.11,0.353,0.4],INK=[0.13,0.16,0.16],MUT=[0.28,0.34,0.34],WASH=[0.878,0.91,0.91],RULE=[0.76,0.81,0.81];
+function col(c){return c[0].toFixed(3)+' '+c[1].toFixed(3)+' '+c[2].toFixed(3);}
+
+
+function buildPdf(r){
+  var W=595.28,H=841.89,M=50,CW=W-2*M,TOP=H-86,BOT=64;
+  var pages=[],cs=[],y=TOP;
+  function newPage(){ if(cs.length)pages.push(cs.join('\n')); cs=[]; y=TOP; }
+  function ensure(h){ if(y-h<BOT) newPage(); }
+  function text(s,x,yy,size,bold,color){ cs.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+col(color||INK)+' rg '+x.toFixed(2)+' '+yy.toFixed(2)+' Td ('+esc(clean(s))+') Tj ET'); }
+  function rect(x,yy,w,h,color){ cs.push(col(color)+' rg '+x.toFixed(2)+' '+yy.toFixed(2)+' '+w.toFixed(2)+' '+h.toFixed(2)+' re f'); }
+  function line(x1,y1,x2,y2,color,wd){ cs.push(col(color)+' RG '+(wd||0.6)+' w '+x1+' '+y1+' m '+x2+' '+y2+' l S'); }
+  function para(s,size,bold,color,x,width,lead){ lead=lead||size*1.35; x=x||M; width=width||CW; wrap(s,size,bold,width).forEach(function(l){ ensure(lead); y-=lead; text(l,x,y,size,bold,color); }); }
+  function heading(s){ ensure(40); y-=14; line(M,y,W-M,y,INK,0.8); y-=18; text(s,M,y,12.5,true,INK); y-=4; }
+  function meter(x,yy,n){ for(var i=1;i<=3;i++){ rect(x+(i-1)*24,yy,21,8,i<=n?TEAL:WASH); } }
+
+  y-=28; text('EU Methane Regulation: applicability and readiness',M,y,18,true,INK);
+  y-=17; var meta='Assessed: '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'   |   Regulation (EU) 2024/1787, status as of '+STATUS.asOf;
+  if(r.name) meta='Subject: '+r.name+'   |   '+meta;
+  wrap(meta,9.5,false,CW).forEach(function(l){text(l,M,y,9.5,false,MUT); y-=12;});
+  y-=6;
+
+  var dl=wrap(r.desc,10,false,CW-150);
+  var boxH=Math.max(92,48+dl.length*13+16);
+  ensure(boxH+10);
+  rect(M,y-boxH,CW,boxH,WASH); rect(M,y-boxH,4,boxH,TEAL);
+  text('ESTIMATED READINESS',M+16,y-18,8,true,MUT);
+  text(r.pct+'%',M+16,y-56,34,true,TEAL);
+  text(r.band,M+150,y-22,12,true,INK);
+  var yy=y-38; dl.forEach(function(l){text(l,M+150,yy,10,false,INK); yy-=13;});
+  var msg=r.overdue?(r.overdue+' obligation(s) with a passed date and a gap'):(r.gaps.length?r.gaps.length+' gap(s), none overdue':'No gaps found');
+  text(msg,M+150,yy-4,9.5,true,r.overdue?[0.66,0.22,0.18]:TEAL);
+  y-=boxH+4;
+
+  heading('Regulatory status');
+  para(STATUS.title+'.',10,true,INK);
+  STATUS.lines.forEach(function(t){ y-=3; para(t,9.5,false,MUT); });
+
+  heading('What applies to you');
+  ROLES.forEach(function(ro){ if(state.roles[ro.id]){
+    var t=SCOPE_TEXT[ro.id];
+    if(ro.id==='op') t+=' '+(state.operated&&state.nonop?'Operated and non-operated assets.':state.operated?'Operated assets.':'Non-operated assets only.');
+    var tl=wrap(ro.name,10.5,true,CW), bl=wrap(t,9.5,false,CW-14);
+    ensure(tl.length*13+bl.length*12+8); y-=4;
+    tl.forEach(function(l){y-=13;text(l,M,y,10.5,true,INK);}); bl.forEach(function(l){y-=12;text(l,M+14,y,9.5,false,MUT);});
+  }});
+
+  heading('Key dates');
+  var rows=r.res.slice().sort(function(a,b){var da=resolve(a.it.due,state)||'9999',db=resolve(b.it.due,state)||'9999';return da<db?-1:da>db?1:0;});
+  rows.forEach(function(x){
+    var nl=wrap(x.it.name,9.5,true,175), dlines=wrap(x.dateLabel,9,false,205), sl=wrap(x.ds.text,9,false,80);
+    var h=Math.max(nl.length,dlines.length,sl.length)*11.5+8; ensure(h);
+    var y0=y-4; nl.forEach(function(l,i){text(l,M,y0-11.5*(i+1)+3,9.5,true,INK);});
+    dlines.forEach(function(l,i){text(l,M+190,y0-11.5*(i+1)+3,9,false,MUT);});
+    sl.forEach(function(l,i){text(l,M+415,y0-11.5*(i+1)+3,9,true,x.ds.key==='past'?[0.66,0.22,0.18]:INK);});
+    y-=h; line(M,y,W-M,y,RULE,0.4);
+  });
+
+  heading('Readiness by area');
+  r.res.forEach(function(x){
+    var nl=wrap(x.it.name,10,true,300); ensure(nl.length*12+10); y-=4;
+    nl.forEach(function(l,i){y-=12;text(l,M,y,10,true,INK);});
+    meter(M+330,y-1,x.score); text(['Not started','Planning','In progress','In place'][x.score],M+330+3*24+8,y,9.5,false,MUT);
+  });
+
+  heading('Gap list');
+  if(!r.gaps.length) para('No gaps found against the listed obligations.',10,false,INK);
+  r.gaps.forEach(function(g,i){
+    var tl=wrap((i+1)+'. '+g.it.name,10.5,true,CW), sl=wrap(g.it.next[g.score],10,false,CW-14), ml=wrap(g.ds.text+' | '+g.dateLabel+' | '+g.it.ref,8.5,false,CW-14);
+    ensure(tl.length*14+sl.length*13+ml.length*11+16); y-=6;
+    tl.forEach(function(l){y-=14;text(l,M,y,10.5,true,INK);}); sl.forEach(function(l){y-=13;text(l,M+14,y,10,false,INK);}); ml.forEach(function(l){y-=11;text(l,M+14,y,8.5,false,MUT);});
+  });
+
+  heading('Notes');
+  para('This is an indicative self-check, not legal advice or a compliance opinion. Obligations depend on asset type, Member State implementation and the final text of the amending regulation. Dates marked as amended come from the text adopted by the European Parliament on 26 November 2026 and apply only once the amendment is published in the Official Journal.',9,false,MUT);
+  y-=4; para('Sources: Regulation (EU) 2024/1787 (EUR-Lex); European Parliament text adopted 26 November 2026; Council press release 19 November 2026.',9,false,MUT);
+  y-=4; para('Free tool: aroheina.online/tools/eu-methane-regulation-readiness/',9,true,TEAL);
+  pages.push(cs.join('\n'));
+
+  var N=pages.length;
+  var out=pages.map(function(p,i){
+    var d=[];
+    d.push('BT /F2 11 Tf '+col(TEAL)+' rg '+M+' '+(H-48)+' Td (Aroheina.Online) Tj ET');
+    var t='EU Methane Regulation check'; var tw=sw(t,9,false);
+    d.push('BT /F1 9 Tf '+col(MUT)+' rg '+(W-M-tw).toFixed(2)+' '+(H-48)+' Td ('+esc(t)+') Tj ET');
+    d.push(col(INK)+' RG 0.8 w '+M+' '+(H-58)+' m '+(W-M)+' '+(H-58)+' l S');
+    d.push(col(RULE)+' RG 0.6 w '+M+' 46 m '+(W-M)+' 46 l S');
+    d.push('BT /F1 8 Tf '+col(MUT)+' rg '+M+' 32 Td (aroheina.online  |  Indicative self-check, not legal advice) Tj ET');
+    var pn='Page '+(i+1)+' of '+N; d.push('BT /F1 8 Tf '+col(MUT)+' rg '+(W-M-sw(pn,8,false)).toFixed(2)+' 32 Td ('+pn+') Tj ET');
+    return d.join('\n')+'\n'+p;
+  });
+  var objs=[];
+  objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  var kids=[]; for(var i=0;i<N;i++) kids.push((5+i*2)+' 0 R');
+  objs[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+N+' >>';
+  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  out.forEach(function(c,i){
+    objs[5+i*2]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+i*2)+' 0 R >>';
+    objs[6+i*2]='<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream';
+  });
+  var pdf='%PDF-1.4\n', offs=[];
+  for(var k=1;k<objs.length;k++){ offs[k]=pdf.length; pdf+=k+' 0 obj\n'+objs[k]+'\nendobj\n'; }
+  var xr=pdf.length;
+  pdf+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';
+  for(var j=1;j<objs.length;j++) pdf+=('0000000000'+offs[j]).slice(-10)+' 00000 n \n';
+  pdf+='trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+  var bytes=new Uint8Array(pdf.length); for(var b=0;b<pdf.length;b++) bytes[b]=pdf.charCodeAt(b)&255;
+  return new Blob([bytes],{type:'application/pdf'});
+}
+document.getElementById('pdf').addEventListener('click',function(){
+  if(!last) return;
+  var blob=buildPdf(last);
+  var url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download='eu-methane-regulation-readiness.pdf'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},4000);
+});
+renderStatus(); buildForm();
+})();
+</script>
+</body>
+</html>
