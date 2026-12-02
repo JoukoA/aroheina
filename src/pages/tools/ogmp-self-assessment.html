@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OGMP 2.0 Self-Assessment | Aroheina.Online</title>
+<meta name="description" content="Free OGMP 2.0 self-assessment. Answer a short quiz to estimate your methane reporting level (1 to 5) by source, see your gaps and download a PDF summary. It runs in your browser.">
+<link rel="canonical" href="https://aroheina.online/tools/ogmp-self-assessment/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="author" content="Jouko Aroheinä">
+<meta property="og:site_name" content="Aroheina.Online">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OGMP 2.0 Self-Assessment">
+<meta property="og:description" content="Estimate your OGMP 2.0 reporting level (1 to 5), get a gap list and download a PDF summary.">
+<meta property="og:url" content="https://aroheina.online/tools/ogmp-self-assessment/">
+<meta property="og:image" content="https://aroheina.online/og-default.png">
+<style>
+@font-face{font-family:"Laconic Lemming";src:url(/fonts/LaconicLemming-Light.woff2) format("woff2"),url(/fonts/LaconicLemming-Light.ttf) format("truetype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Laconic Lemming";src:url(/fonts/LaconicLemming-Regular.woff2) format("woff2"),url(/fonts/LaconicLemming-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Laconic Lemming";src:url(/fonts/LaconicLemming-Italic.woff2) format("woff2"),url(/fonts/LaconicLemming-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Laconic Lemming";src:url(/fonts/LaconicLemming-Bold.woff2) format("woff2"),url(/fonts/LaconicLemming-Bold.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}
+:root{color-scheme:light;--font:"Laconic Lemming",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--paper:#edf2f2;--ink:#212929;--muted:#475656;--rule:#c3cfcf;--wash:#e0e8e8;--accent:#1c5a66;--accent-deep:#11373f;--foot-bg:#212929;--foot-ink:#edf2f2;--bad:#a8392f;--warn:#8a5a00;--pattern-opacity:.24;--wide:68rem;--s1:.5rem;--s2:1rem;--s3:1.5rem;--s4:2.5rem;--s5:4.5rem;--s6:clamp(4rem,10vw,8rem)}
+:root[data-theme=dark]{--paper:#151c1c;--ink:#e6eeee;--muted:#a3b4b4;--rule:#2d3a3a;--wash:#1c2626;--accent:#8fcad5;--accent-deep:#b9e2e9;--foot-bg:#0f1515;--foot-ink:#e6eeee;--pattern-opacity:.3;--bad:#e58a80;--warn:#e0b25a;color-scheme:dark}
+*,*:before,*:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:400;font-size:clamp(1.15rem,1.07rem + .4vw,1.3rem);line-height:1.6;font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:.06em}
+a:hover{color:var(--accent-deep);text-decoration-thickness:.13em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:30}
+.skip:focus{left:0}
+.wrap{width:min(100% - 2.5rem,var(--wide));margin-inline:auto}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.12;letter-spacing:-.02em}
+h1{font-weight:300;font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:-.035em;line-height:1.02;margin-bottom:var(--s3);text-wrap:balance}
+h3{font-size:1.3rem;margin:var(--s3) 0 var(--s1)}
+.dek{font-weight:300;font-size:clamp(1.3rem,1.1rem + .9vw,1.75rem);line-height:1.4;color:var(--muted);margin:0 0 var(--s3);max-width:38rem;text-wrap:pretty;letter-spacing:-.01em}
+main{padding-block:var(--s4) 0}
+.site-header{padding-block:1.5rem;border-bottom:1px solid var(--rule)}
+.site-header .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;justify-content:space-between}
+.brand{font-size:1.3rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.brand:hover{color:var(--accent)}
+.site-nav{display:flex;flex-wrap:wrap;gap:.3rem 1.75rem;font-size:1.05rem}
+.site-nav a{color:var(--ink);text-decoration:none;padding-block:.2rem;border-bottom:2px solid transparent}
+.site-nav a:hover{color:var(--accent)}
+.site-nav a[aria-current=page]{border-bottom-color:var(--ink)}
+.theme-toggle{font:inherit;font-size:1.05rem;color:var(--ink);background:none;border:0;border-bottom:2px solid transparent;padding:.2rem 0;cursor:pointer}
+.theme-toggle:hover{color:var(--accent)}
+.site-footer{margin-top:var(--s6);padding-block:var(--s4) var(--s5);background:var(--foot-bg);color:var(--foot-ink);font-size:1rem;line-height:1.6}
+.site-footer p{margin:0 0 .6rem;max-width:40rem}
+.site-footer p:first-child{font-size:1.5rem;font-weight:300;line-height:1.25;letter-spacing:-.015em;margin-bottom:var(--s2)}
+.site-footer a{color:var(--foot-ink);text-decoration-color:color-mix(in srgb,var(--foot-ink) 45%,transparent)}
+.hero-field{position:relative;overflow:hidden;margin-top:calc(var(--s4) * -1)}
+.hero-field:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ink);opacity:var(--pattern-opacity);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg transform='translate%2813.60 13.60%29 scale%281.15%29'%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='16' cy='6.5' r='2.2'/%3E%3Ccircle cx='24.2' cy='20.8' r='2.2'/%3E%3Ccircle cx='7.8' cy='20.8' r='2.2'/%3E%3C/g%3E%3Cg transform='translate%2877.60 77.60%29 scale%281.15%29 rotate%28180 16 16%29'%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='16' cy='6.5' r='2.2'/%3E%3Ccircle cx='24.2' cy='20.8' r='2.2'/%3E%3Ccircle cx='7.8' cy='20.8' r='2.2'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(to bottom left,#000 5%,transparent 78%);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg transform='translate%2813.60 13.60%29 scale%281.15%29'%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='16' cy='6.5' r='2.2'/%3E%3Ccircle cx='24.2' cy='20.8' r='2.2'/%3E%3Ccircle cx='7.8' cy='20.8' r='2.2'/%3E%3C/g%3E%3Cg transform='translate%2877.60 77.60%29 scale%281.15%29 rotate%28180 16 16%29'%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='16' cy='6.5' r='2.2'/%3E%3Ccircle cx='24.2' cy='20.8' r='2.2'/%3E%3Ccircle cx='7.8' cy='20.8' r='2.2'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(to bottom left,#000 5%,transparent 78%);-webkit-mask-size:128px 128px,100% 100%;mask-size:128px 128px,100% 100%;-webkit-mask-repeat:repeat,no-repeat;mask-repeat:repeat,no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero{position:relative;padding-block:var(--s4) var(--s4)}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:.98;letter-spacing:-.045em;max-width:16ch;margin-bottom:var(--s3)}
+.block{border-top:1px solid var(--ink);padding-top:var(--s2);margin-top:var(--s5)}
+.block>h2{font-size:1.1rem;letter-spacing:0;margin:0 0 var(--s3)}
+.btn{display:inline-block;font:inherit;background:var(--ink);color:var(--paper);font-weight:700;font-size:1.05rem;line-height:1.2;padding:.85rem 1.4rem;border-radius:3px;text-decoration:none;border:2px solid var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#0f1515}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover:not(:disabled){background:var(--accent);color:#0f1515}
+.muted{color:var(--muted)}
+.small{font-size:1rem}
+.intro{max-width:44rem}
+.intro p{margin:0 0 var(--s2)}
+.setup{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));max-width:44rem;margin-bottom:var(--s3)}
+.setup label{display:flex;flex-direction:column;gap:.35rem;font-weight:700;font-size:1rem}
+.setup input,.setup select{font:inherit;font-size:1rem;font-weight:400;color:var(--ink);background:var(--paper);border:1px solid var(--muted);border-radius:3px;padding:.55rem .7rem;width:100%}
+fieldset.q{border:0;border-top:1px solid var(--rule);margin:0;padding:var(--s3) 0 var(--s2);min-width:0}
+fieldset.q legend{padding:0;float:left;width:100%;margin-bottom:var(--s2)}
+fieldset.q legend+*{clear:both}
+.q-kicker{display:block;font-size:1rem;color:var(--muted);font-weight:400;letter-spacing:0;margin-bottom:.2rem}
+.q-title{display:block;font-size:clamp(1.4rem,1.1rem + 1vw,1.9rem);font-weight:400;letter-spacing:-.03em;line-height:1.12}
+.q-hint{display:block;font-size:1rem;color:var(--muted);font-weight:400;letter-spacing:0;margin-top:.4rem;max-width:44rem}
+.opts{display:grid;gap:.6rem;max-width:50rem}
+.opt{position:relative;display:flex;gap:.9rem;align-items:flex-start;padding:.8rem 1rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper);cursor:pointer;font-size:1.05rem;line-height:1.45}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin:.35rem 0 0;accent-color:var(--accent);flex:none;width:1.05rem;height:1.05rem}
+.opt:has(input:checked){border-color:var(--accent);background:var(--wash);box-shadow:inset 3px 0 0 var(--accent)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.opt .tag{display:block;font-size:.9rem;color:var(--muted);letter-spacing:.01em}
+.groupnote{margin:var(--s4) 0 0;font-size:1.1rem;font-weight:700;border-top:1px solid var(--ink);padding-top:var(--s2)}
+.submitbar{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--ink);padding:var(--s2) 0;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;margin-top:var(--s3);z-index:5}
+.progress{font-size:1rem;color:var(--muted)}
+.bar{height:.4rem;background:var(--wash);border-radius:2px;overflow:hidden;width:min(16rem,60vw);margin-top:.3rem}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+#results[hidden]{display:none}
+.verdict{display:grid;gap:var(--s3);grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:52rem){.verdict{grid-template-columns:14rem minmax(0,1fr);column-gap:var(--s4)}}
+.bigl{font-weight:300;font-size:clamp(4rem,10vw,7rem);line-height:.9;letter-spacing:-.05em;color:var(--accent)}
+.bigl small{display:block;font-size:1rem;font-weight:400;letter-spacing:0;color:var(--muted);margin-bottom:.4rem}
+.verdict h3{margin:0 0 .4rem;font-size:1.6rem;font-weight:400;letter-spacing:-.03em}
+.verdict p{margin:0 0 var(--s2);max-width:40rem}
+.pill{display:inline-block;font-size:1rem;padding:.1rem .75rem .15rem;border:1px solid var(--rule);border-radius:999px}
+.pill.good{border-color:var(--accent);color:var(--accent)}
+.pill.warn{border-color:var(--warn);color:var(--warn)}
+.pill.bad{border-color:var(--bad);color:var(--bad)}
+.rows{list-style:none;margin:0 0 var(--s3);padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;padding:.8rem 0;border-bottom:1px solid var(--rule)}
+@media(min-width:44rem){.rows li{grid-template-columns:15rem minmax(0,1fr) 7rem;align-items:center;gap:var(--s2)}}
+.rows .nm{font-weight:700;font-size:1.05rem}
+.rows .nm span{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.meter b{height:.9rem;background:var(--wash);border:1px solid var(--rule);border-radius:2px}
+.meter b.on{background:var(--accent);border-color:var(--accent)}
+.rows .lv{font-size:1rem;color:var(--muted);text-align:left}
+@media(min-width:44rem){.rows .lv{text-align:right}}
+.gaps{list-style:none;margin:0;padding:0;counter-reset:g}
+.gaps li{counter-increment:g;padding:var(--s2) 0 var(--s2) 3rem;border-bottom:1px solid var(--rule);position:relative}
+.gaps li:before{content:counter(g);position:absolute;left:0;top:.7rem;font-size:2rem;font-weight:300;color:var(--accent);line-height:1;width:2.2rem}
+.gaps h4{font-size:1.15rem;font-weight:700;margin:0 0 .25rem;letter-spacing:-.01em}
+.gaps p{margin:.25rem 0 0;max-width:42rem;font-size:1.05rem}
+.gaps .effort{font-size:.95rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:var(--s3)}
+.defs{display:grid;gap:0;margin:0;max-width:50rem}
+.defs div{padding:.7rem 0;border-bottom:1px solid var(--rule)}
+.defs dt{font-weight:700}
+.defs dd{margin:.1rem 0 0;color:var(--muted);font-size:1.05rem}
+.notice{border-left:3px solid var(--accent);background:var(--wash);padding:var(--s2) var(--s3);font-size:1.05rem;max-width:46rem;margin:var(--s3) 0 0}
+.notice p{margin:0}
+.notice p+p{margin-top:.6rem}
+.srcs{font-size:1rem;color:var(--muted);max-width:46rem}
+.srcs li{margin-bottom:.3rem}
+.noscript{padding:var(--s2);border:1px solid var(--bad)}
+@media print{.site-header,.site-footer,.hero-field:before,.submitbar,#quiz,.actions,.theme-toggle{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/">Aroheina.Online</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/posts/">Posts</a><a href="/topics/">Topics</a><a href="/book/">Methane guide</a><a href="/tools/" aria-current="page">Tools</a><a href="/about/">About</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>Dark</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<div class="hero-field"><section class="hero wrap">
+  <h1>OGMP 2.0 self-assessment</h1>
+  <p class="dek">Answer eight questions to estimate which OGMP 2.0 reporting level your methane inventory sits at, see where the gaps are and download a PDF summary.</p>
+</section></div>
+
+<section class="wrap" aria-labelledby="how">
+  <div class="intro">
+    <h2 id="how" style="font-size:1.1rem;letter-spacing:0;margin:0 0 var(--s2)">How it works</h2>
+    <p>The <a href="https://www.ogmpartnership.org/" rel="noopener">Oil and Gas Methane Partnership 2.0</a> (OGMP 2.0), hosted by UNEP, grades methane reporting on five levels, from one consolidated figure per asset (Level 1) to a source-level inventory reconciled with site-level measurements (Level 5).</p>
+    <p>Answer for one asset, or for a typical material asset. Pick the statement that is true today, not the one you are working towards. Nothing you enter leaves your browser, and nothing is stored.</p>
+  </div>
+  <noscript><p class="noscript">This tool needs JavaScript to run.</p></noscript>
+</section>
+
+<section class="wrap block" id="quiz" aria-labelledby="quiz-h">
+  <h2 id="quiz-h">Questionnaire</h2>
+  <div class="setup">
+    <label>Asset or company name (optional, shown on the PDF)
+      <input id="who" type="text" maxlength="80" autocomplete="off" placeholder="e.g. North Field production asset">
+    </label>
+    <label>Target level
+      <select id="target">
+        <option value="3">Level 3: generic source-level</option>
+        <option value="4">Level 4: source-specific</option>
+        <option value="5" selected>Level 5: reconciled (Gold Standard direction)</option>
+      </select>
+    </label>
+  </div>
+  <form id="form" novalidate></form>
+  <div class="submitbar">
+    <div class="progress" aria-live="polite"><span id="progtxt">0 of 8 answered</span><div class="bar"><i id="progbar"></i></div></div>
+    <button class="btn" id="go" type="button" disabled>Show my results</button>
+  </div>
+</section>
+
+<section class="wrap block" id="results" hidden aria-labelledby="res-h" tabindex="-1">
+  <h2 id="res-h">Your result</h2>
+  <div class="verdict">
+    <div class="bigl" id="bigl"></div>
+    <div>
+      <h3 id="vname"></h3>
+      <p id="vdesc"></p>
+      <p id="vprofile"></p>
+      <p><span class="pill" id="gold"></span></p>
+    </div>
+  </div>
+
+  <h3>Reporting level by source</h3>
+  <ul class="rows" id="rows-src"></ul>
+  <h3>Site-level measurement and reconciliation</h3>
+  <ul class="rows" id="rows-rec"></ul>
+  <h3>Readiness enablers</h3>
+  <p class="muted small" style="margin-top:0">These do not set your level, but weak scores here make it harder to defend a level under review.</p>
+  <ul class="rows" id="rows-en"></ul>
+
+  <h3>Gap list</h3>
+  <p class="muted small" style="margin-top:0" id="gapintro"></p>
+  <ol class="gaps" id="gaps"></ol>
+
+  <div class="actions">
+    <button class="btn" id="pdf" type="button">Download PDF summary</button>
+    <button class="btn ghost" id="redo" type="button">Start again</button>
+  </div>
+
+  <div class="notice">
+    <p>This is an indicative self-assessment, not an official OGMP 2.0 rating. Reporting levels are determined by each company's submission and the OGMP 2.0 review process. Use the result as a conversation starter and to plan next steps.</p>
+  </div>
+</section>
+
+<section class="wrap block" aria-labelledby="def-h">
+  <h2 id="def-h">The five OGMP 2.0 levels</h2>
+  <dl class="defs" id="defs"></dl>
+</section>
+
+<section class="wrap block" aria-labelledby="more-h">
+  <h2 id="more-h">Go further</h2>
+  <p class="intro">For background on measurement, reporting and regulation, read the free <a href="/book/">methane management guide</a>, the <a href="/posts/methane-dictionary/">Methane Dictionary</a> and the overview of the <a href="/posts/eu-methane-regulation-updates/">EU Methane Regulation</a>.</p>
+  <h3>Sources</h3>
+  <ul class="srcs">
+    <li>UNEP OGMP 2.0, <a href="https://www.ogmpartnership.org/sites/default/files/resources/2025-04/OGMP%202.0%20Starters%20Guide.pdf" rel="noopener">Starters Guide</a> and <a href="https://www.ogmpartnership.org/sites/default/files/resources/2025-04/OGMP%202.0%20Introduction.pdf" rel="noopener">Introduction</a>.</li>
+    <li>OGMP 2.0 <a href="https://www.ccacoalition.org/sites/default/files/resources/OGMP%202.0%20Reporting%20Framework%20-%20final.pdf" rel="noopener">Reporting Framework</a>.</li>
+    <li>UNEP OGMP, <a href="https://www.ogmpartnership.org/sites/default/files/resources/2025-08/OGMP%20module%20-%202.pdf" rel="noopener">Module 2: the OGMP 2.0 reporting levels</a>.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <p>Emissions, Energy &amp; Industrial Performance.</p>
+  <p>© 2026 Jouko Aroheinä. Aroheina.Online explores the challenges and opportunities of emissions management, sustainability and operational performance in the energy sector.</p>
+  <p><a href="/privacy/">Privacy</a> · <a href="/rss.xml">RSS feed</a> · <a href="/sitemap.xml">Sitemap</a></p>
+</div></footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Content ---------- */
+var LEVELS = [
+ {n:1,name:'Venture or asset level',desc:'One consolidated methane figure for an asset or country. OGMP 2.0 expects this only where a company has very limited information.'},
+ {n:2,name:'Emissions category level',desc:'Emissions are split into a few broad categories (for upstream: venting, fugitives, flaring and combustion), using simplified or generic methods.'},
+ {n:3,name:'Generic emission source level',desc:'Emissions are reported by detailed source type (for example tanks, pneumatic devices, compressor seals) using generic emission factors.'},
+ {n:4,name:'Specific emission source level',desc:'Emissions are reported by source type using source-specific emission and activity factors, based on measurement, sampling or detailed engineering calculations.'},
+ {n:5,name:'Level 4 plus site-level reconciliation',desc:'A Level 4 source inventory is reconciled with independent site-level measurements on a representative sample of sites, with uncertainty considered on both sides.'}
+];
+
+var SOURCES = [
+ {id:'venting',name:'Venting',hint:'Tanks, pneumatic controllers and pumps, compressor seals and rod packing, blowdowns, dehydrators, cold vents.',
+  opts:[
+   'Venting is not separated. It sits inside one asset-level methane figure.',
+   'Venting is reported as a single category, estimated with simplified or generic methods.',
+   'Each venting source type is listed and estimated with generic emission factors and equipment counts or estimated activity.',
+   'Material venting sources use source-specific factors, measurements or engineering calculations (for example measured seal vents or tank flash simulation) with recorded activity data.'],
+  next:[
+   'Split the asset figure into categories, with venting as its own line, even if the first estimate is simple.',
+   'Build a source-type inventory of equipment (tanks, pneumatic devices, compressor seals, blowdown points) and apply published generic emission factors.',
+   'Rank venting sources by size. For the material ones, replace generic factors with measurements, simulation or engineering calculations using real gas composition and operating hours.',
+   'Venting is at source-specific level. Level 5 now depends on reconciling your inventory with site-level measurements.']},
+ {id:'fugitives',name:'Fugitives',hint:'Leaks from valves, flanges, connectors, open-ended lines, seals and other equipment components.',
+  opts:[
+   'Fugitive emissions are not separated. They sit inside one asset-level figure.',
+   'Fugitives are reported as one category, estimated simply (for example a percentage of throughput).',
+   'Components are counted by type and generic emission factors are applied. Leak surveys, if any, are not used to quantify emissions.',
+   'Leak detection and repair surveys (optical gas imaging, analysers or equivalent) feed site- or equipment-specific factors or quantification, with documented coverage and frequency.'],
+  next:[
+   'Report fugitives as their own category rather than inside one total.',
+   'Count components by type per site and apply generic emission factors by component type.',
+   'Use your leak detection and repair survey data to build specific emission factors or quantify leaks, and document coverage, frequency and detection limits.',
+   'Fugitives are at source-specific level. Level 5 now depends on reconciling your inventory with site-level measurements.']},
+ {id:'flaring',name:'Flaring',hint:'Continuous, pilot, emergency and process flares, including unburned methane and pilot outages.',
+  opts:[
+   'Flaring methane is not separated from the asset-level figure.',
+   'Flaring is reported as a category using flared volumes (estimated or metered) and a standard destruction efficiency assumption.',
+   'Flares are reported by type (for example continuous, pilot, emergency) using generic gas composition and default destruction efficiency.',
+   'Flared volumes are metered, gas composition is measured, and destruction efficiency or pilot-outage assumptions are backed by source-specific evidence such as flare monitoring or documented operating conditions.'],
+  next:[
+   'Report flaring as a separate category, starting with the best available flared volume data.',
+   'Break flaring down by flare type and use the gas composition for each flare, with documented default destruction efficiency.',
+   'Install or use flow metering and measured gas composition, and replace default efficiency with evidence from monitoring, surveys or operating-condition records.',
+   'Flaring is at source-specific level. Level 5 now depends on reconciling your inventory with site-level measurements.']},
+ {id:'combustion',name:'Combustion and energy use',hint:'Methane slip from engines, turbines, heaters and boilers.',
+  opts:[
+   'Combustion methane is not separated from the asset-level figure.',
+   'Combustion is reported as one category, using fuel use and a generic factor.',
+   'Methane slip is estimated by equipment type using generic factors and fuel use or running hours.',
+   'For material units, methane slip uses manufacturer or source-test data with measured fuel, load and run-time data.'],
+  next:[
+   'Report combustion as its own category, using fuel consumption data.',
+   'List engines, turbines and heaters by type and apply generic methane-slip factors with fuel use or running hours.',
+   'Collect manufacturer or source-test data for the largest units and tie estimates to measured fuel, load and run time.',
+   'Combustion is at source-specific level. Level 5 now depends on reconciling your inventory with site-level measurements.']}
+];
+
+var RECON = {id:'recon',name:'Site-level measurement and reconciliation',
+ hint:'Independent measurements of whole sites (aircraft, drones, vehicles, satellites or fixed sensors) compared with the source-level inventory.',
+ opts:[
+  'We do not carry out site-level measurements.',
+  'Occasional screening surveys (aircraft, drone, vehicle or satellite) are used to find leaks but not in reporting.',
+  'Site-level surveys cover some assets and are compared informally with the inventory.',
+  'Site-level measurements cover a statistically representative sample of sites, are quantified with uncertainty, and are compared with the source-level inventory.',
+  'Source-level and site-level estimates are formally reconciled with uncertainty on both. Discrepancies are investigated and the reconciled estimate is used in reporting.'],
+ labels:['None','Screening','Partial','Representative sample','Reconciled'],
+ next:[
+  'Start with a pilot: survey a few representative sites using aerial, drone, vehicle or satellite measurement and record the results.',
+  'Quantify (not just detect) emissions from the surveys and document how the sites were chosen.',
+  'Extend coverage to a statistically representative sample of similar sites and estimate uncertainty for the measurements.',
+  'Run a documented reconciliation of Level 4 inventory against site-level results, including uncertainty on both sides, and investigate each gap between them.']};
+
+var ENABLERS = [
+ {id:'qa',name:'Uncertainty, QA/QC and verification',hint:'How you check, document and assure the numbers.',
+  opts:[
+   'No formal checks. The figures are not reviewed.',
+   'Informal internal review before reporting.',
+   'Methods and assumptions are documented per source, with a basic uncertainty range.',
+   'Uncertainty is quantified with a repeatable method and QA/QC checks are part of the annual process.',
+   'Inventory and methods are independently verified by a third party.'],
+  next:[
+   'Name an inventory owner and add basic review checks before each report.',
+   'Document methods and assumptions for each source and add a basic uncertainty range.',
+   'Quantify uncertainty with a repeatable method and build QA/QC checks into the annual cycle. The OGMP guidance on uncertainty and reconciliation is a good starting point.',
+   'Arrange independent third-party verification of the inventory and methods.']},
+ {id:'cov',name:'Asset coverage and non-operated ventures',hint:'How much of your portfolio is reported and how it is planned to improve.',
+  opts:[
+   'Only some operated assets are covered.',
+   'All operated assets are reported (at least Level 1). Non-operated ventures are not.',
+   'All operated assets are reported, and data is requested from non-operated ventures.',
+   'There are dated plans per material asset to reach Level 4, and Level 5 where relevant, and non-operators are engaged.',
+   'Operated and non-operated ventures are reported by level, with progress against targets disclosed.'],
+  next:[
+   'Make sure every operated asset reports at least Level 1, which OGMP 2.0 sets as the minimum.',
+   'Request data from operators of non-operated ventures and report them separately from operated assets.',
+   'Set asset-by-asset plans with dates to reach Level 4, and Level 5 where relevant. Gold Standard expects this within three years for operated assets and five years for non-operated.',
+   'Publish progress against your targets, by level and by operated or non-operated venture.']},
+ {id:'data',name:'Data and MRV process',hint:'How inventory data is collected, calculated and kept.',
+  opts:[
+   'Ad hoc spreadsheets with no clear owner.',
+   'One central inventory file with named owners.',
+   'Documented procedures. Activity data comes from production, fuel and maintenance records.',
+   'A dedicated inventory tool or database linked to operational data (production, fuel, leak surveys, flare meters).',
+   'Automated data flows with audit trail and version control. The inventory is reproducible and can take in continuous monitoring data.'],
+  next:[
+   'Replace scattered files with one controlled inventory and name an owner for each input.',
+   'Write procedures for data sources, calculations and the annual update, and link activity data to production, fuel and maintenance records.',
+   'Connect the inventory to operational data (production, fuel, leak surveys, flare meters) in a dedicated tool or database.',
+   'Add audit trail, version control and automated checks so the inventory is reproducible and can be refreshed more often.']}
+];
+
+var EFFORT = {1:'Low effort',2:'Moderate effort',3:'Substantial effort (measurement and data)',4:'Substantial effort (site-level campaign)'};
+
+/* ---------- Build form ---------- */
+var form = document.getElementById('form');
+var allQs = [];
+function addGroup(title){ var p=document.createElement('p'); p.className='groupnote'; p.textContent=title; form.appendChild(p); }
+function addQ(q, kicker, isLevel){
+  allQs.push(q);
+  var fs=document.createElement('fieldset'); fs.className='q';
+  var lg=document.createElement('legend');
+  var k=document.createElement('span'); k.className='q-kicker'; k.textContent=kicker;
+  var t=document.createElement('span'); t.className='q-title'; t.textContent=q.name;
+  var h=document.createElement('span'); h.className='q-hint'; h.textContent=q.hint;
+  lg.appendChild(k); lg.appendChild(t); lg.appendChild(h); fs.appendChild(lg);
+  var wrap=document.createElement('div'); wrap.className='opts';
+  q.opts.forEach(function(text,i){
+    var l=document.createElement('label'); l.className='opt';
+    var r=document.createElement('input'); r.type='radio'; r.name=q.id; r.value=String(i+1);
+    var s=document.createElement('span');
+    if(isLevel){ var tg=document.createElement('span'); tg.className='tag'; tg.textContent='Level '+(i+1); s.appendChild(tg); }
+    s.appendChild(document.createTextNode(text));
+    l.appendChild(r); l.appendChild(s); wrap.appendChild(l);
+  });
+  fs.appendChild(wrap); form.appendChild(fs);
+}
+addGroup('Part 1: Reporting by source');
+SOURCES.forEach(function(q,i){ addQ(q,'Question '+(i+1)+' of 8',true); });
+addGroup('Part 2: Site-level measurement');
+addQ(RECON,'Question 5 of 8',false);
+addGroup('Part 3: Readiness');
+ENABLERS.forEach(function(q,i){ addQ(q,'Question '+(6+i)+' of 8',false); });
+
+var go=document.getElementById('go'), progtxt=document.getElementById('progtxt'), progbar=document.getElementById('progbar');
+function answers(){
+  var a={}; allQs.forEach(function(q){ var c=form.querySelector('input[name="'+q.id+'"]:checked'); if(c) a[q.id]=+c.value; }); return a;
+}
+function updateProgress(){
+  var n=Object.keys(answers()).length;
+  progtxt.textContent=n+' of '+allQs.length+' answered';
+  progbar.style.width=(n/allQs.length*100)+'%';
+  go.disabled = n<allQs.length;
+}
+form.addEventListener('change',updateProgress);
+
+/* ---------- Scoring ---------- */
+function score(a,target){
+  var recon=a.recon;
+  var src=SOURCES.map(function(s){
+    var lv=a[s.id]; var eff=(lv===4 && recon===5)?5:lv;
+    return {q:s,raw:lv,level:eff};
+  });
+  var base=Math.min.apply(null,src.map(function(s){return s.raw;}));
+  var overall=(base===4 && recon===5)?5:base;
+  var at4=src.filter(function(s){return s.raw>=4;}).length;
+  var gold;
+  if(overall===5) gold={cls:'good',text:'Gold Standard direction: Level 4 and Level 5 reached on this asset'};
+  else if(overall===4) gold={cls:'warn',text:'Level 4 reached. Site-level reconciliation is needed for Level 5'};
+  else if(at4>0) gold={cls:'warn',text:'Partway: '+at4+' of '+SOURCES.length+' source areas at Level 4'};
+  else gold={cls:'bad',text:'Not yet on the Gold Standard path (Level 4 on material sources)'};
+  var enAvg=ENABLERS.reduce(function(t,e){return t+a[e.id];},0)/ENABLERS.length;
+  var enNeed = target>=4 ? 4 : 3;
+  var gaps=[];
+  src.forEach(function(s){
+    if(s.raw<Math.min(target,4)){
+      gaps.push({title:s.q.name+': Level '+s.raw+' to Level '+(s.raw+1),step:s.q.next[s.raw-1],effort:EFFORT[s.raw]||'',weight:s.raw});
+    }
+  });
+  if(target===5 && recon<5){
+    gaps.push({title:'Site-level measurement: '+RECON.labels[recon-1]+' to '+RECON.labels[recon],step:RECON.next[recon-1],effort:EFFORT[4],weight:4.5 - 0.01*recon});
+  }
+  ENABLERS.forEach(function(e){
+    if(a[e.id]<enNeed){
+      gaps.push({title:e.name+': stage '+a[e.id]+' to stage '+(a[e.id]+1),step:e.next[a[e.id]-1],effort:'Supports a defensible '+(target>=4?'Level 4 to 5':'Level 3')+' claim',weight:a[e.id]+0.5});
+    }
+  });
+  gaps.sort(function(x,y){return x.weight-y.weight;});
+  return {src:src,recon:recon,overall:overall,gold:gold,enAvg:enAvg,gaps:gaps,target:target,at4:at4,answers:a};
+}
+
+/* ---------- Render results ---------- */
+function meterRow(name,sub,n,label){
+  var li=document.createElement('li');
+  var nm=document.createElement('div'); nm.className='nm'; nm.appendChild(document.createTextNode(name));
+  if(sub){var sp=document.createElement('span'); sp.textContent=sub; nm.appendChild(sp);}
+  var m=document.createElement('div'); m.className='meter'; m.setAttribute('role','img'); m.setAttribute('aria-label',label);
+  for(var i=1;i<=5;i++){var b=document.createElement('b'); if(i<=n) b.className='on'; m.appendChild(b);}
+  var lv=document.createElement('div'); lv.className='lv'; lv.textContent=label;
+  li.appendChild(nm); li.appendChild(m); li.appendChild(lv); return li;
+}
+function clear(el){while(el.firstChild)el.removeChild(el.firstChild);}
+var last=null;
+function render(r){
+  last=r;
+  var L=LEVELS[r.overall-1];
+  var big=document.getElementById('bigl'); clear(big);
+  var sm=document.createElement('small'); sm.textContent='Estimated reporting level';
+  big.appendChild(sm); big.appendChild(document.createTextNode('Level '+r.overall));
+  document.getElementById('vname').textContent=L.name;
+  document.getElementById('vdesc').textContent=L.desc;
+  var prof=r.src.map(function(s){return s.q.name+' L'+s.level;}).join(', ');
+  document.getElementById('vprofile').textContent='Your overall level is set by your weakest source area. Profile: '+prof+'. OGMP 2.0 allows different levels for different sources, so the profile matters as much as the headline.';
+  var g=document.getElementById('gold'); g.className='pill '+r.gold.cls; g.textContent=r.gold.text;
+
+  var rs=document.getElementById('rows-src'); clear(rs);
+  r.src.forEach(function(s){ rs.appendChild(meterRow(s.q.name,'', s.level,'Level '+s.level)); });
+  var rr=document.getElementById('rows-rec'); clear(rr);
+  rr.appendChild(meterRow('Site-level measurement','Maturity, not a reporting level',r.recon,RECON.labels[r.recon-1]));
+  var re=document.getElementById('rows-en'); clear(re);
+  ENABLERS.forEach(function(e){ re.appendChild(meterRow(e.name,'',r.answers[e.id],'Stage '+r.answers[e.id]+' of 5')); });
+
+  var gl=document.getElementById('gaps'); clear(gl);
+  document.getElementById('gapintro').textContent = r.gaps.length
+    ? 'Ordered from the weakest area. Gaps are measured against your target of Level '+r.target+'.'
+    : 'No gaps against your target of Level '+r.target+'. Consider raising the target or asking an independent party to verify the evidence.';
+  r.gaps.forEach(function(x){
+    var li=document.createElement('li');
+    var h=document.createElement('h4'); h.textContent=x.title;
+    var p=document.createElement('p'); p.textContent=x.step;
+    li.appendChild(h); li.appendChild(p);
+    if(x.effort){var e=document.createElement('p'); e.className='effort'; e.textContent=x.effort; li.appendChild(e);}
+    gl.appendChild(li);
+  });
+  var res=document.getElementById('results'); res.hidden=false; res.scrollIntoView({behavior:'smooth',block:'start'}); res.focus({preventScroll:true});
+}
+go.addEventListener('click',function(){
+  var a=answers(); if(Object.keys(a).length<allQs.length) return;
+  render(score(a,+document.getElementById('target').value));
+});
+document.getElementById('target').addEventListener('change',function(){
+  if(!document.getElementById('results').hidden && !go.disabled){ render(score(answers(),+this.value)); }
+});
+document.getElementById('redo').addEventListener('click',function(){
+  form.reset(); updateProgress(); document.getElementById('results').hidden=true;
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+});
+
+/* definitions list */
+var defs=document.getElementById('defs');
+LEVELS.forEach(function(l){
+  var d=document.createElement('div'); var dt=document.createElement('dt'); dt.textContent='Level '+l.n+': '+l.name;
+  var dd=document.createElement('dd'); dd.textContent=l.desc; d.appendChild(dt); d.appendChild(dd); defs.appendChild(d);
+});
+
+/* theme toggle */
+(function(){var e=document.querySelector('.theme-toggle'),a=document.documentElement;
+ var n=function(){return a.dataset.theme==='dark'?'dark':'light'};
+ var r=function(){var d=n()==='dark';e.textContent=d?'Light':'Dark';e.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');e.hidden=false};
+ e.addEventListener('click',function(){var t=n()==='dark'?'light':'dark';a.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(x){}r()});r();})();
+
+/* ---------- Minimal PDF writer (Helvetica, A4) ---------- */
+var HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+function clean(s){
+  return String(s).replace(/[\u2013\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u2026/g,'...').replace(/\u2082/g,'2')
+   .replace(/[^\x20-\x7e\u00e4\u00c4\u00f6\u00d6\u00e5\u00c5\u00e9]/g,'?');
+}
+function cw(ch,bold){var c=ch.charCodeAt(0);var w=(c>=32&&c<=126)?HW[c-32]:556;return bold?w*1.06:w;}
+function sw(s,size,bold){var t=0;for(var i=0;i<s.length;i++)t+=cw(s[i],bold);return t*size/1000;}
+function wrap(s,size,bold,width){
+  s=clean(s); var words=s.split(/\s+/),lines=[],cur='';
+  words.forEach(function(w){var t=cur?cur+' '+w:w; if(sw(t,size,bold)<=width||!cur){cur=t;}else{lines.push(cur);cur=w;}});
+  if(cur)lines.push(cur); return lines;
+}
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');}
+var TEAL=[0.11,0.353,0.4],INK=[0.13,0.16,0.16],MUT=[0.28,0.34,0.34],WASH=[0.878,0.91,0.91],RULE=[0.76,0.81,0.81];
+function col(c){return c[0].toFixed(3)+' '+c[1].toFixed(3)+' '+c[2].toFixed(3);}
+
+function buildPdf(r,name){
+  var W=595.28,H=841.89,M=50,CW=W-2*M,TOP=H-86,BOT=64;
+  var pages=[],cs=[],y=TOP;
+  function newPage(){ if(cs.length)pages.push(cs.join('\n')); cs=[]; y=TOP; }
+  function ensure(h){ if(y-h<BOT) newPage(); }
+  function text(s,x,yy,size,bold,color){ cs.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+col(color||INK)+' rg '+x.toFixed(2)+' '+yy.toFixed(2)+' Td ('+esc(clean(s))+') Tj ET'); }
+  function rect(x,yy,w,h,color){ cs.push(col(color)+' rg '+x.toFixed(2)+' '+yy.toFixed(2)+' '+w.toFixed(2)+' '+h.toFixed(2)+' re f'); }
+  function line(x1,y1,x2,y2,color,wd){ cs.push(col(color)+' RG '+(wd||0.6)+' w '+x1+' '+y1+' m '+x2+' '+y2+' l S'); }
+  function para(s,size,bold,color,x,width,lead){
+    lead=lead||size*1.35; x=x||M; width=width||CW;
+    wrap(s,size,bold,width).forEach(function(l){ ensure(lead); y-=lead; text(l,x,y,size,bold,color); });
+  }
+  function heading(s){ ensure(40); y-=14; line(M,y,W-M,y,INK,0.8); y-=18; text(s,M,y,12.5,true,INK); y-=4; }
+  function meter(x,yy,n){ for(var i=1;i<=5;i++){ rect(x+(i-1)*22,yy,19,8,i<=n?TEAL:WASH); } }
+
+  /* Title */
+  y-=4; y-=24; text('OGMP 2.0 reporting level self-assessment',M,y,20,true,INK);
+  y-=18; var meta='Assessed: '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'   |   Target: Level '+r.target;
+  if(name) meta='Subject: '+name+'   |   '+meta;
+  wrap(meta,9.5,false,CW).forEach(function(l){text(l,M,y,9.5,false,MUT); y-=12;});
+  y-=6;
+
+  /* Verdict box */
+  var L=LEVELS[r.overall-1];
+  var descLines=wrap(L.desc,10,false,CW-150);
+  var boxH=Math.max(92,48+descLines.length*13+22);
+  ensure(boxH+10);
+  rect(M,y-boxH,CW,boxH,WASH); rect(M,y-boxH,4,boxH,TEAL);
+  text('ESTIMATED LEVEL',M+16,y-18,8,true,MUT);
+  text('Level '+r.overall,M+16,y-54,34,true,TEAL);
+  text(L.name,M+150,y-22,12,true,INK);
+  var yy=y-38; descLines.forEach(function(l){text(l,M+150,yy,10,false,INK); yy-=13;});
+  var gl=wrap(r.gold.text,9.5,true,CW-150); gl.forEach(function(l){text(l,M+150,yy-4,9.5,true,TEAL); yy-=12;});
+  y-=boxH+4;
+
+  /* Profile note */
+  y-=6; para('Your overall level is set by your weakest source area. OGMP 2.0 allows different levels for different sources, so the profile below matters as much as the headline.',9.5,false,MUT);
+
+  heading('Reporting level by source');
+  r.src.forEach(function(s){ ensure(24); y-=20; text(s.q.name,M,y,10.5,true,INK); meter(M+250,y-1,s.level); text('Level '+s.level,M+250+5*22+8,y,10,false,MUT); });
+  heading('Site-level measurement and reconciliation');
+  ensure(24); y-=20; text('Site-level measurement (maturity)',M,y,10.5,true,INK); meter(M+250,y-1,r.recon); text(RECON.labels[r.recon-1],M+250+5*22+8,y,10,false,MUT);
+  heading('Readiness enablers');
+  ENABLERS.forEach(function(e){ ensure(24); y-=20; text(e.name,M,y,10.5,true,INK); meter(M+250,y-1,r.answers[e.id]); text('Stage '+r.answers[e.id]+' of 5',M+250+5*22+8,y,10,false,MUT); });
+
+  heading('Gap list (target: Level '+r.target+')');
+  if(!r.gaps.length){ para('No gaps against the chosen target. Consider raising the target or arranging independent verification of the evidence.',10,false,INK); }
+  r.gaps.forEach(function(g,i){
+    var tl=wrap((i+1)+'. '+g.title,10.5,true,CW), sl=wrap(g.step,10,false,CW-14);
+    ensure(tl.length*14+sl.length*13+30);
+    y-=6; tl.forEach(function(l){y-=14; text(l,M,y,10.5,true,INK);});
+    sl.forEach(function(l){y-=13; text(l,M+14,y,10,false,INK);});
+    if(g.effort){ y-=13; text(g.effort,M+14,y,9,false,MUT); }
+  });
+
+  heading('Your answers');
+  var qs=SOURCES.concat([RECON],ENABLERS);
+  qs.forEach(function(q){
+    var v=r.answers[q.id]; var tl=wrap(q.name+' ('+(q.labels?q.labels[v-1]:(SOURCES.indexOf(q)>=0?'Level '+v:'Stage '+v))+')',9.5,true,CW);
+    var al=wrap(q.opts[v-1],9,false,CW-14);
+    ensure(tl.length*12+al.length*11.5+10);
+    y-=4; tl.forEach(function(l){y-=12; text(l,M,y,9.5,true,INK);});
+    al.forEach(function(l){y-=11.5; text(l,M+14,y,9,false,MUT);});
+  });
+
+  heading('Notes');
+  para('This is an indicative self-assessment, not an official OGMP 2.0 rating. Reporting levels are determined by each company\'s submission and the OGMP 2.0 review process. The tool follows the five reporting levels in the UNEP OGMP 2.0 framework (Level 1 asset level to Level 5 source-level inventory reconciled with site-level measurement) and applies the upstream core source categories of venting, fugitives, flaring and combustion.',9,false,MUT);
+  y-=4; para('Sources: ogmpartnership.org (OGMP 2.0 Starters Guide, Introduction and Module 2); OGMP 2.0 Reporting Framework.',9,false,MUT);
+  y-=4; para('Free tool and guide: aroheina.online/tools/ogmp-self-assessment/',9,true,TEAL);
+  pages.push(cs.join('\n'));
+
+  /* Decorate pages */
+  var N=pages.length;
+  var out=pages.map(function(p,i){
+    var d=[];
+    d.push('BT /F2 11 Tf '+col(TEAL)+' rg '+M+' '+(H-48)+' Td (Aroheina.Online) Tj ET');
+    var t='OGMP 2.0 self-assessment'; var tw=sw(t,9,false);
+    d.push('BT /F1 9 Tf '+col(MUT)+' rg '+(W-M-tw).toFixed(2)+' '+(H-48)+' Td ('+esc(t)+') Tj ET');
+    d.push(col(INK)+' RG 0.8 w '+M+' '+(H-58)+' m '+(W-M)+' '+(H-58)+' l S');
+    d.push(col(RULE)+' RG 0.6 w '+M+' 46 m '+(W-M)+' 46 l S');
+    d.push('BT /F1 8 Tf '+col(MUT)+' rg '+M+' 32 Td (aroheina.online  |  Indicative self-assessment, not an official OGMP 2.0 rating) Tj ET');
+    var pn='Page '+(i+1)+' of '+N; d.push('BT /F1 8 Tf '+col(MUT)+' rg '+(W-M-sw(pn,8,false)).toFixed(2)+' 32 Td ('+pn+') Tj ET');
+    return d.join('\n')+'\n'+p;
+  });
+
+  /* Assemble objects */
+  var objs=[]; // 1 catalog, 2 pages, 3 F1, 4 F2, then page/content pairs
+  objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  var kids=[]; for(var i=0;i<N;i++) kids.push((5+i*2)+' 0 R');
+  objs[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+N+' >>';
+  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  out.forEach(function(c,i){
+    objs[5+i*2]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+i*2)+' 0 R >>';
+    objs[6+i*2]='<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream';
+  });
+  var pdf='%PDF-1.4\n', offs=[];
+  for(var k=1;k<objs.length;k++){ offs[k]=pdf.length; pdf+=k+' 0 obj\n'+objs[k]+'\nendobj\n'; }
+  var xr=pdf.length;
+  pdf+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';
+  for(var j=1;j<objs.length;j++) pdf+=('0000000000'+offs[j]).slice(-10)+' 00000 n \n';
+  pdf+='trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+  var bytes=new Uint8Array(pdf.length); for(var b=0;b<pdf.length;b++) bytes[b]=pdf.charCodeAt(b)&255;
+  return new Blob([bytes],{type:'application/pdf'});
+}
+document.getElementById('pdf').addEventListener('click',function(){
+  if(!last) return;
+  var blob=buildPdf(last,document.getElementById('who').value.trim());
+  var url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download='ogmp-2-self-assessment.pdf'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},4000);
+});
+updateProgress();
+})();
+</script>
+</body>
+</html>
