@@ -21,9 +21,18 @@ export const TOOLS = [
    {
     slug: 'ogmp-self-assessment',
     title: 'OGMP 2.0 self-assessment',
-    short: 'Model your carbon-cost exposure under an emissions trading system and test the payback of a decarbonisation investment.',
+    short: 'Answer eight questions to estimate which OGMP 2.0 reporting level your methane inventory sits at, see where the gaps are and download a PDF summary.',
     description:
       'Answer eight questions to estimate which OGMP 2.0 reporting level your methane inventory sits at, see where the gaps are and download a PDF summary.',
+    category: 'Measurement and reporting',
+    updated: '2026-12-02',
+  },
+   {
+    slug: 'eu1787-readiness-check',
+    title: 'EU Methane Regulation check',
+    short: 'Find out which obligations of Regulation (EU) 2024/1787 apply to you, how ready you are, and which dates matter. Reflects the postponement deal of November 2026.',
+    description:
+      'Find out which obligations of Regulation (EU) 2024/1787 apply to you, how ready you are, and which dates matter. Reflects the postponement deal of November 2026.',
     category: 'Measurement and reporting',
     updated: '2026-12-02',
   },
