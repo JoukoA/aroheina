@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leak Repair Payback Calculator | Aroheina.Online</title>
+<meta name="description" content="Free calculator: enter a methane leak rate, repair cost and gas price to get payback time, lost gas value and avoided CO2e. Runs in your browser.">
+<link rel="canonical" href="https://aroheina.online/tools/leak-repair-payback/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="author" content="Jouko Aroheinä">
+<meta property="og:site_name" content="Aroheina.Online">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leak Repair Payback Calculator">
+<meta property="og:description" content="Payback time, lost gas value and avoided CO2e for a methane leak repair.">
+<meta property="og:url" content="https://aroheina.online/tools/leak-repair-payback/">
+<meta property="og:image" content="https://aroheina.online/og-default.png">
+<style>
+@font-face{font-family:"Laconic Lemming";src:url(/fonts/LaconicLemming-Light.woff2) format("woff2"),url(/fonts/LaconicLemming-Light.ttf) format("truetype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Laconic Lemming";src:url(/fonts/LaconicLemming-Regular.woff2) format("woff2"),url(/fonts/LaconicLemming-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Laconic Lemming";src:url(/fonts/LaconicLemming-Italic.woff2) format("woff2"),url(/fonts/LaconicLemming-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Laconic Lemming";src:url(/fonts/LaconicLemming-Bold.woff2) format("woff2"),url(/fonts/LaconicLemming-Bold.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}
+:root{color-scheme:light;--font:"Laconic Lemming",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--paper:#edf2f2;--ink:#212929;--muted:#475656;--rule:#c3cfcf;--wash:#e0e8e8;--accent:#1c5a66;--accent-deep:#11373f;--foot-bg:#212929;--foot-ink:#edf2f2;--bad:#a8392f;--warn:#8a5a00;--pattern-opacity:.24;--wide:68rem;--s1:.5rem;--s2:1rem;--s3:1.5rem;--s4:2.5rem;--s5:4.5rem;--s6:clamp(4rem,10vw,8rem)}
+:root[data-theme=dark]{--paper:#151c1c;--ink:#e6eeee;--muted:#a3b4b4;--rule:#2d3a3a;--wash:#1c2626;--accent:#8fcad5;--accent-deep:#b9e2e9;--foot-bg:#0f1515;--foot-ink:#e6eeee;--pattern-opacity:.3;--bad:#e58a80;--warn:#e0b25a;color-scheme:dark}
+*,*:before,*:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:400;font-size:clamp(1.15rem,1.07rem + .4vw,1.3rem);line-height:1.6;font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:.06em}
+a:hover{color:var(--accent-deep);text-decoration-thickness:.13em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:30}
+.skip:focus{left:0}
+.wrap{width:min(100% - 2.5rem,var(--wide));margin-inline:auto}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.12;letter-spacing:-.02em}
+h1{font-weight:300;font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:-.035em;line-height:1.02;margin-bottom:var(--s3);text-wrap:balance}
+h3{font-size:1.3rem;margin:var(--s3) 0 var(--s1)}
+.dek{font-weight:300;font-size:clamp(1.3rem,1.1rem + .9vw,1.75rem);line-height:1.4;color:var(--muted);margin:0 0 var(--s3);max-width:38rem;text-wrap:pretty;letter-spacing:-.01em}
+main{padding-block:var(--s4) 0}
+.site-header{padding-block:1.5rem;border-bottom:1px solid var(--rule)}
+.site-header .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;justify-content:space-between}
+.brand{font-size:1.3rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.brand:hover{color:var(--accent)}
+.site-nav{display:flex;flex-wrap:wrap;gap:.3rem 1.75rem;font-size:1.05rem}
+.site-nav a{color:var(--ink);text-decoration:none;padding-block:.2rem;border-bottom:2px solid transparent}
+.site-nav a:hover{color:var(--accent)}
+.site-nav a[aria-current=page]{border-bottom-color:var(--ink)}
+.theme-toggle{font:inherit;font-size:1.05rem;color:var(--ink);background:none;border:0;border-bottom:2px solid transparent;padding:.2rem 0;cursor:pointer}
+.theme-toggle:hover{color:var(--accent)}
+.site-footer{margin-top:var(--s6);padding-block:var(--s4) var(--s5);background:var(--foot-bg);color:var(--foot-ink);font-size:1rem;line-height:1.6}
+.site-footer p{margin:0 0 .6rem;max-width:40rem}
+.site-footer p:first-child{font-size:1.5rem;font-weight:300;line-height:1.25;letter-spacing:-.015em;margin-bottom:var(--s2)}
+.site-footer a{color:var(--foot-ink);text-decoration-color:color-mix(in srgb,var(--foot-ink) 45%,transparent)}
+.hero-field{position:relative;overflow:hidden;margin-top:calc(var(--s4) * -1)}
+.hero-field:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ink);opacity:var(--pattern-opacity);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg transform='translate%2813.60 13.60%29 scale%281.15%29'%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='16' cy='6.5' r='2.2'/%3E%3Ccircle cx='24.2' cy='20.8' r='2.2'/%3E%3Ccircle cx='7.8' cy='20.8' r='2.2'/%3E%3C/g%3E%3Cg transform='translate%2877.60 77.60%29 scale%281.15%29 rotate%28180 16 16%29'%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='16' cy='6.5' r='2.2'/%3E%3Ccircle cx='24.2' cy='20.8' r='2.2'/%3E%3Ccircle cx='7.8' cy='20.8' r='2.2'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(to bottom left,#000 5%,transparent 78%);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cg transform='translate%2813.60 13.60%29 scale%281.15%29'%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='16' cy='6.5' r='2.2'/%3E%3Ccircle cx='24.2' cy='20.8' r='2.2'/%3E%3Ccircle cx='7.8' cy='20.8' r='2.2'/%3E%3C/g%3E%3Cg transform='translate%2877.60 77.60%29 scale%281.15%29 rotate%28180 16 16%29'%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='16' cy='6.5' r='2.2'/%3E%3Ccircle cx='24.2' cy='20.8' r='2.2'/%3E%3Ccircle cx='7.8' cy='20.8' r='2.2'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(to bottom left,#000 5%,transparent 78%);-webkit-mask-size:128px 128px,100% 100%;mask-size:128px 128px,100% 100%;-webkit-mask-repeat:repeat,no-repeat;mask-repeat:repeat,no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero{position:relative;padding-block:var(--s4) var(--s4)}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:.98;letter-spacing:-.045em;max-width:16ch;margin-bottom:var(--s3)}
+.block{border-top:1px solid var(--ink);padding-top:var(--s2);margin-top:var(--s5)}
+.block>h2{font-size:1.1rem;letter-spacing:0;margin:0 0 var(--s3)}
+.btn{display:inline-block;font:inherit;background:var(--ink);color:var(--paper);font-weight:700;font-size:1.05rem;line-height:1.2;padding:.85rem 1.4rem;border-radius:3px;text-decoration:none;border:2px solid var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#0f1515}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover:not(:disabled){background:var(--accent);color:#0f1515}
+.muted{color:var(--muted)}
+.small{font-size:1rem}
+.intro{max-width:44rem}
+.intro p{margin:0 0 var(--s2)}
+.setup{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));max-width:44rem;margin-bottom:var(--s3)}
+.setup label{display:flex;flex-direction:column;gap:.35rem;font-weight:700;font-size:1rem}
+.setup input,.setup select{font:inherit;font-size:1rem;font-weight:400;color:var(--ink);background:var(--paper);border:1px solid var(--muted);border-radius:3px;padding:.55rem .7rem;width:100%}
+fieldset.q{border:0;border-top:1px solid var(--rule);margin:0;padding:var(--s3) 0 var(--s2);min-width:0}
+fieldset.q legend{padding:0;float:left;width:100%;margin-bottom:var(--s2)}
+fieldset.q legend+*{clear:both}
+.q-kicker{display:block;font-size:1rem;color:var(--muted);font-weight:400;letter-spacing:0;margin-bottom:.2rem}
+.q-title{display:block;font-size:clamp(1.4rem,1.1rem + 1vw,1.9rem);font-weight:400;letter-spacing:-.03em;line-height:1.12}
+.q-hint{display:block;font-size:1rem;color:var(--muted);font-weight:400;letter-spacing:0;margin-top:.4rem;max-width:44rem}
+.opts{display:grid;gap:.6rem;max-width:50rem}
+.opt{position:relative;display:flex;gap:.9rem;align-items:flex-start;padding:.8rem 1rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper);cursor:pointer;font-size:1.05rem;line-height:1.45}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin:.35rem 0 0;accent-color:var(--accent);flex:none;width:1.05rem;height:1.05rem}
+.opt:has(input:checked){border-color:var(--accent);background:var(--wash);box-shadow:inset 3px 0 0 var(--accent)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.opt .tag{display:block;font-size:.9rem;color:var(--muted);letter-spacing:.01em}
+.groupnote{margin:var(--s4) 0 0;font-size:1.1rem;font-weight:700;border-top:1px solid var(--ink);padding-top:var(--s2)}
+.submitbar{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--ink);padding:var(--s2) 0;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;margin-top:var(--s3);z-index:5}
+.progress{font-size:1rem;color:var(--muted)}
+.bar{height:.4rem;background:var(--wash);border-radius:2px;overflow:hidden;width:min(16rem,60vw);margin-top:.3rem}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+#results[hidden]{display:none}
+.verdict{display:grid;gap:var(--s3);grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:52rem){.verdict{grid-template-columns:14rem minmax(0,1fr);column-gap:var(--s4)}}
+.bigl{font-weight:300;font-size:clamp(4rem,10vw,7rem);line-height:.9;letter-spacing:-.05em;color:var(--accent)}
+.bigl small{display:block;font-size:1rem;font-weight:400;letter-spacing:0;color:var(--muted);margin-bottom:.4rem}
+.verdict h3{margin:0 0 .4rem;font-size:1.6rem;font-weight:400;letter-spacing:-.03em}
+.verdict p{margin:0 0 var(--s2);max-width:40rem}
+.pill{display:inline-block;font-size:1rem;padding:.1rem .75rem .15rem;border:1px solid var(--rule);border-radius:999px}
+.pill.good{border-color:var(--accent);color:var(--accent)}
+.pill.warn{border-color:var(--warn);color:var(--warn)}
+.pill.bad{border-color:var(--bad);color:var(--bad)}
+.rows{list-style:none;margin:0 0 var(--s3);padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;padding:.8rem 0;border-bottom:1px solid var(--rule)}
+@media(min-width:44rem){.rows li{grid-template-columns:15rem minmax(0,1fr) 7rem;align-items:center;gap:var(--s2)}}
+.rows .nm{font-weight:700;font-size:1.05rem}
+.rows .nm span{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.meter b{height:.9rem;background:var(--wash);border:1px solid var(--rule);border-radius:2px}
+.meter b.on{background:var(--accent);border-color:var(--accent)}
+.rows .lv{font-size:1rem;color:var(--muted);text-align:left}
+@media(min-width:44rem){.rows .lv{text-align:right}}
+.gaps{list-style:none;margin:0;padding:0;counter-reset:g}
+.gaps li{counter-increment:g;padding:var(--s2) 0 var(--s2) 3rem;border-bottom:1px solid var(--rule);position:relative}
+.gaps li:before{content:counter(g);position:absolute;left:0;top:.7rem;font-size:2rem;font-weight:300;color:var(--accent);line-height:1;width:2.2rem}
+.gaps h4{font-size:1.15rem;font-weight:700;margin:0 0 .25rem;letter-spacing:-.01em}
+.gaps p{margin:.25rem 0 0;max-width:42rem;font-size:1.05rem}
+.gaps .effort{font-size:.95rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:var(--s3)}
+.defs{display:grid;gap:0;margin:0;max-width:50rem}
+.defs div{padding:.7rem 0;border-bottom:1px solid var(--rule)}
+.defs dt{font-weight:700}
+.defs dd{margin:.1rem 0 0;color:var(--muted);font-size:1.05rem}
+.notice{border-left:3px solid var(--accent);background:var(--wash);padding:var(--s2) var(--s3);font-size:1.05rem;max-width:46rem;margin:var(--s3) 0 0}
+.notice p{margin:0}
+.notice p+p{margin-top:.6rem}
+.srcs{font-size:1rem;color:var(--muted);max-width:46rem}
+.srcs li{margin-bottom:.3rem}
+.noscript{padding:var(--s2);border:1px solid var(--bad)}
+@media print{.site-header,.site-footer,.hero-field:before,.submitbar,#quiz,.actions,.theme-toggle{display:none!important}body{background:#fff;color:#000}}
+
+.calc{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr)}
+@media(min-width:62rem){.calc{grid-template-columns:minmax(0,26rem) minmax(0,1fr);column-gap:var(--s5);align-items:start}.calc .out{position:sticky;top:1rem}}
+.field{margin:0 0 var(--s2)}
+.field>label,.field>.lab{display:block;font-weight:700;font-size:1rem;margin-bottom:.3rem}
+.field .help{display:block;font-size:.9rem;color:var(--muted);font-weight:400;margin-top:.25rem;line-height:1.4}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
+.pair.one{grid-template-columns:minmax(0,1fr)}
+.calc input[type=number],.calc select{font:inherit;font-size:1.05rem;color:var(--ink);background:var(--paper);border:1px solid var(--muted);border-radius:3px;padding:.55rem .7rem;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.calc input[type=number]{text-align:right}
+.calc fieldset{border:0;border-top:1px solid var(--rule);margin:var(--s3) 0 0;padding:var(--s2) 0 0}
+.calc legend{padding:0;font-weight:700;font-size:1.1rem;margin-bottom:var(--s1)}
+details.adv{border-top:1px solid var(--rule);margin-top:var(--s3);padding-top:var(--s2)}
+details.adv summary{cursor:pointer;font-weight:700;font-size:1.1rem}
+details.adv summary:hover{color:var(--accent)}
+.err{color:var(--bad);font-size:.95rem;margin:.3rem 0 0;min-height:1.2em}
+.kpis{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin:0 0 var(--s3)}
+.kpi{border-top:1px solid var(--ink);padding-top:.6rem}
+.kpi .k{font-size:.95rem;color:var(--muted)}
+.kpi .v{font-weight:300;font-size:clamp(1.9rem,1.3rem + 2vw,3rem);line-height:1.05;letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:.95rem;color:var(--muted)}
+.kpi.main .v{font-size:clamp(2.6rem,1.6rem + 3.4vw,4.6rem)}
+table.res{width:100%;border-collapse:collapse;font-size:1.02rem;margin:0 0 var(--s3)}
+table.res th{text-align:left;font-weight:700;border-bottom:1px solid var(--ink);padding:.45rem .6rem .45rem 0;font-size:.95rem}
+table.res td{padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--rule);vertical-align:top;font-variant-numeric:tabular-nums}
+table.res td:last-child,table.res th:last-child{text-align:right;padding-right:0}
+table.res td.rl{font-weight:700}
+table.sens td,table.sens th{text-align:right;padding:.45rem .5rem;font-size:.95rem}
+table.sens tbody th{border-bottom:1px solid var(--rule,#c9d3d3)}
+table.sens th:first-child,table.sens td:first-child{text-align:left}
+table.sens td.cur{background:var(--wash);font-weight:700}
+.tablewrap{overflow-x:auto}
+.chartbox{border:1px solid var(--rule);padding:var(--s2);margin:0 0 var(--s3);background:var(--paper)}
+.chartbox svg{display:block;width:100%;height:auto}
+.chartbox .cap{font-size:.95rem;color:var(--muted);margin:.4rem 0 0}
+.ax{stroke:var(--rule);stroke-width:1}
+.zero{stroke:var(--ink);stroke-width:1}
+.cline{fill:none;stroke:var(--accent);stroke-width:2.5}
+.cdot{fill:var(--accent)}
+.tx{fill:var(--muted);font-size:14px;font-family:var(--font)}
+.txb{fill:var(--ink);font-size:15px;font-family:var(--font);font-weight:700}
+.warnline{color:var(--warn);font-size:1rem;margin:0 0 var(--s2)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/">Aroheina.Online</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/posts/">Posts</a><a href="/topics/">Topics</a><a href="/book/">Methane guide</a><a href="/tools/" aria-current="page">Tools</a><a href="/about/">About</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>Dark</button>
+  </nav>
+</div></header>
+
+<main id="main">
+<div class="hero-field"><section class="hero wrap">
+  <h1>Leak repair payback calculator</h1>
+  <p class="dek">Enter a methane leak rate, the repair cost and the gas price. See how fast the repair pays for itself and how much CO₂e it avoids.</p>
+</section></div>
+
+<section class="wrap" aria-labelledby="calc-h">
+  <h2 id="calc-h" style="font-size:1.1rem;letter-spacing:0;margin:0 0 var(--s3)">Calculator</h2>
+  <noscript><p class="noscript">This tool needs JavaScript to run.</p></noscript>
+  <div class="calc">
+    <form class="in" id="f" onsubmit="return false" novalidate>
+      <fieldset style="border-top:0;margin-top:0;padding-top:0">
+        <legend>1. The leak</legend>
+        <div class="field"><label for="rate">Leak rate</label>
+          <div class="pair"><input id="rate" type="number" inputmode="decimal" min="0" step="any" value="1"><select id="rateU" aria-label="Leak rate unit">
+            <option value="kgh">kg CH₄ per hour</option><option value="gh">g CH₄ per hour</option><option value="m3h">m³ gas per hour</option><option value="scfh">scf gas per hour</option><option value="mcfd">Mcf gas per day</option><option value="tyr">t CH₄ per year</option></select></div>
+          <span class="help">From a quantified survey or estimate. Volumes are gas volumes, not pure methane, and use the reference conditions below.</span></div>
+        <div class="field"><label for="ch4">Methane share of the gas (% by volume)</label>
+          <div class="pair one"><input id="ch4" type="number" inputmode="decimal" min="1" max="100" step="any" value="90"></div>
+          <span class="help">Pipeline gas is often 85 to 98%. Associated gas is lower.</span></div>
+        <div class="field"><label for="hours">Hours the leak runs per year</label>
+          <div class="pair one"><input id="hours" type="number" inputmode="decimal" min="1" max="8784" step="any" value="8760"></div>
+          <span class="help">8,760 means leaking all year. Ignored if the rate is given per year.</span></div>
+      </fieldset>
+      <fieldset>
+        <legend>2. The repair</legend>
+        <div class="field"><label for="cost">Total repair cost (one-off)</label>
+          <div class="pair"><input id="cost" type="number" inputmode="decimal" min="0" step="any" value="1500"><select id="cur" aria-label="Currency"><option value="€">EUR (€)</option><option value="$">USD ($)</option><option value="£">GBP (£)</option></select></div>
+          <span class="help">Parts, labour, any shutdown or access cost. Add survey cost if it is attributable.</span></div>
+        <div class="field"><label for="eff">Share of the leak the repair removes (%)</label>
+          <div class="pair one"><input id="eff" type="number" inputmode="decimal" min="1" max="100" step="any" value="100"></div></div>
+      </fieldset>
+      <fieldset>
+        <legend>3. The gas</legend>
+        <div class="field"><label for="price">Gas price</label>
+          <div class="pair"><input id="price" type="number" inputmode="decimal" min="0" step="any" value="40"><select id="priceU" aria-label="Price unit"><option value="mwh">per MWh</option><option value="mmbtu">per MMBtu</option><option value="m3">per m³ gas</option></select></div>
+          <span class="help">Use your own sales or replacement price. The default is a placeholder. For European gas, check the current TTF price.</span></div>
+      </fieldset>
+      <details class="adv">
+        <summary>Advanced settings</summary>
+        <div class="field" style="margin-top:var(--s2)"><label for="horizon">Analysis horizon (years)</label>
+          <div class="pair one"><input id="horizon" type="number" inputmode="decimal" min="0.25" max="30" step="any" value="3"></div>
+          <span class="help">How long the leak would otherwise continue. Used for lifetime savings and avoided CO₂e.</span></div>
+        <div class="field"><label for="gwp">Global warming potential set</label>
+          <div class="pair one"><select id="gwp"><option value="29.8|82.5|AR6">IPCC AR6: 29.8 (100-year), 82.5 (20-year), fossil methane</option><option value="28|84|AR5">IPCC AR5: 28 (100-year), 84 (20-year)</option><option value="25|72|AR4">IPCC AR4: 25 (100-year), 72 (20-year)</option></select></div></div>
+        <div class="field"><label for="ref">Gas volume reference conditions</label>
+          <div class="pair one"><select id="ref"><option value="15">15 °C, 1 atm (0.679 kg/m³ methane)</option><option value="0">0 °C, 1 atm (0.716 kg/m³ methane)</option><option value="20">20 °C, 1 atm (0.667 kg/m³ methane)</option></select></div></div>
+        <div class="field"><label for="cp">Carbon price (optional, per t CO₂e)</label>
+          <div class="pair one"><input id="cp" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+          <span class="help">Adds a value for avoided emissions to the payback. Leave at 0 to ignore.</span></div>
+        <div class="field"><label for="disc">Discount rate (% per year, optional)</label>
+          <div class="pair one"><input id="disc" type="number" inputmode="decimal" min="0" max="50" step="any" value="0"></div></div>
+      </details>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+
+    <div class="out" id="out" aria-live="polite">
+      <div class="kpis">
+        <div class="kpi main"><div class="k">Payback time</div><div class="v" id="k-pay">-</div><div class="s" id="k-pay-s"></div></div>
+        <div class="kpi"><div class="k">Value of gas lost per year</div><div class="v" id="k-val">-</div><div class="s" id="k-val-s"></div></div>
+        <div class="kpi"><div class="k">Avoided CO₂e per year</div><div class="v" id="k-co2">-</div><div class="s" id="k-co2-s"></div></div>
+        <div class="kpi"><div class="k">Net gain over the horizon</div><div class="v" id="k-net">-</div><div class="s" id="k-net-s"></div></div>
+      </div>
+      <p class="warnline" id="warn" hidden></p>
+      <div class="chartbox"><svg id="chart" viewBox="0 0 640 300" role="img" aria-label="Cumulative net cash flow of the repair over the analysis horizon"></svg><p class="cap" id="chart-cap"></p></div>
+      <div class="actions" style="margin-top:0;margin-bottom:var(--s3)">
+        <button class="btn" id="pdf" type="button">Download PDF summary</button>
+        <button class="btn ghost" id="link" type="button">Copy link to these inputs</button>
+      </div>
+      <p class="muted small" id="linkmsg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" aria-labelledby="det-h">
+  <h2 id="det-h">Detailed results</h2>
+  <div class="tablewrap"><table class="res" id="tbl"><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody></tbody></table></div>
+  <h3>Sensitivity: payback time</h3>
+  <p class="muted small" style="margin-top:0">Payback time for different gas prices and leak rates. Your case is highlighted.</p>
+  <div class="tablewrap"><table class="res sens" id="sens"></table></div>
+</section>
+
+<section class="wrap block" aria-labelledby="meth-h">
+  <h2 id="meth-h">How it is calculated</h2>
+  <div class="intro">
+    <p><b>Methane lost.</b> The leak rate is converted to kg of methane per hour using the methane share and the gas density at your reference conditions (density = 101,325 Pa × 16.043 g/mol ÷ (8.314 × T)). Annual loss = hourly rate × hours per year × repair effectiveness.</p>
+    <p><b>Value.</b> Methane is valued at its gross calorific value of 55.5 MJ/kg (15.4 kWh/kg). Prices per MMBtu are converted with 1 MMBtu = 0.2931 MWh. Prices per m³ are applied to gas volume at your reference conditions. Heavier hydrocarbons in the gas are not valued, so the result is conservative for rich gas.</p>
+    <p><b>Payback.</b> Repair cost ÷ annual savings, where savings are the gas value plus any carbon value you add. Net gain over the horizon is savings minus repair cost, discounted if you set a rate.</p>
+    <p><b>Avoided CO₂e.</b> Avoided methane in tonnes × the global warming potential you select. It counts avoided methane only. It does not include CO₂ from burning the recovered gas.</p>
+    <p class="muted small">Not covered: lost production during repair, re-leak risk, labour not included in the repair cost, taxes and regulatory penalties. Results are estimates for screening decisions. Related reading: <a href="/posts/gas-flaring-emissions-terminology-monitoring/">gas flaring and methane slip</a>, the <a href="/posts/methane-dictionary/">Methane Dictionary</a> and the <a href="/tools/methane-intensity/">methane intensity</a> tool.</p>
+  </div>
+  <h3>Sources</h3>
+  <ul class="srcs">
+    <li>IPCC AR6 Working Group I, Chapter 7 (Table 7.15): global warming potentials for fossil methane. AR5 and AR4 values from the corresponding IPCC assessment reports.</li>
+    <li>Methane gross calorific value and molar mass: standard reference values.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <p>Emissions, Energy &amp; Industrial Performance.</p>
+  <p>© 2026 Jouko Aroheinä. Aroheina.Online explores the challenges and opportunities of emissions management, sustainability and operational performance in the energy sector.</p>
+  <p><a href="/privacy/">Privacy</a> · <a href="/rss.xml">RSS feed</a> · <a href="/sitemap.xml">Sitemap</a></p>
+</div></footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var KWH_PER_KG=15.42;      /* methane GCV 55.5 MJ/kg */
+var MWH_PER_MMBTU=0.293071;
+var M3_PER_SCF=0.0283168;
+var fmt=function(n,d){return new Intl.NumberFormat('en-GB',{maximumFractionDigits:d==null?0:d,minimumFractionDigits:0}).format(n);};
+var cur='€';
+function money(n,d){var a=Math.abs(n);var s=cur+fmt(a,d==null?(a<100?2:0):d);return n<0?'-'+s:s;}
+function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:NaN;}
+
+function readInputs(){
+  var g=$('gwp').value.split('|');
+  return {rate:num('rate'),rateU:$('rateU').value,ch4:num('ch4')/100,hours:num('hours'),cost:num('cost'),eff:num('eff')/100,
+    price:num('price'),priceU:$('priceU').value,horizon:num('horizon'),gwp100:parseFloat(g[0]),gwp20:parseFloat(g[1]),gwpName:g[2],
+    ref:parseFloat($('ref').value),cp:num('cp')||0,disc:(num('disc')||0)/100};
+}
+function validate(i){
+  if(!(i.rate>0)) return 'Enter a leak rate above zero.';
+  if(!(i.ch4>0&&i.ch4<=1)) return 'Methane share must be between 1 and 100%.';
+  if(i.rateU!=='tyr'&&!(i.hours>0&&i.hours<=8784)) return 'Hours per year must be between 1 and 8,784.';
+  if(!(i.cost>=0)) return 'Enter the repair cost (zero or more).';
+  if(!(i.eff>0&&i.eff<=1)) return 'Repair effectiveness must be between 1 and 100%.';
+  if(!(i.price>=0)) return 'Enter the gas price (zero or more).';
+  if(!(i.horizon>0)) return 'Analysis horizon must be above zero.';
+  return '';
+}
+function calc(i){
+  var rho=101325*16.043/(8314.46*(273.15+i.ref)); /* kg CH4 per m3 methane */
+  var kgh, annualKg;
+  switch(i.rateU){
+    case 'kgh': kgh=i.rate; break;
+    case 'gh': kgh=i.rate/1000; break;
+    case 'm3h': kgh=i.rate*i.ch4*rho; break;
+    case 'scfh': kgh=i.rate*M3_PER_SCF*i.ch4*rho; break;
+    case 'mcfd': kgh=i.rate*1000*M3_PER_SCF/24*i.ch4*rho; break;
+    case 'tyr': kgh=i.rate*1000/8760; break;
+  }
+  var hrs=i.rateU==='tyr'?8760:i.hours;
+  annualKg=kgh*hrs;
+  var leakKg=annualKg;                    /* before repair */
+  var avoidedKg=annualKg*i.eff;
+  var avoidedT=avoidedKg/1000;
+  var gasM3=avoidedKg/(rho*i.ch4);        /* gas volume avoided, per year */
+  var mwh=avoidedKg*KWH_PER_KG/1000;
+  var price_mwh = i.priceU==='mwh'?i.price: i.priceU==='mmbtu'? i.price/MWH_PER_MMBTU : i.price*gasM3/(mwh||1);
+  var valueYear=i.priceU==='m3'? i.price*gasM3 : price_mwh*mwh;
+  var co2100=avoidedT*i.gwp100, co220=avoidedT*i.gwp20;
+  var carbonYear=co2100*i.cp;
+  var saveYear=valueYear+carbonYear;
+  var payDays= saveYear>0? i.cost/saveYear*365 : Infinity;
+  var payDaysGas= valueYear>0? i.cost/valueYear*365 : Infinity;
+  var months=Math.round(i.horizon*12), r=Math.pow(1+i.disc,1/12)-1, pv=0;
+  for(var m=1;m<=months;m++){ pv+= (saveYear/12)/Math.pow(1+r,m); }
+  var net=pv-i.cost;
+  var co2H=co2100*i.horizon, co2H20=co220*i.horizon;
+  var costPerT = co2H>0? i.cost/co2H : Infinity;
+  return {rho:rho,kgh:kgh,hrs:hrs,leakKg:leakKg,avoidedKg:avoidedKg,avoidedT:avoidedT,gasM3:gasM3,mwh:mwh,price_mwh:price_mwh,valueYear:valueYear,
+    co2100:co2100,co220:co220,carbonYear:carbonYear,saveYear:saveYear,payDays:payDays,payDaysGas:payDaysGas,net:net,pv:pv,months:months,co2H:co2H,co2H20:co2H20,costPerT:costPerT,monthlySave:saveYear/12};
+}
+function fmtPay(d){
+  if(!isFinite(d)) return 'No payback';
+  if(d<1) return 'Under 1 day';
+  if(d<60) return fmt(d,0)+' days';
+  if(d<730) return fmt(d/30.4375,1)+' months';
+  return fmt(d/365.25,1)+' years';
+}
+function paySub(d){
+  if(!isFinite(d)) return 'Savings are zero';
+  if(d<60) return '';
+  return '(about '+fmt(d,0)+' days)';
+}
+
+/* sensitivity */
+function sensitivity(i){
+  var pm=[0.5,0.75,1,1.5,2], lm=[0.25,0.5,1,2,4];
+  var rows=lm.map(function(l){
+    return {l:l,cells:pm.map(function(p){
+      var j=Object.assign({},i,{rate:i.rate*l,price:i.price*p});
+      return {p:p,d:calc(j).payDays,cur:(l===1&&p===1)};
+    })};
+  });
+  return {pm:pm,rows:rows};
+}
+
+/* chart */
+function drawChart(i,c){
+  var svg=$('chart'); while(svg.firstChild) svg.removeChild(svg.firstChild);
+  var NS='http://www.w3.org/2000/svg';
+  function e(n,a,t){var x=document.createElementNS(NS,n); for(var k in a)x.setAttribute(k,a[k]); if(t!=null)x.textContent=t; svg.appendChild(x); return x;}
+  var W=640,H=300,L=74,R=16,T=16,B=48, months=c.months;
+  var r=Math.pow(1+i.disc,1/12)-1, pts=[], cum=-i.cost;
+  pts.push([0,cum]);
+  for(var m=1;m<=months;m++){ cum+=(c.saveYear/12)/Math.pow(1+r,m); pts.push([m,cum]); }
+  var lo=Math.min(-i.cost,0), hi=Math.max(cum,0); if(hi===lo){hi=lo+1;}
+  var raw=(hi-lo)/4, mag=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/mag, stp=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*mag;
+  var ymin=Math.floor(lo/stp)*stp, ymax=Math.ceil(hi/stp)*stp;
+  var x=function(m){return L+(W-L-R)*m/months;}, y=function(v){return T+(H-T-B)*(1-(v-ymin)/(ymax-ymin));};
+  for(var v=ymin; v<=ymax+stp*0.001; v+=stp){ e('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),class:'ax'}); e('text',{x:L-8,y:y(v)+4,'text-anchor':'end',class:'tx'},money(Math.abs(v)<1e-9?0:v,0)); }
+  e('line',{x1:L,x2:W-R,y1:y(0),y2:y(0),class:'zero'});
+  var step=months<=12?1:months<=36?6:12;
+  for(var m=0;m<=months;m+=step){ e('text',{x:x(m),y:H-26,'text-anchor':'middle',class:'tx'},m===0?'0':(months<=24?m+' mo':fmt(m/12,m%12?1:0)+' y')); }
+  e('text',{x:(L+W-R)/2,y:H-2,'text-anchor':'middle',class:'tx'},'Time since repair');
+  var d=pts.map(function(p,idx){return (idx?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1);}).join(' ');
+  e('path',{d:d,class:'cline'});
+  var pb=null;
+  if(isFinite(c.payDays)){ var pm=c.payDays/30.4375; if(pm<=months){ pb=pm; } }
+  if(pb!=null){
+    var px=x(pb), py=y(0);
+    e('circle',{cx:px,cy:py,r:5,class:'cdot'});
+    var anchor=px>W*0.7?'end':'start'; var dx=anchor==='end'?-10:10;
+    e('text',{x:px+dx,y:py-22,'text-anchor':anchor,class:'txb'},'Break-even: '+fmtPay(c.payDays));
+  }
+  $('chart-cap').textContent='Cumulative net cash flow (savings minus repair cost) over '+fmt(i.horizon,1)+' year'+(i.horizon===1?'':'s')+(i.disc>0?', discounted at '+fmt(i.disc*100,1)+'%':'')+'.';
+}
+
+/* render */
+var last=null;
+function render(){
+  cur=$('cur').value;
+  var i=readInputs(), err=validate(i); $('err').textContent=err;
+  if(err){ last=null; ['k-pay','k-val','k-co2','k-net'].forEach(function(k){$(k).textContent='-';$(k+'-s').textContent='';}); $('pdf').disabled=true; return; }
+  $('pdf').disabled=false;
+  var c=calc(i); last={i:i,c:c,cur:cur,sens:sensitivity(i)};
+  $('k-pay').textContent=fmtPay(c.payDays); $('k-pay-s').textContent=paySub(c.payDays)+(i.cp>0&&isFinite(c.payDaysGas)?' Gas value alone: '+fmtPay(c.payDaysGas)+'.':'');
+  $('k-val').textContent=money(c.valueYear); $('k-val-s').textContent=fmt(c.mwh,0)+' MWh of gas ('+fmt(c.avoidedT,2)+' t methane)';
+  $('k-co2').textContent=fmt(c.co2100,c.co2100<10?2:0)+' t'; $('k-co2-s').textContent=i.gwpName+' GWP100 ('+i.gwp100+'). GWP20: '+fmt(c.co220,c.co220<10?2:0)+' t';
+  $('k-net').textContent=money(c.net); $('k-net-s').textContent='over '+fmt(i.horizon,1)+' year'+(i.horizon===1?'':'s')+(i.disc>0?' (discounted)':'');
+  var w=$('warn'); var msgs=[];
+  if(isFinite(c.payDays)&&c.payDays/365.25>i.horizon) msgs.push('Payback is longer than your analysis horizon, so the repair does not pay back within it.');
+  if(c.valueYear===0&&!(i.cp>0)) msgs.push('The gas price is zero, so there is no financial payback. The repair still avoids '+fmt(c.co2100,1)+' t CO₂e per year.');
+  if(i.hours>8760&&i.rateU!=='tyr') msgs.push('A year has 8,760 hours (8,784 in a leap year).');
+  w.hidden=!msgs.length; w.textContent=msgs.join(' ');
+  drawChart(i,c);
+  var rows=[
+   ['Leak rate (as methane)',fmt(c.kgh,c.kgh<10?3:1)+' kg/h'],
+   ['Methane leaked per year (before repair)',fmt(c.leakKg/1000,2)+' t'],
+   ['Methane avoided per year (after repair effectiveness)',fmt(c.avoidedT,2)+' t'],
+   ['Gas volume avoided per year',fmt(c.gasM3,0)+' m³ at '+i.ref+' °C'],
+   ['Energy avoided per year',fmt(c.mwh,1)+' MWh'],
+   ['Effective gas price',cur+fmt(c.price_mwh,2)+' per MWh'],
+   ['Value of gas saved per year',money(c.valueYear)],
+   ['Avoided CO₂e per year, GWP100 ('+i.gwpName+')',fmt(c.co2100,2)+' t'],
+   ['Avoided CO₂e per year, GWP20 ('+i.gwpName+')',fmt(c.co220,2)+' t'],
+   ['Avoided CO₂e over horizon, GWP100',fmt(c.co2H,1)+' t'],
+   ['Carbon value per year',i.cp>0?money(c.carbonYear):'Not included'],
+   ['Total annual saving used for payback',money(c.saveYear)],
+   ['Repair cost',money(i.cost)],
+   ['Simple payback',fmtPay(c.payDays)],
+   ['Net gain over horizon',money(c.net)],
+   ['Repair cost per t CO₂e avoided (before gas savings)',isFinite(c.costPerT)?money(c.costPerT):'n/a']
+  ];
+  var tb=$('tbl').querySelector('tbody'); while(tb.firstChild)tb.removeChild(tb.firstChild);
+  rows.forEach(function(r){var tr=document.createElement('tr');var a=document.createElement('td');a.textContent=r[0];var b=document.createElement('td');b.textContent=r[1];tr.appendChild(a);tr.appendChild(b);tb.appendChild(tr);});
+  var s=last.sens, t=$('sens'); while(t.firstChild)t.removeChild(t.firstChild);
+  var th=document.createElement('thead'), hr=document.createElement('tr'), c0=document.createElement('th'); c0.textContent='Leak rate  \\  Gas price'; hr.appendChild(c0);
+  s.pm.forEach(function(p){var h=document.createElement('th'); h.textContent=cur+fmt(i.price*p,2)+(i.priceU==='mwh'?'/MWh':i.priceU==='mmbtu'?'/MMBtu':'/m³'); hr.appendChild(h);});
+  th.appendChild(hr); t.appendChild(th);
+  var tbd=document.createElement('tbody');
+  s.rows.forEach(function(r){var tr=document.createElement('tr'); var a=document.createElement('th'); a.textContent=fmt(c.kgh*r.l,c.kgh*r.l<10?3:1)+' kg/h'; tr.appendChild(a);
+    r.cells.forEach(function(x){var td=document.createElement('td'); td.textContent=fmtPay(x.d); if(x.cur)td.className='cur'; tr.appendChild(td);}); tbd.appendChild(tr);});
+  t.appendChild(tbd);
+  writeHash();
+}
+
+/* share link */
+var IDS=['rate','rateU','ch4','hours','cost','cur','eff','price','priceU','horizon','gwp','ref','cp','disc'];
+function writeHash(){ try{ var p=new URLSearchParams(); IDS.forEach(function(k){p.set(k,$(k).value);}); history.replaceState(null,'','#'+p.toString()); }catch(e){} }
+function readHash(){ try{ var p=new URLSearchParams(location.hash.slice(1)); IDS.forEach(function(k){ if(p.has(k)){ var el=$(k); var v=p.get(k); if(el.tagName==='SELECT'){ var ok=[].some.call(el.options,function(o){return o.value===v;}); if(ok) el.value=v; } else if(isFinite(parseFloat(v))) el.value=v; } }); }catch(e){} }
+$('link').addEventListener('click',function(){
+  writeHash(); var u=location.href;
+  var done=function(){ $('linkmsg').textContent='Link copied. It contains your inputs in the address only, nothing is sent anywhere.'; };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(done,function(){$('linkmsg').textContent='Copy the address from your browser bar.';}); }
+  else { $('linkmsg').textContent='Copy the address from your browser bar.'; }
+});
+$('f').addEventListener('input',render); $('f').addEventListener('change',render);
+
+/* theme toggle */
+(function(){var e=document.querySelector('.theme-toggle'),a=document.documentElement;
+ var n=function(){return a.dataset.theme==='dark'?'dark':'light'};
+ var r=function(){var d=n()==='dark';e.textContent=d?'Light':'Dark';e.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');e.hidden=false};
+ e.addEventListener('click',function(){var t=n()==='dark'?'light':'dark';a.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(x){}r(); if(last) drawChart(last.i,last.c);});r();})();
+
+/* ---------- Minimal PDF writer (Helvetica, A4) ---------- */
+var HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+function clean(s){
+  return String(s).replace(/[\u2013\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u2026/g,'...').replace(/\u2082/g,'2')
+   .replace(/[^\x20-\x7e\u00e4\u00c4\u00f6\u00d6\u00e5\u00c5\u00e9]/g,'?');
+}
+function cw(ch,bold){var c=ch.charCodeAt(0);var w=(c>=32&&c<=126)?HW[c-32]:556;return bold?w*1.06:w;}
+function sw(s,size,bold){var t=0;for(var i=0;i<s.length;i++)t+=cw(s[i],bold);return t*size/1000;}
+function wrap(s,size,bold,width){
+  s=clean(s); var words=s.split(/\s+/),lines=[],cur='';
+  words.forEach(function(w){var t=cur?cur+' '+w:w; if(sw(t,size,bold)<=width||!cur){cur=t;}else{lines.push(cur);cur=w;}});
+  if(cur)lines.push(cur); return lines;
+}
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');}
+var TEAL=[0.11,0.353,0.4],INK=[0.13,0.16,0.16],MUT=[0.28,0.34,0.34],WASH=[0.878,0.91,0.91],RULE=[0.76,0.81,0.81];
+function col(c){return c[0].toFixed(3)+' '+c[1].toFixed(3)+' '+c[2].toFixed(3);}
+
+
+function plain(s){return String(s).replace(/CO₂e/g,'CO2e').replace(/CH₄/g,'CH4').replace(/m³/g,'m3');}
+function buildPdf(L){
+  var i=L.i,c=L.c,cu=L.cur; var cuP=(cu==='€')?'EUR ':(cu==='$'?'USD ':'GBP ');
+  function mon(n,d){var a=Math.abs(n);var s=cuP+fmt(a,d==null?(a<100?2:0):d);return n<0?'-'+s:s;}
+  var W=595.28,H=841.89,M=50,CW=W-2*M,TOP=H-86,BOT=64;
+  var pages=[],cs=[],y=TOP;
+  function newPage(){ if(cs.length)pages.push(cs.join('\n')); cs=[]; y=TOP; }
+  function ensure(h){ if(y-h<BOT) newPage(); }
+  function text(s,x,yy,size,bold,color){ cs.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+col(color||INK)+' rg '+x.toFixed(2)+' '+yy.toFixed(2)+' Td ('+esc(clean(plain(s)))+') Tj ET'); }
+  function rect(x,yy,w,h,color){ cs.push(col(color)+' rg '+x.toFixed(2)+' '+yy.toFixed(2)+' '+w.toFixed(2)+' '+h.toFixed(2)+' re f'); }
+  function line(x1,y1,x2,y2,color,wd){ cs.push(col(color)+' RG '+(wd||0.6)+' w '+x1+' '+y1+' m '+x2+' '+y2+' l S'); }
+  function para(s,size,bold,color,x,width,lead){ lead=lead||size*1.35; x=x||M; width=width||CW; wrap(plain(s),size,bold,width).forEach(function(l){ ensure(lead); y-=lead; text(l,x,y,size,bold,color); }); }
+  function heading(s){ ensure(40); y-=14; line(M,y,W-M,y,INK,0.8); y-=18; text(s,M,y,12.5,true,INK); y-=4; }
+  function row(a,b,bold){ ensure(18); y-=15; text(a,M,y,10,!!bold,INK); var t=clean(plain(b)); text(t,W-M-sw(t,10,!!bold),y,10,!!bold,INK); y-=3; line(M,y,W-M,y,RULE,0.4); }
+
+  y-=28; text('Leak repair payback',M,y,20,true,INK);
+  y-=16; text('Assessed '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'  |  Estimates for screening decisions',M,y,9.5,false,MUT);
+  y-=14;
+  var boxH=84; ensure(boxH+10);
+  rect(M,y-boxH,CW,boxH,WASH); rect(M,y-boxH,4,boxH,TEAL);
+  text('PAYBACK TIME',M+16,y-18,8,true,MUT); text(fmtPay(c.payDays),M+16,y-52,26,true,TEAL);
+  text('Gas value saved per year',M+230,y-18,8,true,MUT); text(mon(c.valueYear),M+230,y-44,15,true,INK);
+  text('Avoided CO2e per year',M+400,y-18,8,true,MUT); text(fmt(c.co2100,c.co2100<10?2:0)+' t',M+400,y-44,15,true,INK);
+  text('GWP100 '+i.gwpName+' ('+i.gwp100+')',M+400,y-60,8.5,false,MUT);
+  text('Net gain over '+fmt(i.horizon,1)+' yr: '+mon(c.net),M+16,y-72,9.5,true,INK);
+  y-=boxH+2;
+
+  heading('Inputs');
+  var ul={kgh:'kg CH4/h',gh:'g CH4/h',m3h:'m3 gas/h',scfh:'scf gas/h',mcfd:'Mcf gas/day',tyr:'t CH4/year'}[i.rateU];
+  var pu={mwh:'per MWh',mmbtu:'per MMBtu',m3:'per m3 gas'}[i.priceU];
+  row('Leak rate',fmt(i.rate,3)+' '+ul);
+  row('Methane share of gas',fmt(i.ch4*100,1)+' % by volume');
+  if(i.rateU!=='tyr') row('Hours leaking per year',fmt(i.hours,0));
+  row('Repair cost',mon(i.cost)); row('Repair effectiveness',fmt(i.eff*100,0)+' %');
+  row('Gas price',cuP+fmt(i.price,2)+' '+pu);
+  row('Analysis horizon',fmt(i.horizon,1)+' years'); row('GWP set',i.gwpName+': '+i.gwp100+' (100-year), '+i.gwp20+' (20-year)');
+  row('Reference conditions',i.ref+' deg C, 1 atm'); row('Carbon price',i.cp>0?mon(i.cp)+' per t CO2e':'Not included'); row('Discount rate',fmt(i.disc*100,1)+' %');
+
+  heading('Results');
+  row('Methane leaked per year (before repair)',fmt(c.leakKg/1000,2)+' t');
+  row('Methane avoided per year',fmt(c.avoidedT,2)+' t');
+  row('Gas volume avoided per year',fmt(c.gasM3,0)+' m3');
+  row('Energy avoided per year',fmt(c.mwh,1)+' MWh');
+  row('Value of gas saved per year',mon(c.valueYear));
+  row('Avoided CO2e per year, GWP100',fmt(c.co2100,2)+' t'); row('Avoided CO2e per year, GWP20',fmt(c.co220,2)+' t');
+  row('Avoided CO2e over horizon, GWP100',fmt(c.co2H,1)+' t');
+  if(i.cp>0) row('Carbon value per year',mon(c.carbonYear));
+  row('Total annual saving used for payback',mon(c.saveYear));
+  row('Simple payback',fmtPay(c.payDays),true);
+  row('Net gain over horizon',mon(c.net),true);
+  row('Repair cost per t CO2e avoided (before gas savings)',isFinite(c.costPerT)?mon(c.costPerT):'n/a');
+
+  ensure(170); heading('Sensitivity: payback time');
+  var cw0=118, cwn=(CW-cw0)/5; ensure(24); y-=14;
+  text('Leak rate / gas price',M,y,8.5,true,MUT);
+  L.sens.pm.forEach(function(p,k){ var t=cuP.trim()===''?'':fmt(i.price*p,2); var s=clean(fmt(i.price*p,2)); text(s,M+cw0+cwn*(k+1)-sw(s,8.5,true)-6,y,8.5,true,MUT); });
+  y-=4; line(M,y,W-M,y,INK,0.6);
+  L.sens.rows.forEach(function(r){ ensure(18); y-=14; text(fmt(c.kgh*r.l,c.kgh*r.l<10?3:1)+' kg/h',M,y,9.5,true,INK);
+    r.cells.forEach(function(x,k){ var s=clean(fmtPay(x.d)); if(x.cur) rect(M+cw0+cwn*k,y-4,cwn,14,WASH); text(s,M+cw0+cwn*(k+1)-sw(s,9,x.cur)-6,y,9,x.cur,INK); });
+    y-=4; line(M,y,W-M,y,RULE,0.4); });
+  y-=2; para('Gas prices in column headers are in '+cuP.trim()+' '+pu+'.',8.5,false,MUT);
+
+  heading('Method and limits');
+  para('Leak rate is converted to kg of methane per hour using the methane share and gas density at the chosen reference conditions. Methane is valued at 15.4 kWh/kg (gross calorific value). Payback is repair cost divided by annual savings (gas value plus any carbon value entered). Avoided CO2e counts avoided methane only and excludes CO2 from burning recovered gas. Not covered: lost production during repair, re-leak risk, taxes and penalties. Results are estimates, not an engineering or financial opinion.',9,false,MUT);
+  y-=4; para('Free tool: aroheina.online/tools/leak-repair-payback/',9,true,TEAL);
+  pages.push(cs.join('\n'));
+
+  var N=pages.length;
+  var out=pages.map(function(p,k){
+    var d=[];
+    d.push('BT /F2 11 Tf '+col(TEAL)+' rg '+M+' '+(H-48)+' Td (Aroheina.Online) Tj ET');
+    var t='Leak repair payback calculator'; var tw=sw(t,9,false);
+    d.push('BT /F1 9 Tf '+col(MUT)+' rg '+(W-M-tw).toFixed(2)+' '+(H-48)+' Td ('+esc(t)+') Tj ET');
+    d.push(col(INK)+' RG 0.8 w '+M+' '+(H-58)+' m '+(W-M)+' '+(H-58)+' l S');
+    d.push(col(RULE)+' RG 0.6 w '+M+' 46 m '+(W-M)+' 46 l S');
+    d.push('BT /F1 8 Tf '+col(MUT)+' rg '+M+' 32 Td (aroheina.online  |  Estimates for screening decisions) Tj ET');
+    var pn='Page '+(k+1)+' of '+N; d.push('BT /F1 8 Tf '+col(MUT)+' rg '+(W-M-sw(pn,8,false)).toFixed(2)+' 32 Td ('+pn+') Tj ET');
+    return d.join('\n')+'\n'+p;
+  });
+  var objs=[]; objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  var kids=[]; for(var q=0;q<N;q++) kids.push((5+q*2)+' 0 R');
+  objs[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+N+' >>';
+  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  out.forEach(function(cc,k){
+    objs[5+k*2]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+k*2)+' 0 R >>';
+    objs[6+k*2]='<< /Length '+cc.length+' >>\nstream\n'+cc+'\nendstream';
+  });
+  var pdf='%PDF-1.4\n', offs=[];
+  for(var z=1;z<objs.length;z++){ offs[z]=pdf.length; pdf+=z+' 0 obj\n'+objs[z]+'\nendobj\n'; }
+  var xr=pdf.length; pdf+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';
+  for(var j=1;j<objs.length;j++) pdf+=('0000000000'+offs[j]).slice(-10)+' 00000 n \n';
+  pdf+='trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+  var bytes=new Uint8Array(pdf.length); for(var b=0;b<pdf.length;b++) bytes[b]=pdf.charCodeAt(b)&255;
+  return new Blob([bytes],{type:'application/pdf'});
+}
+$('pdf').addEventListener('click',function(){
+  if(!last) return;
+  var blob=buildPdf(last); var url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download='leak-repair-payback.pdf'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},4000);
+});
+readHash(); render();
+})();
+</script>
+</body>
+</html>
