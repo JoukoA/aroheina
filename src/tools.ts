@@ -36,6 +36,15 @@ export const TOOLS = [
     category: 'Measurement and reporting',
     updated: '2026-12-02',
   },
+    {
+    slug: 'leak-repair-payback',
+    title: 'Leak repair payback calculator',
+    short: 'Enter a methane leak rate, the repair cost and the gas price. See how fast the repair pays for itself and how much CO₂e it avoids.',
+    description:
+      'Enter a methane leak rate, the repair cost and the gas price. See how fast the repair pays for itself and how much CO₂e it avoids.',
+    category: 'Carbon markets and capital',
+    updated: '2026-12-02',
+  },
 ] as const;
 
 export type Tool = (typeof TOOLS)[number];
