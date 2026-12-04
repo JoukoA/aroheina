@@ -496,7 +496,7 @@ function reconcile(inp){
 window.OGMP={reconcile:reconcile};
 /* ===== UI ===== */
 var $=function(id){return document.getElementById(id);};
-var GH_URL=''; /* set to the repository URL, for example https://github.com/yourname/ogmp-reconcile */
+var GH_URL='https://github.com/JoukoA/emission-reconciliation'; /* set to the repository URL, for example https://github.com/yourname/ogmp-reconcile */
 var fmt=function(n,d){return new Intl.NumberFormat('en-GB',{maximumFractionDigits:d==null?0:d,minimumFractionDigits:0}).format(n);};
 function f(n){ if(n===null||!isFinite(n)) return '-'; var a=Math.abs(n); return fmt(n,a>=100?0:a>=10?1:a>=1?2:3); }
 function pc(r){ var p=Math.round(r*1000)/10; if(p===0) p=0; return sf(p); }
