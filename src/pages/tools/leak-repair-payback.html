@@ -13,7 +13,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leak Repair Payback Calculator | Aroheina.Online</title>
-<meta name="description" content="Free calculator: enter a methane leak rate, repair cost and gas price to get payback time, lost gas value and avoided CO2e. Runs in your browser.">
+<meta name="description" content="Free calculator: enter a methane leak rate, repair cost and gas price (metric or US units, with Henry Hub presets) to get payback time, lost gas value and avoided CO2e. Runs in your browser, no data is sent anywhere.">
 <link rel="canonical" href="https://aroheina.online/tools/leak-repair-payback/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="author" content="Jouko Aroheinä">
@@ -191,16 +191,8 @@ table.sens td.cur{background:var(--wash);font-weight:700}
 <main id="main">
 <div class="hero-field"><section class="hero wrap">
   <h1>Leak repair payback calculator</h1>
-  <p class="dek">Enter a methane leak rate, the repair cost and the gas price. See how fast the repair pays for itself and how much CO₂e it avoids.</p>
+  <p class="dek">Enter a methane leak rate, the repair cost and the gas price, in metric or US units. See how fast the repair pays for itself and how much CO₂e it avoids.</p>
 </section></div>
-
-<section class="wrap" aria-labelledby="how">
-  <div class="intro">
-    <h2 id="how" style="font-size:1.1rem;letter-spacing:0;margin:0 0 var(--s2)">How it works</h2>
-       <p>Free · Nothing you enter leaves your browser, and nothing is stored.</p>
-  </div>
-  <noscript><p class="noscript">This tool needs JavaScript to run.</p></noscript>
-</section>
 
 <section class="wrap" aria-labelledby="calc-h">
   <h2 id="calc-h" style="font-size:1.1rem;letter-spacing:0;margin:0 0 var(--s3)">Calculator</h2>
@@ -211,8 +203,8 @@ table.sens td.cur{background:var(--wash);font-weight:700}
         <legend>1. The leak</legend>
         <div class="field"><label for="rate">Leak rate</label>
           <div class="pair"><input id="rate" type="number" inputmode="decimal" min="0" step="any" value="1"><select id="rateU" aria-label="Leak rate unit">
-            <option value="kgh">kg CH₄ per hour</option><option value="gh">g CH₄ per hour</option><option value="m3h">m³ gas per hour</option><option value="scfh">scf gas per hour</option><option value="mcfd">Mcf gas per day</option><option value="tyr">t CH₄ per year</option></select></div>
-          <span class="help">From a quantified survey or estimate. Volumes are gas volumes, not pure methane, and use the reference conditions below.</span></div>
+            <optgroup label="Metric"><option value="kgh">kg CH₄ per hour</option><option value="gh">g CH₄ per hour</option><option value="m3h">m³ gas per hour</option><option value="tyr">t CH₄ per year</option></optgroup><optgroup label="US customary"><option value="lbh">lb CH₄ per hour</option><option value="scfh">scf gas per hour</option><option value="mcfd">Mcf gas per day</option><option value="mmscfd">MMscf gas per day</option><option value="stonyr">short tons CH₄ per year</option></optgroup></select></div>
+          <span class="help">From a quantified survey or estimate. Volumes are gas volumes, not pure methane, and use the reference conditions in Advanced settings. Picking a US unit switches the reference conditions and the results to US units, which you can change.</span></div>
         <div class="field"><label for="ch4">Methane share of the gas (% by volume)</label>
           <div class="pair one"><input id="ch4" type="number" inputmode="decimal" min="1" max="100" step="any" value="90"></div>
           <span class="help">Pipeline gas is often 85 to 98%. Associated gas is lower.</span></div>
@@ -231,8 +223,11 @@ table.sens td.cur{background:var(--wash);font-weight:700}
       <fieldset>
         <legend>3. The gas</legend>
         <div class="field"><label for="price">Gas price</label>
-          <div class="pair"><input id="price" type="number" inputmode="decimal" min="0" step="any" value="40"><select id="priceU" aria-label="Price unit"><option value="mwh">per MWh</option><option value="mmbtu">per MMBtu</option><option value="m3">per m³ gas</option></select></div>
+          <div class="pair"><input id="price" type="number" inputmode="decimal" min="0" step="any" value="40"><select id="priceU" aria-label="Price unit"><option value="mwh">per MWh</option><option value="mmbtu">per MMBtu</option><option value="m3">per m³ gas</option><option value="mcf">per Mcf gas</option></select></div>
           <span class="help">Use your own sales or replacement price. The default is a placeholder. For European gas, check the current TTF price.</span></div>
+        <div class="field"><label for="hh">US benchmark price (Henry Hub)</label>
+          <div class="pair one"><select id="hh" aria-label="Henry Hub price preset"><option value="">Custom (enter your own price above)</option></select></div>
+          <span class="help" id="hh-help"></span></div>
       </fieldset>
       <details class="adv">
         <summary>Advanced settings</summary>
@@ -242,8 +237,11 @@ table.sens td.cur{background:var(--wash);font-weight:700}
         <div class="field"><label for="gwp">Global warming potential set</label>
           <div class="pair one"><select id="gwp"><option value="29.8|82.5|AR6">IPCC AR6: 29.8 (100-year), 82.5 (20-year), fossil methane</option><option value="28|84|AR5">IPCC AR5: 28 (100-year), 84 (20-year)</option><option value="25|72|AR4">IPCC AR4: 25 (100-year), 72 (20-year)</option></select></div></div>
         <div class="field"><label for="ref">Gas volume reference conditions</label>
-          <div class="pair one"><select id="ref"><option value="15">15 °C, 1 atm (0.679 kg/m³ methane)</option><option value="0">0 °C, 1 atm (0.716 kg/m³ methane)</option><option value="20">20 °C, 1 atm (0.667 kg/m³ methane)</option></select></div></div>
-        <div class="field"><label for="cp">Carbon price (optional, per t CO₂e)</label>
+          <div class="pair one"><select id="ref"><option value="15">15 °C, 1 atm (0.679 kg/m³ methane)</option><option value="0">0 °C, 1 atm (0.716 kg/m³ methane)</option><option value="20">20 °C, 1 atm (0.667 kg/m³ methane)</option><option value="15.56">60 °F, 1 atm (US standard, 0.677 kg/m³ methane)</option></select></div></div>
+        <div class="field"><label for="ures">Show results in</label>
+          <div class="pair one"><select id="ures"><option value="metric">Metric: tonnes, m³, MWh, kg/h</option><option value="us">US customary: short tons, Mcf, MMBtu, lb/h</option></select></div>
+          <span class="help">Changes the units on screen and in the PDF. Calculations are identical. Avoided CO₂e is shown in short tons (2,000 lb) in US mode, so it is about 10% higher than in metric tonnes.</span></div>
+        <div class="field"><label for="cp">Carbon price (optional, per tonne CO₂e)</label>
           <div class="pair one"><input id="cp" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
           <span class="help">Adds a value for avoided emissions to the payback. Leave at 0 to ignore.</span></div>
         <div class="field"><label for="disc">Discount rate (% per year, optional)</label>
@@ -282,7 +280,7 @@ table.sens td.cur{background:var(--wash);font-weight:700}
   <h2 id="meth-h">How it is calculated</h2>
   <div class="intro">
     <p><b>Methane lost.</b> The leak rate is converted to kg of methane per hour using the methane share and the gas density at your reference conditions (density = 101,325 Pa × 16.043 g/mol ÷ (8.314 × T)). Annual loss = hourly rate × hours per year × repair effectiveness.</p>
-    <p><b>Value.</b> Methane is valued at its gross calorific value of 55.5 MJ/kg (15.4 kWh/kg). Prices per MMBtu are converted with 1 MMBtu = 0.2931 MWh. Prices per m³ are applied to gas volume at your reference conditions. Heavier hydrocarbons in the gas are not valued, so the result is conservative for rich gas.</p>
+    <p><b>Value.</b> Methane is valued at its gross calorific value of 55.5 MJ/kg (15.4 kWh/kg). Prices per MMBtu are converted with 1 MMBtu = 0.2931 MWh. Prices per m³ or per Mcf are applied to gas volume at your reference conditions (1 Mcf = 1,000 scf = 28.3 m³). The US reference condition is 60 °F and 1 atm. Heavier hydrocarbons in the gas are not valued, so the result is conservative for rich gas.</p>
     <p><b>Payback.</b> Repair cost ÷ annual savings, where savings are the gas value plus any carbon value you add. Net gain over the horizon is savings minus repair cost, discounted if you set a rate.</p>
     <p><b>Avoided CO₂e.</b> Avoided methane in tonnes × the global warming potential you select. It counts avoided methane only. It does not include CO₂ from burning the recovered gas.</p>
     <p class="muted small">Not covered: lost production during repair, re-leak risk, labour not included in the repair cost, taxes and regulatory penalties. Results are estimates for screening decisions. Related reading: <a href="/posts/gas-flaring-emissions-terminology-monitoring/">gas flaring and methane slip</a>, the <a href="/posts/methane-dictionary/">Methane Dictionary</a> and the <a href="/tools/methane-intensity/">methane intensity</a> tool.</p>
@@ -290,6 +288,7 @@ table.sens td.cur{background:var(--wash);font-weight:700}
   <h3>Sources</h3>
   <ul class="srcs">
     <li>IPCC AR6 Working Group I, Chapter 7 (Table 7.15): global warming potentials for fossil methane. AR5 and AR4 values from the corresponding IPCC assessment reports.</li>
+    <li>US Henry Hub prices: <a href="https://fred.stlouisfed.org/series/DHHNGSP">FRED, Henry Hub Natural Gas Spot Price</a> (daily, from EIA) and the <a href="https://www.eia.gov/outlooks/steo/report/natgas.php">EIA Short-Term Energy Outlook</a>, November 2026 edition. Unit conversions: 1 short ton = 907.18 kg, 1 lb = 0.4536 kg, 1 scf = 0.0283168 m³.</li>
     <li>Methane gross calorific value and molar mass: standard reference values.</li>
   </ul>
 </section>
@@ -308,6 +307,14 @@ var $=function(id){return document.getElementById(id);};
 var KWH_PER_KG=15.42;      /* methane GCV 55.5 MJ/kg */
 var MWH_PER_MMBTU=0.293071;
 var M3_PER_SCF=0.0283168;
+var KG_PER_LB=0.45359237, KG_PER_SHORTTON=907.18474;
+/* US Henry Hub presets. Update this block when prices move. */
+var HH={asOf:'3 December 2026',items:[
+  {id:'spot',label:'Henry Hub spot, 1 Dec 2026: $3.14 per MMBtu',v:3.14},
+  {id:'f27',label:'EIA forecast, 2027 average: $2.88 per MMBtu',v:2.88},
+  {id:'a26',label:'EIA estimate, 2026 average: $3.37 per MMBtu',v:3.37},
+  {id:'a25',label:'2025 average: $3.53 per MMBtu',v:3.53}]};
+var US_RATE={lbh:1,scfh:1,mcfd:1,mmscfd:1,stonyr:1};
 var fmt=function(n,d){return new Intl.NumberFormat('en-GB',{maximumFractionDigits:d==null?0:d,minimumFractionDigits:0}).format(n);};
 var cur='€';
 function money(n,d){var a=Math.abs(n);var s=cur+fmt(a,d==null?(a<100?2:0):d);return n<0?'-'+s:s;}
@@ -317,12 +324,12 @@ function readInputs(){
   var g=$('gwp').value.split('|');
   return {rate:num('rate'),rateU:$('rateU').value,ch4:num('ch4')/100,hours:num('hours'),cost:num('cost'),eff:num('eff')/100,
     price:num('price'),priceU:$('priceU').value,horizon:num('horizon'),gwp100:parseFloat(g[0]),gwp20:parseFloat(g[1]),gwpName:g[2],
-    ref:parseFloat($('ref').value),cp:num('cp')||0,disc:(num('disc')||0)/100};
+    ref:parseFloat($('ref').value),cp:num('cp')||0,disc:(num('disc')||0)/100,ures:$('ures').value};
 }
 function validate(i){
   if(!(i.rate>0)) return 'Enter a leak rate above zero.';
   if(!(i.ch4>0&&i.ch4<=1)) return 'Methane share must be between 1 and 100%.';
-  if(i.rateU!=='tyr'&&!(i.hours>0&&i.hours<=8784)) return 'Hours per year must be between 1 and 8,784.';
+  if(i.rateU!=='tyr'&&i.rateU!=='stonyr'&&!(i.hours>0&&i.hours<=8784)) return 'Hours per year must be between 1 and 8,784.';
   if(!(i.cost>=0)) return 'Enter the repair cost (zero or more).';
   if(!(i.eff>0&&i.eff<=1)) return 'Repair effectiveness must be between 1 and 100%.';
   if(!(i.price>=0)) return 'Enter the gas price (zero or more).';
@@ -338,17 +345,21 @@ function calc(i){
     case 'm3h': kgh=i.rate*i.ch4*rho; break;
     case 'scfh': kgh=i.rate*M3_PER_SCF*i.ch4*rho; break;
     case 'mcfd': kgh=i.rate*1000*M3_PER_SCF/24*i.ch4*rho; break;
+    case 'mmscfd': kgh=i.rate*1e6*M3_PER_SCF/24*i.ch4*rho; break;
+    case 'lbh': kgh=i.rate*KG_PER_LB; break;
+    case 'stonyr': kgh=i.rate*KG_PER_SHORTTON/8760; break;
     case 'tyr': kgh=i.rate*1000/8760; break;
   }
-  var hrs=i.rateU==='tyr'?8760:i.hours;
+  var hrs=(i.rateU==='tyr'||i.rateU==='stonyr')?8760:i.hours;
   annualKg=kgh*hrs;
   var leakKg=annualKg;                    /* before repair */
   var avoidedKg=annualKg*i.eff;
   var avoidedT=avoidedKg/1000;
   var gasM3=avoidedKg/(rho*i.ch4);        /* gas volume avoided, per year */
   var mwh=avoidedKg*KWH_PER_KG/1000;
-  var price_mwh = i.priceU==='mwh'?i.price: i.priceU==='mmbtu'? i.price/MWH_PER_MMBTU : i.price*gasM3/(mwh||1);
-  var valueYear=i.priceU==='m3'? i.price*gasM3 : price_mwh*mwh;
+  var pm3 = i.priceU==='m3'? i.price : i.priceU==='mcf'? i.price/(1000*M3_PER_SCF) : null;
+  var price_mwh = i.priceU==='mwh'?i.price: i.priceU==='mmbtu'? i.price/MWH_PER_MMBTU : pm3*gasM3/(mwh||1);
+  var valueYear=pm3!=null? pm3*gasM3 : price_mwh*mwh;
   var co2100=avoidedT*i.gwp100, co220=avoidedT*i.gwp20;
   var carbonYear=co2100*i.cp;
   var saveYear=valueYear+carbonYear;
@@ -418,6 +429,13 @@ function drawChart(i,c){
   $('chart-cap').textContent='Cumulative net cash flow (savings minus repair cost) over '+fmt(i.horizon,1)+' year'+(i.horizon===1?'':'s')+(i.disc>0?', discounted at '+fmt(i.disc*100,1)+'%':'')+'.';
 }
 
+/* display units */
+function unitSet(i){var us=i.ures==='us';
+  return {us:us,mf:us?1/0.90718474:1,mass:us?'short tons':'t',volF:us?1/(1000*M3_PER_SCF):1,vol:us?'Mcf':'m³',
+    eF:us?1/MWH_PER_MMBTU:1,en:us?'MMBtu':'MWh',rF:us?1/KG_PER_LB:1,rate:us?'lb/h':'kg/h'};
+}
+function refLabel(r){ return Math.abs(r-15.56)<0.01?'60 °F (15.6 °C)':r+' °C'; }
+function priceSuffix(u){ return u==='mwh'?'/MWh':u==='mmbtu'?'/MMBtu':u==='mcf'?'/Mcf':'/m³'; }
 /* render */
 var last=null;
 function render(){
@@ -425,58 +443,78 @@ function render(){
   var i=readInputs(), err=validate(i); $('err').textContent=err;
   if(err){ last=null; ['k-pay','k-val','k-co2','k-net'].forEach(function(k){$(k).textContent='-';$(k+'-s').textContent='';}); $('pdf').disabled=true; return; }
   $('pdf').disabled=false;
-  var c=calc(i); last={i:i,c:c,cur:cur,sens:sensitivity(i)};
+  var c=calc(i); var U=unitSet(i); last={i:i,c:c,cur:cur,sens:sensitivity(i),u:U};
   $('k-pay').textContent=fmtPay(c.payDays); $('k-pay-s').textContent=paySub(c.payDays)+(i.cp>0&&isFinite(c.payDaysGas)?' Gas value alone: '+fmtPay(c.payDaysGas)+'.':'');
-  $('k-val').textContent=money(c.valueYear); $('k-val-s').textContent=fmt(c.mwh,0)+' MWh of gas ('+fmt(c.avoidedT,2)+' t methane)';
-  $('k-co2').textContent=fmt(c.co2100,c.co2100<10?2:0)+' t'; $('k-co2-s').textContent=i.gwpName+' GWP100 ('+i.gwp100+'). GWP20: '+fmt(c.co220,c.co220<10?2:0)+' t';
+  $('k-val').textContent=money(c.valueYear); $('k-val-s').textContent=fmt(c.mwh*U.eF,0)+' '+U.en+' of gas ('+fmt(c.avoidedT*U.mf,2)+' '+U.mass+' methane)';
+  $('k-co2').textContent=fmt(c.co2100*U.mf,c.co2100*U.mf<10?2:0)+' '+(U.us?'tons':'t'); $('k-co2-s').textContent=i.gwpName+' GWP100 ('+i.gwp100+'). GWP20: '+fmt(c.co220*U.mf,c.co220*U.mf<10?2:0)+' '+(U.us?'tons':'t')+(U.us?'. Short tons.':'');
   $('k-net').textContent=money(c.net); $('k-net-s').textContent='over '+fmt(i.horizon,1)+' year'+(i.horizon===1?'':'s')+(i.disc>0?' (discounted)':'');
   var w=$('warn'); var msgs=[];
   if(isFinite(c.payDays)&&c.payDays/365.25>i.horizon) msgs.push('Payback is longer than your analysis horizon, so the repair does not pay back within it.');
-  if(c.valueYear===0&&!(i.cp>0)) msgs.push('The gas price is zero, so there is no financial payback. The repair still avoids '+fmt(c.co2100,1)+' t CO₂e per year.');
-  if(i.hours>8760&&i.rateU!=='tyr') msgs.push('A year has 8,760 hours (8,784 in a leap year).');
+  if(c.valueYear===0&&!(i.cp>0)) msgs.push('The gas price is zero, so there is no financial payback. The repair still avoids '+fmt(c.co2100*U.mf,1)+' '+U.mass+' CO₂e per year.');
+  if(i.hours>8760&&i.rateU!=='tyr'&&i.rateU!=='stonyr') msgs.push('A year has 8,760 hours (8,784 in a leap year).');
   w.hidden=!msgs.length; w.textContent=msgs.join(' ');
   drawChart(i,c);
   var rows=[
-   ['Leak rate (as methane)',fmt(c.kgh,c.kgh<10?3:1)+' kg/h'],
-   ['Methane leaked per year (before repair)',fmt(c.leakKg/1000,2)+' t'],
-   ['Methane avoided per year (after repair effectiveness)',fmt(c.avoidedT,2)+' t'],
-   ['Gas volume avoided per year',fmt(c.gasM3,0)+' m³ at '+i.ref+' °C'],
-   ['Energy avoided per year',fmt(c.mwh,1)+' MWh'],
-   ['Effective gas price',cur+fmt(c.price_mwh,2)+' per MWh'],
+   ['Leak rate (as methane)',fmt(c.kgh*U.rF,c.kgh*U.rF<10?3:1)+' '+U.rate],
+   ['Methane leaked per year (before repair)',fmt(c.leakKg/1000*U.mf,2)+' '+U.mass],
+   ['Methane avoided per year (after repair effectiveness)',fmt(c.avoidedT*U.mf,2)+' '+U.mass],
+   ['Gas volume avoided per year',fmt(c.gasM3*U.volF,0)+' '+U.vol+' at '+refLabel(i.ref)],
+   ['Energy avoided per year',fmt(c.mwh*U.eF,1)+' '+U.en],
+   ['Effective gas price',cur+fmt(U.us?c.price_mwh*MWH_PER_MMBTU:c.price_mwh,2)+' per '+U.en],
    ['Value of gas saved per year',money(c.valueYear)],
-   ['Avoided CO₂e per year, GWP100 ('+i.gwpName+')',fmt(c.co2100,2)+' t'],
-   ['Avoided CO₂e per year, GWP20 ('+i.gwpName+')',fmt(c.co220,2)+' t'],
-   ['Avoided CO₂e over horizon, GWP100',fmt(c.co2H,1)+' t'],
+   ['Avoided CO₂e per year, GWP100 ('+i.gwpName+')',fmt(c.co2100*U.mf,2)+' '+U.mass],
+   ['Avoided CO₂e per year, GWP20 ('+i.gwpName+')',fmt(c.co220*U.mf,2)+' '+U.mass],
+   ['Avoided CO₂e over horizon, GWP100',fmt(c.co2H*U.mf,1)+' '+U.mass],
    ['Carbon value per year',i.cp>0?money(c.carbonYear):'Not included'],
    ['Total annual saving used for payback',money(c.saveYear)],
    ['Repair cost',money(i.cost)],
    ['Simple payback',fmtPay(c.payDays)],
    ['Net gain over horizon',money(c.net)],
-   ['Repair cost per t CO₂e avoided (before gas savings)',isFinite(c.costPerT)?money(c.costPerT):'n/a']
+   ['Repair cost per '+(U.us?'short ton':'t')+' CO₂e avoided (before gas savings)',isFinite(c.costPerT)?money(c.costPerT/U.mf):'n/a']
   ];
   var tb=$('tbl').querySelector('tbody'); while(tb.firstChild)tb.removeChild(tb.firstChild);
   rows.forEach(function(r){var tr=document.createElement('tr');var a=document.createElement('td');a.textContent=r[0];var b=document.createElement('td');b.textContent=r[1];tr.appendChild(a);tr.appendChild(b);tb.appendChild(tr);});
   var s=last.sens, t=$('sens'); while(t.firstChild)t.removeChild(t.firstChild);
   var th=document.createElement('thead'), hr=document.createElement('tr'), c0=document.createElement('th'); c0.textContent='Leak rate  \\  Gas price'; hr.appendChild(c0);
-  s.pm.forEach(function(p){var h=document.createElement('th'); h.textContent=cur+fmt(i.price*p,2)+(i.priceU==='mwh'?'/MWh':i.priceU==='mmbtu'?'/MMBtu':'/m³'); hr.appendChild(h);});
+  s.pm.forEach(function(p){var h=document.createElement('th'); h.textContent=cur+fmt(i.price*p,2)+priceSuffix(i.priceU); hr.appendChild(h);});
   th.appendChild(hr); t.appendChild(th);
   var tbd=document.createElement('tbody');
-  s.rows.forEach(function(r){var tr=document.createElement('tr'); var a=document.createElement('th'); a.textContent=fmt(c.kgh*r.l,c.kgh*r.l<10?3:1)+' kg/h'; tr.appendChild(a);
+  s.rows.forEach(function(r){var tr=document.createElement('tr'); var a=document.createElement('th'); a.textContent=fmt(c.kgh*r.l*U.rF,c.kgh*r.l*U.rF<10?3:1)+' '+U.rate; tr.appendChild(a);
     r.cells.forEach(function(x){var td=document.createElement('td'); td.textContent=fmtPay(x.d); if(x.cur)td.className='cur'; tr.appendChild(td);}); tbd.appendChild(tr);});
   t.appendChild(tbd);
   writeHash();
 }
 
 /* share link */
-var IDS=['rate','rateU','ch4','hours','cost','cur','eff','price','priceU','horizon','gwp','ref','cp','disc'];
+var IDS=['rate','rateU','ch4','hours','cost','cur','eff','price','priceU','horizon','gwp','ref','ures','cp','disc','hh'];
 function writeHash(){ try{ var p=new URLSearchParams(); IDS.forEach(function(k){p.set(k,$(k).value);}); history.replaceState(null,'','#'+p.toString()); }catch(e){} }
-function readHash(){ try{ var p=new URLSearchParams(location.hash.slice(1)); IDS.forEach(function(k){ if(p.has(k)){ var el=$(k); var v=p.get(k); if(el.tagName==='SELECT'){ var ok=[].some.call(el.options,function(o){return o.value===v;}); if(ok) el.value=v; } else if(isFinite(parseFloat(v))) el.value=v; } }); }catch(e){} }
+function readHash(){ try{ var p=new URLSearchParams(location.hash.slice(1)); IDS.forEach(function(k){ if(p.has(k)){ var el=$(k); var v=p.get(k); if(el.tagName==='SELECT'){ var ok=[].some.call(el.options,function(o){return o.value===v;}); if(ok) el.value=v; } else if(isFinite(parseFloat(v))) el.value=v; } }); if(p.has('ures')||p.has('ref')) usTouched=true; }catch(e){} }
 $('link').addEventListener('click',function(){
   writeHash(); var u=location.href;
   var done=function(){ $('linkmsg').textContent='Link copied. It contains your inputs in the address only, nothing is sent anywhere.'; };
   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(done,function(){$('linkmsg').textContent='Copy the address from your browser bar.';}); }
   else { $('linkmsg').textContent='Copy the address from your browser bar.'; }
 });
+/* US presets and unit switching */
+var usTouched=false;
+(function(){
+  var sel=$('hh'); HH.items.forEach(function(it){var o=document.createElement('option'); o.value=it.id; o.textContent=it.label; sel.appendChild(o);});
+  $('hh-help').innerHTML='Fills in a USD price per MMBtu. Henry Hub is a US benchmark, not the price you realise: location basis, gas quality and gathering costs move it. Sources: <a href="https://fred.stlouisfed.org/series/DHHNGSP">FRED daily spot series</a> and the <a href="https://www.eia.gov/outlooks/steo/report/natgas.php">EIA Short-Term Energy Outlook</a> (November 2026). Presets checked '+HH.asOf+'.';
+})();
+function setUS(on){
+  if(usTouched) return;
+  $('ures').value=on?'us':'metric';
+  var r=$('ref'); if(on&&r.value==='15') r.value='15.56'; if(!on&&r.value==='15.56') r.value='15';
+}
+$('ref').addEventListener('change',function(){usTouched=true;});
+$('ures').addEventListener('change',function(){usTouched=true;});
+$('rateU').addEventListener('change',function(){ setUS(!!US_RATE[$('rateU').value]); });
+$('hh').addEventListener('change',function(){
+  var id=$('hh').value; if(!id) return;
+  var it=HH.items.filter(function(x){return x.id===id;})[0]; if(!it) return;
+  $('price').value=it.v; $('priceU').value='mmbtu'; $('cur').value='$'; setUS(true);
+});
+['price','priceU','cur'].forEach(function(k){ $(k).addEventListener('input',function(){ $('hh').value=''; }); $(k).addEventListener('change',function(){ $('hh').value=''; }); });
 $('f').addEventListener('input',render); $('f').addEventListener('change',render);
 
 /* theme toggle */
@@ -505,7 +543,7 @@ function col(c){return c[0].toFixed(3)+' '+c[1].toFixed(3)+' '+c[2].toFixed(3);}
 
 function plain(s){return String(s).replace(/CO₂e/g,'CO2e').replace(/CH₄/g,'CH4').replace(/m³/g,'m3');}
 function buildPdf(L){
-  var i=L.i,c=L.c,cu=L.cur; var cuP=(cu==='€')?'EUR ':(cu==='$'?'USD ':'GBP ');
+  var i=L.i,c=L.c,cu=L.cur,U=L.u; var cuP=(cu==='€')?'EUR ':(cu==='$'?'USD ':'GBP ');
   function mon(n,d){var a=Math.abs(n);var s=cuP+fmt(a,d==null?(a<100?2:0):d);return n<0?'-'+s:s;}
   var W=595.28,H=841.89,M=50,CW=W-2*M,TOP=H-86,BOT=64;
   var pages=[],cs=[],y=TOP;
@@ -525,48 +563,48 @@ function buildPdf(L){
   rect(M,y-boxH,CW,boxH,WASH); rect(M,y-boxH,4,boxH,TEAL);
   text('PAYBACK TIME',M+16,y-18,8,true,MUT); text(fmtPay(c.payDays),M+16,y-52,26,true,TEAL);
   text('Gas value saved per year',M+230,y-18,8,true,MUT); text(mon(c.valueYear),M+230,y-44,15,true,INK);
-  text('Avoided CO2e per year',M+400,y-18,8,true,MUT); text(fmt(c.co2100,c.co2100<10?2:0)+' t',M+400,y-44,15,true,INK);
-  text('GWP100 '+i.gwpName+' ('+i.gwp100+')',M+400,y-60,8.5,false,MUT);
+  text('Avoided CO2e per year',M+400,y-18,8,true,MUT); text(fmt(c.co2100*U.mf,c.co2100*U.mf<10?2:0)+(U.us?' tons':' t'),M+400,y-44,15,true,INK);
+  text(U.us?(i.gwpName+' GWP100, short tons'):('GWP100 '+i.gwpName+' ('+i.gwp100+')'),M+400,y-60,8.5,false,MUT);
   text('Net gain over '+fmt(i.horizon,1)+' yr: '+mon(c.net),M+16,y-72,9.5,true,INK);
   y-=boxH+2;
 
   heading('Inputs');
-  var ul={kgh:'kg CH4/h',gh:'g CH4/h',m3h:'m3 gas/h',scfh:'scf gas/h',mcfd:'Mcf gas/day',tyr:'t CH4/year'}[i.rateU];
-  var pu={mwh:'per MWh',mmbtu:'per MMBtu',m3:'per m3 gas'}[i.priceU];
+  var ul={kgh:'kg CH4/h',gh:'g CH4/h',m3h:'m3 gas/h',scfh:'scf gas/h',mcfd:'Mcf gas/day',mmscfd:'MMscf gas/day',lbh:'lb CH4/h',stonyr:'short tons CH4/year',tyr:'t CH4/year'}[i.rateU];
+  var pu={mwh:'per MWh',mmbtu:'per MMBtu',m3:'per m3 gas',mcf:'per Mcf gas'}[i.priceU];
   row('Leak rate',fmt(i.rate,3)+' '+ul);
   row('Methane share of gas',fmt(i.ch4*100,1)+' % by volume');
   if(i.rateU!=='tyr') row('Hours leaking per year',fmt(i.hours,0));
   row('Repair cost',mon(i.cost)); row('Repair effectiveness',fmt(i.eff*100,0)+' %');
   row('Gas price',cuP+fmt(i.price,2)+' '+pu);
   row('Analysis horizon',fmt(i.horizon,1)+' years'); row('GWP set',i.gwpName+': '+i.gwp100+' (100-year), '+i.gwp20+' (20-year)');
-  row('Reference conditions',i.ref+' deg C, 1 atm'); row('Carbon price',i.cp>0?mon(i.cp)+' per t CO2e':'Not included'); row('Discount rate',fmt(i.disc*100,1)+' %');
+  row('Reference conditions',(Math.abs(i.ref-15.56)<0.01?'60 deg F (15.6 deg C)':i.ref+' deg C')+', 1 atm'); row('Results shown in',U.us?'US customary (short tons, Mcf, MMBtu)':'Metric (tonnes, m3, MWh)'); row('Carbon price',i.cp>0?mon(i.cp)+' per t CO2e':'Not included'); row('Discount rate',fmt(i.disc*100,1)+' %');
 
   heading('Results');
-  row('Methane leaked per year (before repair)',fmt(c.leakKg/1000,2)+' t');
-  row('Methane avoided per year',fmt(c.avoidedT,2)+' t');
-  row('Gas volume avoided per year',fmt(c.gasM3,0)+' m3');
-  row('Energy avoided per year',fmt(c.mwh,1)+' MWh');
+  row('Methane leaked per year (before repair)',fmt(c.leakKg/1000*U.mf,2)+' '+U.mass);
+  row('Methane avoided per year',fmt(c.avoidedT*U.mf,2)+' '+U.mass);
+  row('Gas volume avoided per year',fmt(c.gasM3*U.volF,0)+' '+(U.us?'Mcf':'m3'));
+  row('Energy avoided per year',fmt(c.mwh*U.eF,1)+' '+U.en);
   row('Value of gas saved per year',mon(c.valueYear));
-  row('Avoided CO2e per year, GWP100',fmt(c.co2100,2)+' t'); row('Avoided CO2e per year, GWP20',fmt(c.co220,2)+' t');
-  row('Avoided CO2e over horizon, GWP100',fmt(c.co2H,1)+' t');
+  row('Avoided CO2e per year, GWP100',fmt(c.co2100*U.mf,2)+' '+U.mass); row('Avoided CO2e per year, GWP20',fmt(c.co220*U.mf,2)+' '+U.mass);
+  row('Avoided CO2e over horizon, GWP100',fmt(c.co2H*U.mf,1)+' '+U.mass);
   if(i.cp>0) row('Carbon value per year',mon(c.carbonYear));
   row('Total annual saving used for payback',mon(c.saveYear));
   row('Simple payback',fmtPay(c.payDays),true);
   row('Net gain over horizon',mon(c.net),true);
-  row('Repair cost per t CO2e avoided (before gas savings)',isFinite(c.costPerT)?mon(c.costPerT):'n/a');
+  row('Repair cost per '+(U.us?'short ton':'t')+' CO2e avoided (before gas savings)',isFinite(c.costPerT)?mon(c.costPerT/U.mf):'n/a');
 
   ensure(170); heading('Sensitivity: payback time');
   var cw0=118, cwn=(CW-cw0)/5; ensure(24); y-=14;
   text('Leak rate / gas price',M,y,8.5,true,MUT);
   L.sens.pm.forEach(function(p,k){ var t=cuP.trim()===''?'':fmt(i.price*p,2); var s=clean(fmt(i.price*p,2)); text(s,M+cw0+cwn*(k+1)-sw(s,8.5,true)-6,y,8.5,true,MUT); });
   y-=4; line(M,y,W-M,y,INK,0.6);
-  L.sens.rows.forEach(function(r){ ensure(18); y-=14; text(fmt(c.kgh*r.l,c.kgh*r.l<10?3:1)+' kg/h',M,y,9.5,true,INK);
+  L.sens.rows.forEach(function(r){ ensure(18); y-=14; text(fmt(c.kgh*r.l*U.rF,c.kgh*r.l*U.rF<10?3:1)+' '+U.rate,M,y,9.5,true,INK);
     r.cells.forEach(function(x,k){ var s=clean(fmtPay(x.d)); if(x.cur) rect(M+cw0+cwn*k,y-4,cwn,14,WASH); text(s,M+cw0+cwn*(k+1)-sw(s,9,x.cur)-6,y,9,x.cur,INK); });
     y-=4; line(M,y,W-M,y,RULE,0.4); });
   y-=2; para('Gas prices in column headers are in '+cuP.trim()+' '+pu+'.',8.5,false,MUT);
 
   heading('Method and limits');
-  para('Leak rate is converted to kg of methane per hour using the methane share and gas density at the chosen reference conditions. Methane is valued at 15.4 kWh/kg (gross calorific value). Payback is repair cost divided by annual savings (gas value plus any carbon value entered). Avoided CO2e counts avoided methane only and excludes CO2 from burning recovered gas. Not covered: lost production during repair, re-leak risk, taxes and penalties. Results are estimates, not an engineering or financial opinion.',9,false,MUT);
+  para('Leak rate is converted to kg of methane per hour using the methane share and gas density at the chosen reference conditions. Methane is valued at 15.4 kWh/kg (gross calorific value), and 1 MMBtu = 0.2931 MWh. Payback is repair cost divided by annual savings (gas value plus any carbon value entered). Avoided CO2e counts avoided methane only and excludes CO2 from burning recovered gas. Not covered: lost production during repair, re-leak risk, taxes and penalties. Results are estimates, not an engineering or financial opinion.',9,false,MUT);
   y-=4; para('Free tool: aroheina.online/tools/leak-repair-payback/',9,true,TEAL);
   pages.push(cs.join('\n'));
 
