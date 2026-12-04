@@ -20,7 +20,7 @@ export const TOOLS = [
   },
    {
     slug: 'ogmp-self-assessment',
-    title: 'OGMP 2.0 self-assessment',
+    title: 'OGMP 2.0 Self-assessment',
     short: 'Answer eight questions to estimate which OGMP 2.0 reporting level your methane inventory sits at, see where the gaps are and download a PDF summary.',
     description:
       'Answer eight questions to estimate which OGMP 2.0 reporting level your methane inventory sits at, see where the gaps are and download a PDF summary.',
@@ -29,7 +29,7 @@ export const TOOLS = [
   },
    {
     slug: 'eu1787-readiness-check',
-    title: 'EU Methane Regulation check',
+    title: 'EU Methane Regulation Check',
     short: 'Find out which obligations of Regulation (EU) 2024/1787 apply to you, how ready you are, and which dates matter. Reflects the postponement deal of November 2026.',
     description:
       'Find out which obligations of Regulation (EU) 2024/1787 apply to you, how ready you are, and which dates matter. Reflects the postponement deal of November 2026.',
@@ -38,11 +38,20 @@ export const TOOLS = [
   },
     {
     slug: 'leak-repair-payback',
-    title: 'Leak repair payback calculator',
+    title: 'Leak Repair Payback Calculator',
     short: 'Enter a methane leak rate, the repair cost and the gas price. See how fast the repair pays for itself and how much CO₂e it avoids.',
     description:
       'Enter a methane leak rate, the repair cost and the gas price. See how fast the repair pays for itself and how much CO₂e it avoids.',
     category: 'Carbon markets and capital',
+    updated: '2026-12-02',
+  },
+     {
+    slug: 'emission-reconciliation-tool',
+    title: 'OGMP 2.0 Reconciliation Tool',
+    short: 'Compare a bottom-up methane inventory with top-down site-level measurements. See the gap, the uncertainty overlap and the Level 5 estimate, framed for OGMP 2.0 Level 4 to Level 5 and Article 12 of the EU methane regulation.',
+    description:
+      'Compare a bottom-up methane inventory with top-down site-level measurements. See the gap, the uncertainty overlap and the Level 5 estimate, framed for OGMP 2.0 Level 4 to Level 5 and Article 12 of the EU methane regulation.',
+    category: 'Measurement and reporting',
     updated: '2026-12-02',
   },
 ] as const;
