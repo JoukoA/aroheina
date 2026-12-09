@@ -12,9 +12,9 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sensor Coverage Compass: Sensor Placement and Detection Coverage | Aroheina.Online</title>
-<meta name="description" content="Free tool: place hypothetical methane sources and fixed sensors on a map, set the wind, and see how often the sources would be detectable. A simplified Gaussian plume demonstration that runs in your browser.">
-<link rel="canonical" href="https://aroheina.online/tools/methane-source-explorer/">
+<title>Sensor Coverage Compass: Fixed Monitoring Network Coverage Tool | Aroheina.Online</title>
+<meta name="description" content="Free browser tool: place methane sources and sensors on a map, add buildings, set the wind, and see how often emissions would be detected. Simplified plume model.">
+<link rel="canonical" href="https://aroheina.online/tools/sensor-coverage-compass/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="author" content="Jouko Aroheinä">
 <meta property="og:site_name" content="Aroheina.Online">
@@ -24,7 +24,9 @@
 <meta property="og:description" content="See how sensor placement and wind conditions affect whether a methane source can be detected.">
 <meta property="og:url" content="https://aroheina.online/tools/sensor-coverage-compass/">
 <meta property="og:image" content="https://aroheina.online/og-default.png">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sensor Coverage Compass","url":"https://aroheina.online/tools/sensor-coverage-compass/","description":"Place methane sources and fixed sensors on a map, include building wake effects, set the wind, and see how often emissions would be detectable. A simplified Gaussian plume demonstration.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"creator":{"@type":"Person","name":"Jouko Aroheinä","url":"https://aroheina.online/about/"}}</script>
 <style>
 @font-face{font-family:"Laconic Lemming";src:url(/fonts/LaconicLemming-Light.woff2) format("woff2"),url(/fonts/LaconicLemming-Light.ttf) format("truetype");font-weight:300;font-style:normal;font-display:swap}
 @font-face{font-family:"Laconic Lemming";src:url(/fonts/LaconicLemming-Regular.woff2) format("woff2"),url(/fonts/LaconicLemming-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
@@ -171,9 +173,10 @@ input[type=number],input[type=date],input[type=search],select{width:100%;padding
 </div></header>
 
 <main id="main">
+<noscript><p class="wrap">This tool runs in your browser and needs JavaScript. It places methane emission sources and sensors on a map and estimates how often emissions would be detectable for a given wind.</p></noscript>
   <div class="hero-field"><section class="hero wrap">
   <h1>Sensor Coverage Compass</h1>
-  <p class="dek">Place hypothetical methane emission sources and fixed sensor network on a site, set the wind, and see how often the sources would be detectable. The map shows modelled elevated emission concentration levels around the source, spreading downwind. You can switch it to the area the sensors can detect.</p>
+  <p class="dek">Place hypothetical methane emission sources and a fixed sensor network on a site, set the wind, and see how often the sources would be detectable. The map shows modelled methane concentration levels around the source, spreading downwind. You can switch it to the area the sensors can detect.</p>
 </section></div>
 
   <section id="explorer" class="wrap workspace">
@@ -303,12 +306,12 @@ input[type=number],input[type=date],input[type=search],select{width:100%;padding
 
 <footer class="site-footer"><div class="wrap">
   <p>Emissions, Energy &amp; Industrial Performance.</p>
-  <p>© 2026 Jouko Aroheinä. Aroheina.Online explores the challenges and opportunities of emissions management, sustainability and operational performance in the energy sector. Methane Source Explorer is a synthetic demonstration tool.</p>
+  <p>© 2026 Jouko Aroheinä. Aroheina.Online explores the challenges and opportunities of emissions management, sustainability and operational performance in the energy sector. Sensor Coverage Compass is a synthetic demonstration tool.</p>
   <p><a href="/privacy/">Privacy</a> · <a href="/rss.xml">RSS feed</a> · <a href="/sitemap.xml">Sitemap</a></p>
 </div></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-// Methane Source Explorer — Gaussian plume coverage demonstration.
+// Sensor Coverage Compass — Gaussian plume coverage demonstration.
 // Simplified forward model only: steady-state, flat terrain, ground-level source.
 // It does NOT run pyELQ or any inversion, and is not suitable for compliance use.
 
