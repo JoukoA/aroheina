@@ -226,6 +226,15 @@ input[type=number],input[type=date],input[type=search],select{width:100%;padding
             <option value="E">E – slightly stable</option><option value="F">F – stable</option>
           </select></div>
       </details>
+       <details class="group">
+        <summary>Historical wind data</summary>
+        <div class="pair">
+          <div class="control"><label for="wind-start-date">Start</label><input id="wind-start-date" type="date"></div>
+          <div class="control"><label for="wind-end-date">End</label><input id="wind-end-date" type="date"></div>
+        </div>
+        <button id="load-wind-data" class="btn ghost full" type="button">Build wind rose</button>
+        <p id="wind-data-status" class="location-status">Loads hourly wind from Open-Meteo reanalysis (gridded, roughly 10 km, not on-site measurements) and builds a wind rose.</p>
+      </details>
 
       <details class="group" open>
         <summary>Source and detection</summary>
@@ -275,16 +284,6 @@ input[type=number],input[type=date],input[type=search],select{width:100%;padding
           <button id="use-my-location" class="btn ghost" type="button">Use my location</button>
         </div>
         <p id="location-status" class="location-status">Enter coordinates or use your browser location. This page does not store them, but the map and wind-data providers receive the area and coordinates you request.</p>
-      </details>
-
-      <details class="group">
-        <summary>Historical wind data</summary>
-        <div class="pair">
-          <div class="control"><label for="wind-start-date">Start</label><input id="wind-start-date" type="date"></div>
-          <div class="control"><label for="wind-end-date">End</label><input id="wind-end-date" type="date"></div>
-        </div>
-        <button id="load-wind-data" class="btn ghost full" type="button">Build wind rose</button>
-        <p id="wind-data-status" class="location-status">Loads hourly wind from Open-Meteo reanalysis (gridded, roughly 10 km, not on-site measurements) and builds a wind rose.</p>
       </details>
     </aside>
   </section>
