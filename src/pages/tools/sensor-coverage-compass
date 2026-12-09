@@ -12,15 +12,15 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Methane Source Explorer: Sensor Placement and Detection Coverage | Aroheina.Online</title>
-<meta name="description" content="Free tool: place hypothetical methane sources and fixed sensors on a map, set the wind, and see how often the sources would be detectable. A simplified Gaussian plume demonstration that runs in your browser.">
+<title>Sensor Coverage Compass: Sensor Placement and Detection Coverage | Aroheina.Online</title>
+<meta name="description" content="Free tool: place hypothetical methane emission sources and fixed sensor network on a map, set the wind, and see how often the sources would be detectable. A simplified Gaussian plume demonstration that runs in your browser.">
 <link rel="canonical" href="https://aroheina.online/tools/sensor-coverage-compass/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="author" content="Jouko Aroheinä">
 <meta property="og:site_name" content="Aroheina.Online">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Methane Source Explorer">
+<meta property="og:title" content="Sensor Coverage Compass">
 <meta property="og:description" content="See how sensor placement and wind conditions affect whether an emission source can be detected.">
 <meta property="og:url" content="https://aroheina.online/tools/sensor-coverage-compass/">
 <meta property="og:image" content="https://aroheina.online/og-default.png">
