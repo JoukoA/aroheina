@@ -13,15 +13,15 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sensor Coverage Compass: Sensor Placement and Detection Coverage | Aroheina.Online</title>
-<meta name="description" content="Free tool: place hypothetical methane emission sources and fixed sensor network on a map, set the wind, and see how often the sources would be detectable. A simplified Gaussian plume demonstration that runs in your browser.">
-<link rel="canonical" href="https://aroheina.online/tools/sensor-coverage-compass/">
+<meta name="description" content="Free tool: place hypothetical methane sources and fixed sensors on a map, set the wind, and see how often the sources would be detectable. A simplified Gaussian plume demonstration that runs in your browser.">
+<link rel="canonical" href="https://aroheina.online/tools/methane-source-explorer/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="author" content="Jouko Aroheinä">
 <meta property="og:site_name" content="Aroheina.Online">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sensor Coverage Compass">
-<meta property="og:description" content="See how sensor placement and wind conditions affect whether an emission source can be detected.">
+<meta property="og:description" content="See how sensor placement and wind conditions affect whether a methane source can be detected.">
 <meta property="og:url" content="https://aroheina.online/tools/sensor-coverage-compass/">
 <meta property="og:image" content="https://aroheina.online/og-default.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -155,6 +155,9 @@ input[type=number],input[type=date],input[type=search],select{width:100%;padding
 @media(prefers-reduced-motion:reduce){.arrow{transition:none}}
 @media print{.site-header,.site-footer,.hero-field:before,.sidebar,.theme-toggle{display:none!important}body{background:#fff;color:#000}.workspace{display:block}}
 
+.dot.bldg{background:#64748b}
+.chk{display:flex;gap:.5rem;align-items:flex-start;font-size:.9rem;font-weight:700;margin-bottom:.8rem}
+.chk input{margin-top:.3rem;accent-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -170,7 +173,7 @@ input[type=number],input[type=date],input[type=search],select{width:100%;padding
 <main id="main">
   <div class="hero-field"><section class="hero wrap">
   <h1>Sensor Coverage Compass</h1>
-  <p class="dek">Place hypothetical methane emission sources and fixed sensors on a site, set the wind, and see how often the sources would be detectable. The map shows modelled methane concentration levels around the source, spreading downwind. You can switch it to the area the sensors can detect.</p>
+  <p class="dek">Place hypothetical methane emission sources and fixed sensor network on a site, set the wind, and see how often the sources would be detectable. The map shows modelled elevated emission concentration levels around the source, spreading downwind. You can switch it to the area the sensors can detect.</p>
 </section></div>
 
   <section id="explorer" class="wrap workspace">
@@ -188,6 +191,7 @@ input[type=number],input[type=date],input[type=search],select{width:100%;padding
         <div class="map-legend">
           <span><i class="dot source"></i>Hypothetical sources</span>
           <span><i class="dot sensor"></i>Sensor</span>
+          <span><i class="dot bldg"></i>Obstacles</span>
           <span><i class="dot area"></i><span id="legend-heat">Modelled mean methane enhancement, 0.05–20 ppm (log scale)</span></span>
         </div>
       </div>
@@ -233,6 +237,8 @@ input[type=number],input[type=date],input[type=search],select{width:100%;padding
           <button id="remove-source" class="btn ghost" type="button">Remove source</button></div>
         <div class="control"><label for="rate">Rate of selected source <b id="rate-value">35 kg/h</b></label>
           <input id="rate" type="range" min="0" max="200" step="1" value="35"></div>
+        <div class="control"><label for="src-height">Height of selected source <b id="src-height-value">2 m</b></label>
+          <input id="src-height" type="range" min="0" max="30" step="0.5" value="2"></div>
         <div class="control"><label for="threshold">Detection threshold <b id="threshold-value">0.5 ppm</b></label>
           <input id="threshold" type="range" min="0.1" max="5" step="0.1" value="0.5"></div>
         <div class="control"><label>Sensors</label>
@@ -241,6 +247,18 @@ input[type=number],input[type=date],input[type=search],select{width:100%;padding
         <button id="optimise" class="btn full" type="button">Optimise sensor placement</button>
         <p id="optimise-status" class="location-status">Moves the sensors to where they best see all source pins under the current wind.</p>
         <p class="small">Drag the numbered source pins and the blue sensors. Click a source pin to select it and set its rate.</p>
+      </details>
+
+      <details class="group" open>
+        <summary>Buildings and obstacles</summary>
+        <label class="chk"><input type="checkbox" id="wake-on" checked> Include building wake effects</label>
+        <button id="load-osm" class="btn ghost full" type="button">Load buildings from OpenStreetMap</button>
+        <div class="pair"><div class="control"><label for="draw-shape">Draw</label><select id="draw-shape"><option value="rect">Rectangle</option><option value="round">Round tank</option></select></div>
+          <div class="control"><label for="default-h">Default height (m)</label><input id="default-h" type="number" min="2" max="60" step="1" value="8"></div></div>
+        <div class="pair"><button id="draw-obstacle" class="btn ghost" type="button">Draw obstacle</button><button id="clear-obstacles" class="btn ghost" type="button">Clear all</button></div>
+        <div class="control"><label for="obs-h">Selected obstacle <b id="obs-h-value">none selected</b></label><input id="obs-h" type="range" min="2" max="60" step="1" value="8" disabled></div>
+        <button id="remove-obstacle" class="btn ghost full" type="button" disabled>Remove selected obstacle</button>
+        <p id="obstacle-status" class="location-status">A source close behind an obstacle that is at least as tall as the source height gets extra initial mixing and a lower release height. The effect fades out at 1.5 times the obstacle height. Load buildings or draw them, then click one to change its height.</p>
       </details>
 
       <details class="group">
@@ -273,28 +291,30 @@ input[type=number],input[type=date],input[type=search],select{width:100%;padding
       <h2>How it works</h2>
       <p>For each wind direction in the rose, a Gaussian plume model predicts the methane enhancement each sensor would see from a source at a given point. If any sensor exceeds the detection threshold, that wind condition counts as detected. The map shows the share of time this happens.</p>
       <p>Where no sensor is ever downwind, a source cannot be seen, however large it is. That is one reason sensor layout matters. For real localisation and quantification from measured data, see <a href="https://github.com/sede-open/pyELQ">pyELQ</a>.</p>
+      <p>Buildings and tanks add a simple wake correction. A source standing in the wake behind an obstacle (up to five obstacle heights downwind) is pulled down towards ground level and gets extra initial spread (full effect if the source is no higher than the obstacle, fading to none at 1.5 times its height), which raises concentrations close to it and dilutes the plume further out. Obstacles are on by default and the results show the detectable share with and without them.</p>
     </div>
     <div>
       <h2>Limitations</h2>
-      <p>This is a simplified synthetic demonstration: steady-state plume, flat terrain, ground-level source, and 10 m reanalysis wind. It does not model buildings, tanks or very low winds, and it does not run a pyELQ inversion. It is not suitable for compliance reporting or operational decisions.</p>
-      <p>Marker positions stay in your browser. Map tiles and optional wind data are requested from OpenStreetMap, Esri and Open-Meteo, which receive the area and coordinates involved.</p>
+      <p>This is a simplified synthetic demonstration: steady-state plume, flat terrain, a point source at a set height, sensors at 2 m, and 10 m reanalysis wind. Buildings and tanks are handled only by the wake correction above: flow around and over obstacles, recirculation, channelling and terrain are not modelled, nor are very low winds, and there is no pyELQ inversion. Building heights from OpenStreetMap are often missing and then assumed. It is not suitable for compliance reporting or operational decisions.</p>
+      <p>Marker positions stay in your browser. Map tiles, optional wind data and optional building footprints are requested from OpenStreetMap (including the Overpass API), Esri and Open-Meteo, which receive the area and coordinates involved.</p>
     </div>
   </section>
 </main>
 
 <footer class="site-footer"><div class="wrap">
   <p>Emissions, Energy &amp; Industrial Performance.</p>
-  <p>© 2026 Jouko Aroheinä. Aroheina.Online explores the challenges and opportunities of emissions management, sustainability and operational performance in the energy sector. Sensor Coverage Compass is a synthetic demonstration tool.</p>
+  <p>© 2026 Jouko Aroheinä. Aroheina.Online explores the challenges and opportunities of emissions management, sustainability and operational performance in the energy sector. Methane Source Explorer is a synthetic demonstration tool.</p>
   <p><a href="/privacy/">Privacy</a> · <a href="/rss.xml">RSS feed</a> · <a href="/sitemap.xml">Sitemap</a></p>
 </div></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-// Sensor Coverage Compass — Gaussian plume coverage demonstration.
+// Methane Source Explorer — Gaussian plume coverage demonstration.
 // Simplified forward model only: steady-state, flat terrain, ground-level source.
 // It does NOT run pyELQ or any inversion, and is not suitable for compliance use.
 
 const DEFAULT_SITE = { lat: 60.17, lng: 24.94 };
-const SOURCE_HEIGHT = 2;      // m, release height
+const SOURCE_HEIGHT = 2;      // m, default release height of a new source
+const SENSOR_HEIGHT = 2;      // m, receptor (sensor inlet) height
 const CALM = 1;               // m/s, below this the plume model is unreliable
 const PPM_PER_G_M3 = 1 / 0.000656; // methane at ~25 °C, 1 atm
 const D2R = Math.PI / 180;
@@ -352,6 +372,7 @@ function refreshSourceUI() {
     sel.value = selected;
   }
   $("rate").value = sources[selected].rate;
+  $("src-height").value = sources[selected].height;
 }
 function selectSource(i) { selected = i; refreshSourceUI(); schedule(); }
 function addSource(latlng, rate = 35) {
@@ -361,7 +382,7 @@ function addSource(latlng, rate = 35) {
     title: `Hypothetical methane source ${n}`, alt: `Draggable hypothetical methane source ${n}`
   }).addTo(map);
   marker.bindTooltip("", { permanent: true, direction: "top", offset: [0, -48], className: "source-tooltip" });
-  const s = { marker, rate };
+  const s = { marker, rate, height: SOURCE_HEIGHT };
   marker.on("drag", schedule);
   marker.on("dragend", schedule);
   marker.on("click", () => selectSource(sources.indexOf(s)));
@@ -431,15 +452,16 @@ const SIGMA = {
 
 // Concentration enhancement in ppm at a ground-level receptor per 1 kg/h released.
 // x = distance along the wind (m, downwind positive), y = crosswind offset (m).
-function plumeUnit(x, y, u, cls) {
+function plumeUnit(x, y, u, cls, hs, wk) {
   if (x <= 0) return 0;               // receptor is upwind of the source
   x = Math.max(x, 10);
   const s = SIGMA[cls];
-  const sy = s.y * x / Math.sqrt(1 + 1e-4 * x);
-  const sz = Math.max(s.z(x), 0.5);
-  const h = SOURCE_HEIGHT;
+  let sy = s.y * x / Math.sqrt(1 + 1e-4 * x);
+  let sz = Math.max(s.z(x), 0.5);
+  let h = hs;
+  if (wk) { sy = Math.hypot(sy, wk.sy0); sz = Math.hypot(sz, wk.sz0); h = wk.h; }
   const cGm3 = (1000 / 3600) / (2 * Math.PI * u * sy * sz) *
-    Math.exp(-y * y / (2 * sy * sy)) * (1 + Math.exp(-2 * h * h / (sz * sz)));
+    Math.exp(-y * y / (2 * sy * sy)) * (Math.exp(-((SENSOR_HEIGHT - h) ** 2) / (2 * sz * sz)) + Math.exp(-((SENSOR_HEIGHT + h) ** 2) / (2 * sz * sz)));
   return cGm3 * PPM_PER_G_M3;
 }
 
@@ -449,7 +471,7 @@ let windRose = null;
 
 // Returns { conds: [{w, dir, u}], calm } where w sums to (1 - calm).
 // dir is the meteorological direction the wind blows FROM.
-function buildConditions() {
+function buildConditionsBase() {
   const conds = [];
   let calm = 0;
   if (windRose) {
@@ -473,15 +495,16 @@ function buildConditions() {
 function unitMax(src, sens, c, cls) {
   const b = (c.dir + 180) * D2R, ux = Math.sin(b), uy = Math.cos(b);
   let best = 0;
+  const wk = wakeAt(src, c);
   for (let i = 0; i < sens.length; i++) {
     const dx = sens[i].x - src.x, dy = sens[i].y - src.y;
-    const v = plumeUnit(dx * ux + dy * uy, -dx * uy + dy * ux, c.u, cls);
+    const v = plumeUnit(dx * ux + dy * uy, -dx * uy + dy * ux, c.u, cls, src.height ?? SOURCE_HEIGHT, wk);
     if (v > best) best = v;
   }
   return best;
 }
 
-const getSources = () => sources.map(s => { const p = toXY(s.marker.getLatLng()); return { x: p.x, y: p.y, rate: s.rate }; });
+const getSources = () => sources.map(s => { const p = toXY(s.marker.getLatLng()); return { x: p.x, y: p.y, rate: s.rate, height: s.height, fixed: true }; });
 
 // Total modelled enhancement (ppm) at a point from all sources for one wind condition (plumes add).
 function concAt(pt, srcs, c, cls) {
@@ -489,7 +512,7 @@ function concAt(pt, srcs, c, cls) {
   let t = 0;
   for (const s of srcs) {
     const dx = pt.x - s.x, dy = pt.y - s.y;
-    t += s.rate * plumeUnit(dx * ux + dy * uy, -dx * uy + dy * ux, c.u, cls);
+    t += s.rate * plumeUnit(dx * ux + dy * uy, -dx * uy + dy * ux, c.u, cls, s.height ?? SOURCE_HEIGHT, wakeAt(s, c));
   }
   return t;
 }
@@ -522,6 +545,142 @@ function minRate(src, sens, conds, cls, thr, share) {
   return null;
 }
 
+// ---------- Obstacles (building wake) ----------
+const obstacles = [];   // { ll:[{lat,lng}], h, hsrc, osm, layer, pts }
+let wakeOn = true, selObs = null, drawing = null;
+const WAKE_LEN = 5;     // wake length in obstacle heights
+const HSRC = { tag: "OSM height tag", levels: "from OSM levels", default: "assumed", drawn: "drawn", user: "set by you" };
+map.createPane("obstacles").style.zIndex = 450;
+const obsStyle = o => ({ pane: "obstacles", color: o === selObs ? "#111" : "#475569", weight: o === selObs ? 3 : 1.5, fillColor: "#64748b", fillOpacity: 0.4 });
+const obsStatus = (txt, cls = "") => { $("obstacle-status").textContent = txt; $("obstacle-status").className = "location-status " + cls; };
+function showSel() {
+  const r = $("obs-h");
+  r.disabled = $("remove-obstacle").disabled = !selObs;
+  if (selObs) r.value = selObs.h;
+  $("obs-h-value").textContent = selObs ? `${selObs.h} m (${HSRC[selObs.hsrc]})` : "none selected";
+}
+function selectObstacle(o) { selObs = o; obstacles.forEach(x => x.layer.setStyle(obsStyle(x))); showSel(); }
+function addObstacle(ll, h, hsrc, osm = false) {
+  const o = { ll, h, hsrc, osm };
+  o.layer = L.polygon(ll.map(p => [p.lat, p.lng]), obsStyle(o)).addTo(map);
+  o.layer.on("click", e => { if (drawing) return; L.DomEvent.stopPropagation(e); selectObstacle(o); });
+  obstacles.push(o);
+  return o;
+}
+function removeObstacle(o) {
+  map.removeLayer(o.layer);
+  obstacles.splice(obstacles.indexOf(o), 1);
+  if (selObs === o) selObs = null;
+}
+function clearObstacles() { while (obstacles.length) removeObstacle(obstacles[0]); selObs = null; showSel(); }
+
+// Per wind condition: obstacle extents along and across the wind.
+function obsFrame(c) {
+  const b = (c.dir + 180) * D2R, ux = Math.sin(b), uy = Math.cos(b), list = [];
+  for (const o of obstacles) {
+    if (o.h <= 0) continue;
+    let a0 = 1e9, a1 = -1e9, q0 = 1e9, q1 = -1e9;
+    for (const p of o.pts) {
+      const a = p.x * ux + p.y * uy, q = -p.x * uy + p.y * ux;
+      if (a < a0) a0 = a; if (a > a1) a1 = a; if (q < q0) q0 = q; if (q > q1) q1 = q;
+    }
+    list.push({ h: o.h, a0, a1, qc: (q0 + q1) / 2, w: q1 - q0 });
+  }
+  return { ux, uy, list, cache: new Map() };
+}
+// Simplified building-wake correction (after Huber-Snyder / PRIME ideas): a source behind an obstacle,
+// within WAKE_LEN heights, gets initial plume spread and ground-level release. Strongest wake wins.
+function wakeAt(pt, c) {
+  const f = c.frame;
+  if (!f || !f.list.length) return null;
+  if (pt.fixed && f.cache.has(pt)) return f.cache.get(pt);
+  const a = pt.x * f.ux + pt.y * f.uy, q = -pt.x * f.uy + pt.y * f.ux;
+  const hs = pt.height ?? SOURCE_HEIGHT;
+  let best = null;
+  for (const o of f.list) {
+    const d = a - o.a1, len = WAKE_LEN * o.h;
+    if (a < o.a0 || d > len || Math.abs(q - o.qc) > o.w / 2 + 0.5 * o.h) continue;
+    // Full effect for a source no higher than the obstacle, fading to none at 1.5 obstacle heights.
+    const fade = hs <= o.h ? 1 : (1.5 * o.h - hs) / (0.5 * o.h);
+    if (fade <= 0) continue;
+    const k = (1 - Math.max(d, 0) / len) * fade, sz0 = 0.7 * o.h * k;
+    if (!best || sz0 > best.sz0) best = { sz0, sy0: 0.35 * Math.min(o.w, 4 * o.h) * k, h: hs * (1 - k) };
+  }
+  if (pt.fixed) f.cache.set(pt, best);
+  return best;
+}
+function buildConditions(useWake = wakeOn) {
+  const r = buildConditionsBase();
+  if (useWake && obstacles.length) {
+    obstacles.forEach(o => { o.pts = o.ll.map(toXY); });
+    r.conds.forEach(c => { c.frame = obsFrame(c); });
+  }
+  return r;
+}
+
+async function loadOsm() {
+  if (map.getZoom() < 15) { obsStatus("Zoom in to level 15 or closer before loading buildings.", "error"); return; }
+  const b = map.getBounds(), bb = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(v => v.toFixed(6)).join(",");
+  const q = `[out:json][timeout:25];(way["building"](${bb});way["man_made"~"^(storage_tank|silo|chimney)$"](${bb}););out tags geom;`;
+  obsStatus("Loading buildings from OpenStreetMap…");
+  try {
+    const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+    if (!res.ok) throw new Error("status " + res.status);
+    const d = await res.json(), ctr = map.getCenter(), dh = +$("default-h").value || 8;
+    const items = (d.elements || []).filter(e => e.geometry && e.geometry.length >= 4).map(e => {
+      const ll = e.geometry.map(g => ({ lat: g.lat, lng: g.lon }));
+      if (ll[0].lat === ll[ll.length - 1].lat && ll[0].lng === ll[ll.length - 1].lng) ll.pop();
+      const t = e.tags || {}; let h = parseFloat(t.height), hs = "tag";
+      if (!(h > 0)) { const lv = parseFloat(t["building:levels"]); if (lv > 0) { h = lv * 3.2; hs = "levels"; } else { h = dh; hs = "default"; } }
+      const dist = Math.hypot(ll[0].lat - ctr.lat, (ll[0].lng - ctr.lng) * Math.cos(ctr.lat * D2R));
+      return { ll, h: Math.round(h * 10) / 10, hs, dist };
+    }).sort((a, z) => a.dist - z.dist);
+    const keep = items.slice(0, 150);
+    obstacles.filter(o => o.osm).forEach(removeObstacle);
+    keep.forEach(i => addObstacle(i.ll, i.h, i.hs, true));
+    selectObstacle(null);
+    const n = hs => keep.filter(i => i.hs === hs).length;
+    obsStatus(keep.length ? `Loaded ${keep.length} obstacles${items.length > 150 ? ` (nearest 150 of ${items.length})` : ""}: ${n("tag")} with a height tag, ${n("levels")} from building levels, ${n("default")} assumed at ${dh} m. Assumed heights are guesses. Click an obstacle to change its height, or change the default.` : "No buildings found in the visible area. Draw obstacles by hand instead.", keep.length ? "success" : "");
+    schedule();
+  } catch (e) {
+    obsStatus("Could not load buildings. The Overpass service may be busy. Try again, or draw obstacles by hand.", "error");
+  }
+}
+function endDraw() { drawing = null; map.getContainer().style.cursor = ""; }
+$("load-osm").addEventListener("click", loadOsm);
+$("wake-on").addEventListener("change", e => { wakeOn = e.target.checked; schedule(); });
+$("clear-obstacles").addEventListener("click", () => { clearObstacles(); obsStatus("Obstacles cleared."); schedule(); });
+$("remove-obstacle").addEventListener("click", () => { if (selObs) { removeObstacle(selObs); selObs = null; showSel(); schedule(); } });
+$("obs-h").addEventListener("input", e => { if (!selObs) return; selObs.h = +e.target.value; selObs.hsrc = "user"; showSel(); schedule(); });
+$("default-h").addEventListener("change", () => {
+  const h = +$("default-h").value;
+  if (!(h >= 2)) return;
+  obstacles.forEach(o => { if (o.hsrc === "default") o.h = h; });
+  showSel(); schedule();
+});
+$("draw-obstacle").addEventListener("click", () => {
+  drawing = { shape: $("draw-shape").value, p0: null };
+  map.getContainer().style.cursor = "crosshair";
+  obsStatus(drawing.shape === "round" ? "Click the centre of the tank, then a point on its edge. Esc cancels." : "Click one corner, then the opposite corner. Esc cancels.");
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && drawing) { endDraw(); obsStatus("Drawing cancelled."); } });
+map.on("click", e => {
+  if (!drawing) return;
+  if (!drawing.p0) { drawing.p0 = e.latlng; return; }
+  const a = toXY(drawing.p0), b = toXY(e.latlng); let pts;
+  if (drawing.shape === "round") {
+    const r = Math.max(2, Math.hypot(b.x - a.x, b.y - a.y));
+    pts = Array.from({ length: 20 }, (_, i) => ({ x: a.x + r * Math.cos(i * Math.PI / 10), y: a.y + r * Math.sin(i * Math.PI / 10) }));
+  } else {
+    if (Math.abs(b.x - a.x) < 1 || Math.abs(b.y - a.y) < 1) { drawing.p0 = null; obsStatus("Too small. Click one corner, then the opposite corner.", "error"); return; }
+    pts = [{ x: a.x, y: a.y }, { x: b.x, y: a.y }, { x: b.x, y: b.y }, { x: a.x, y: b.y }];
+  }
+  endDraw();
+  selectObstacle(addObstacle(pts.map(fromXY), +$("default-h").value || 8, "drawn"));
+  obsStatus("Obstacle added. Use the height slider to set its height.", "success");
+  schedule();
+});
+
 // ---------- Heat map overlay ----------
 let heatLayer = null;
 function drawHeat(sens, conds, cls, thr) {
@@ -544,7 +703,7 @@ function drawHeat(sens, conds, cls, thr) {
       let a = 0, r = 194, g = 65, bl = 12;
       if (mode === "footprint") {
         // Where the selected source would be detected if it were placed here.
-        const f = detectableFraction({ x, y }, sens, conds, cls, selRate, thr);
+        const f = detectableFraction({ x, y, height: srcs[selected].height }, sens, conds, cls, selRate, thr);
         a = f < 0.02 ? 0 : 0.12 + 0.5 * f;
       } else {
         // Time-averaged modelled enhancement (ppm) from all sources, over the wind rose.
@@ -580,12 +739,14 @@ function update() {
   const thr = +$("threshold").value, spread = +$("spread").value;
   const cls = $("stability").value;
   sources[selected].rate = +$("rate").value;
+  sources[selected].height = +$("src-height").value;
   const rate = sources[selected].rate;
 
   $("wind-dir-value").textContent = `${dir}°`;
   document.querySelector(".compass-readout span").textContent = `Wind from the ${windDirectionName(dir)}`;
   $("wind-speed-value").textContent = `${speed.toFixed(1)} m/s`;
   $("rate-value").textContent = `${rate} kg/h`;
+  $("src-height-value").textContent = `${sources[selected].height} m`;
   $("spread-value").textContent = `±${spread}°`;
   $("threshold-value").textContent = `${thr.toFixed(1)} ppm`;
   // The arrow shows where the wind blows TOWARD (downwind): from-direction + 180°.
@@ -603,6 +764,10 @@ function update() {
     : "Modelled mean methane enhancement, 0.05–20 ppm (log scale)";
 
   const site = siteFraction(srcs, sens, conds, cls, thr);
+  let cmp = "";
+  if (obstacles.length && wakeOn) cmp = `<em class="sub">${(siteFraction(srcs, sens, buildConditions(false).conds, cls, thr) * 100).toFixed(0)}% if buildings are ignored</em>`;
+  const inWake = srcs.filter(s => conds.some(c => wakeAt(s, c))).length;
+  const obsText = !obstacles.length ? "" : wakeOn ? `Building wake on (${obstacles.length} obstacles; ${inWake} of ${srcs.length} sources sit in a wake for some wind directions). ` : `Building wake off (${obstacles.length} obstacles ignored). `;
   const alone = srcs.map(s => detectableFraction(s, sens, conds, cls, s.rate, thr));
   const seeing = sens.filter(p => conds.some(c => concAt(p, srcs, c, cls) >= thr)).length;
   const r50 = minRate(srcs[selected], sens, conds, cls, thr, 0.5);
@@ -620,19 +785,18 @@ function update() {
   if (calm > 0.2) note += ` Calm winds (<${CALM} m/s) make up ${(calm * 100).toFixed(0)}% of the time and count as undetectable because the plume model is unreliable there.`;
 
   const list = srcs.map((s, i) =>
-    `<li${i === selected ? ' class="sel"' : ""}>Source ${i + 1} · ${s.rate} kg/h: detectable on its own ${(alone[i] * 100).toFixed(0)}% of the time</li>`).join("");
+    `<li${i === selected ? ' class="sel"' : ""}>Source ${i + 1} · ${s.rate} kg/h at ${s.height} m: detectable on its own ${(alone[i] * 100).toFixed(0)}% of the time</li>`).join("");
 
   $("results").innerHTML = `
     <h3>Results</h3>
-    <div class="metric"><strong>Time any emission is detectable</strong><span>${(site * 100).toFixed(0)}%</span></div>
+    <div class="metric"><strong>Time any emission is detectable</strong><span>${(site * 100).toFixed(0)}%</span>${cmp}</div>
     <div class="metric"><strong>Minimum detectable rate, source ${selected + 1}</strong>
       <span>${fmt(r50)}</span><em class="sub">for ≥50% of the time; ${fmt(r90)} for ≥90%</em></div>
     <div class="metric"><strong>Sensors that detect something</strong><span>${seeing} of ${sens.length}</span></div>
     <div class="metric"><strong>Calm-wind share</strong><span>${(calm * 100).toFixed(0)}%</span></div>
     <ul class="srclist">${list}</ul>
     <p>${note}</p>
-    <p class="small">${windText} Gaussian plume, stability class ${cls}, plumes from all sources added, ground-level sources and
-    receptors, flat terrain, detection threshold ${thr.toFixed(1)} ppm above background. Indicative coverage model, not a
+    <p class="small">${windText} ${obsText}Gaussian plume, stability class ${cls}, plumes from all sources added, sources at their set heights, receptors at 2 m, flat terrain, detection threshold ${thr.toFixed(1)} ppm above background. Indicative coverage model, not a
     pyELQ inversion, and not suitable for compliance reporting or operational decisions.</p>`;
 }
 
@@ -644,7 +808,7 @@ function update() {
   }
   schedule();
 }));
-["rate", "threshold", "stability", "heat-mode"].forEach(id => $(id).addEventListener("input", schedule));
+["rate", "src-height", "threshold", "stability", "heat-mode"].forEach(id => $(id).addEventListener("input", schedule));
 map.on("moveend", schedule);
 
 // ---------- Site location ----------
@@ -663,6 +827,7 @@ function setSiteLocation(latitude, longitude, zoom = 17) {
     m.setLatLng([p.lat + dLat, p.lng + dLng]);
   });
   origin = { lat, lng };
+  clearObstacles();
   map.setView([lat, lng], zoom);
   status.textContent = "Site location updated. The source and sensors moved with it.";
   status.className = "location-status success";
