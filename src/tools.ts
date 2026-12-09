@@ -54,6 +54,15 @@ export const TOOLS = [
     category: 'Measurement and reporting',
     updated: '2026-12-02',
   },
+       {
+    slug: 'methane-source-explorer',
+    title: 'Methane Source Explorer',
+    short: 'Place hypothetical emission sources and fixed sensors on a site, set the wind, and see how often the sources would be detectable.',
+    description:
+      'Place hypothetical emission sources and fixed sensor network on site satellite image, set the wind based on historical wind data, and see how often the sources would be detectable.',
+    category: 'Measurement and reporting',
+    updated: '2026-12-02',
+  },
 ] as const;
 
 export type Tool = (typeof TOOLS)[number];
