@@ -3,15 +3,13 @@ Allow: /
 Disallow: /admin/
 
 # Welcome AI search / answer-engine crawlers explicitly (edit to taste)
+User-agent: *
 User-agent: GPTBot
-Allow: /
 User-agent: OAI-SearchBot
-Allow: /
 User-agent: ClaudeBot
-Allow: /
 User-agent: PerplexityBot
-Allow: /
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin/
 
 Sitemap: https://aroheina.online/sitemap.xml
