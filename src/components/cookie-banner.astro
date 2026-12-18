@@ -1,0 +1,201 @@
+---
+/**
+ * CookieBanner.astro
+ *
+ * Consent banner for Aroheina.Online.
+ * - Nothing from Google or Microsoft loads until the visitor clicks Accept.
+ * - Google Tag Manager is injected only after consent; GA4 and Microsoft
+ *   Clarity are configured as tags inside the GTM container.
+ * - Accept and Reject are equal in size and prominence.
+ * - Choice is stored in localStorage for 12 months.
+ *
+ * Setup:
+ *   1. Replace GTM-XXXXXXX below with your container ID.
+ *   2. Include <CookieBanner /> once in your base layout, just before </body>.
+ *   3. Add <a href="#" id="cookie-settings">Cookie settings</a> to the footer.
+ *   4. Do NOT also paste Google's standard GTM snippet or <noscript> iframe.
+ */
+const GTM_ID = 'GTM-NNGH7RT5';
+---
+
+<div id="cookie-banner" role="dialog" aria-label="Cookie consent" hidden>
+  <p>
+    I'd like to use Google Analytics and Microsoft Clarity cookies to see how
+    this site is used. Nothing is loaded unless you accept.
+    <a href="/privacy/#cookies">Privacy and cookie details</a>
+  </p>
+  <div class="cb-actions">
+    <button type="button" id="cb-accept" class="cb-btn cb-accept">Accept</button>
+    <span class="cb-or">or</span>
+    <button type="button" id="cb-reject" class="cb-btn cb-reject">Reject</button>
+  </div>
+</div>
+
+<style is:global>
+  #cookie-banner {
+    /* Swap these for your exact site palette if you like */
+    --cb-bg: #1b1f23;
+    --cb-text: #ffffff;
+    --cb-accept: #1a7f4b;
+    --cb-reject: #b3261e;
+
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    max-width: 44rem;
+    margin-inline: auto;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--cb-bg);
+    color: var(--cb-text);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    z-index: 1000;
+  }
+
+  #cookie-banner[hidden] {
+    display: none;
+  }
+
+  #cookie-banner p {
+    margin: 0;
+    flex: 1 1 18rem;
+  }
+
+  #cookie-banner a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  #cookie-banner .cb-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  #cookie-banner .cb-or {
+    color: #ffffff;
+  }
+
+  #cookie-banner .cb-btn {
+    font: inherit;
+    font-weight: 600;
+    color: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 0.375rem;
+    padding: 0.5rem 1.25rem;
+    min-width: 6rem;
+    cursor: pointer;
+  }
+
+  #cookie-banner .cb-accept {
+    background: var(--cb-accept);
+  }
+
+  #cookie-banner .cb-reject {
+    background: var(--cb-reject);
+  }
+
+  #cookie-banner .cb-btn:hover {
+    filter: brightness(1.12);
+  }
+
+  #cookie-banner .cb-btn:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+  }
+</style>
+
+<script is:inline define:vars={{ GTM_ID }}>
+  (function () {
+    var KEY = 'cookie-consent';
+    var MAX_AGE = 365 * 24 * 60 * 60 * 1000; // 12 months
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+
+    function getChoice() {
+      try {
+        var v = JSON.parse(localStorage.getItem(KEY));
+        if (v && Date.now() - v.t < MAX_AGE) return v.c;
+      } catch (e) {}
+      return null;
+    }
+
+    function setChoice(c) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ c: c, t: Date.now() }));
+      } catch (e) {}
+    }
+
+    function loadGTM() {
+      if (window.__gtmLoaded) return;
+      window.__gtmLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+      document.head.appendChild(s);
+    }
+
+    // Best-effort removal of analytics cookies when consent is withdrawn
+    function clearCookies() {
+      var host = location.hostname;
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (/^(_ga|_gid|_clck|_clsk|MUID|CLID|ANONCHK|SM|MR)/.test(n)) {
+          ['', host, '.' + host].forEach(function (d) {
+            document.cookie =
+              n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' +
+              (d ? '; domain=' + d : '');
+          });
+        }
+      });
+    }
+
+    function accept() {
+      setChoice('yes');
+      banner.hidden = true;
+      loadGTM();
+    }
+
+    function reject() {
+      var wasYes = getChoice() === 'yes';
+      setChoice('no');
+      banner.hidden = true;
+      clearCookies();
+      if (wasYes) location.reload(); // stops scripts that are already running
+    }
+
+    document.getElementById('cb-accept').addEventListener('click', accept);
+    document.getElementById('cb-reject').addEventListener('click', reject);
+
+    // Footer link: <a href="#" id="cookie-settings">Cookie settings</a>
+    var link = document.getElementById('cookie-settings');
+    if (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        banner.hidden = false;
+      });
+    }
+
+    var choice = getChoice();
+    if (choice === 'yes') loadGTM();
+    else if (!choice) banner.hidden = false;
+  })();
+</script>
