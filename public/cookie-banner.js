@@ -2,7 +2,7 @@
    Injects the banner markup itself, so pages only need one <script> tag.
    Replace GTM-XXXXXXX with your container ID. */
 (function () {
-  var GTM_ID = 'GTM-XXXXXXX';
+  var GTM_ID = 'GTM-NNGH7RT5';
   var KEY = 'cookie-consent';
   var MAX_AGE = 365 * 24 * 60 * 60 * 1000; // 12 months
 
