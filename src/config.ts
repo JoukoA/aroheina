@@ -14,13 +14,17 @@ export const AUTHOR = {
   name: 'Jouko Aroheinä',
   url: 'https://aroheina.online/about/',
   // Short bio: shown under every post and used in search-engine data.
-  bio: `Jouko Aroheinä is a commercial specialist operating at the intersection of environmental measurement, regulatory compliance, and technology communication. Drawing on extensive international B2B experience in environmental technology and SaaS, he helps energy organizations apply accurate, traceable emission data toward OGMP 2.0 Level 5 compliance and EU Methane Regulation (EU) 2024/1787 alignment. An established industry speaker at forums like IMM Europe and a published author with Business Finland and The Energy Community, Jouko translates complex MRV methodologies into clear, actionable strategies that drive measurable emission reductions.`,
+  bio: `Jouko Aroheinä helps technical B2B companies turn complex expertise into thought leadership, market credibility and meaningful commercial communication.
+
+With extensive experience in international B2B sales and marketing across environmental technology, industrial services and SaaS, he specialises in translating complex technical, regulatory and environmental topics into clear insights that resonate with industry professionals and decision-makers.
+
+His work is particularly focused on the energy and environmental technology sectors, where measurement accuracy, emissions transparency and evolving regulatory frameworks are reshaping markets and business opportunities`,
   // Long bio: About page only. Separate paragraphs with a blank line.
-  bioLong: `Jouko Aroheinä is a commercial professional working at the crossroads of environmental measurement, compliance and technology communication. His work focuses on helping organisations understand and apply accurate, traceable emission data to meet regulatory and sustainability goals.
+  bioLong: `Jouko Aroheinä helps technical B2B companies turn complex expertise into thought leadership, market credibility and meaningful commercial communication.
 
-Since 2021 Jouko has been deeply involved in advancing mobile emission measurement technologies and in supporting companies on their journey toward OGMP 2.0 Level 5 compliance and alignment with the EU Methane Regulation (EU) 2024/1787.
+With extensive experience in international B2B sales and marketing across environmental technology, industrial services and SaaS, he specialises in translating complex technical, regulatory and environmental topics into clear insights that resonate with industry professionals and decision-makers.
 
-With extensive experience in international B2B sales and marketing across the environmental technology and SaaS sectors, his focus has consistently been on turning complex technical and regulatory topics into clear, actionable insights for industry professionals and decision-makers.
+His work is particularly focused on the energy and environmental technology sectors, where measurement accuracy, emissions transparency and evolving regulatory frameworks are reshaping markets and business opportunities
 
 Jouko has spoken at prominent international industry events, including the Industrial Methane Measurement Conference (IMM Europe), and his writing on emissions transparency and MRV frameworks has been published by organisations such as Business Finland and The Energy Community. Through these platforms he contributes to the global dialogue on measurement accuracy, atmospheric data integrity and the evolving regulatory landscape.
 
