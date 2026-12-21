@@ -22,8 +22,6 @@ His work is particularly focused on the energy and environmental technology sect
   // Long bio: About page only. Separate paragraphs with a blank line.
   bioLong: `Jouko Aroheinä helps technical B2B companies turn complex expertise into thought leadership, market credibility and meaningful commercial communication.
 
-With extensive experience in international B2B sales and marketing across environmental technology, industrial services and SaaS, he specialises in translating complex technical, regulatory and environmental topics into clear insights that resonate with industry professionals and decision-makers.
-
 His work is particularly focused on the energy and environmental technology sectors, where measurement accuracy, emissions transparency and evolving regulatory frameworks are reshaping markets and business opportunities
 
 Jouko has spoken at prominent international industry events, including the Industrial Methane Measurement Conference (IMM Europe), and his writing on emissions transparency and MRV frameworks has been published by organisations such as Business Finland and The Energy Community. Through these platforms he contributes to the global dialogue on measurement accuracy, atmospheric data integrity and the evolving regulatory landscape.
